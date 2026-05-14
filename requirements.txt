@@ -1,0 +1,11 @@
+pandas
+numpy
+matplotlib
+seaborn
+kaggle
+datasets
+opencv-python
+Pillow
+tqdm
+python-dotenv
+jupyter
