@@ -9,3 +9,7 @@ Pillow
 tqdm
 python-dotenv
 jupyter
+torch
+torchvision
+transformers
+scikit-learn
