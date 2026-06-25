@@ -53,16 +53,6 @@ venv.bak/
 # Datasets, Machine Learning Models, & Large Files
 # (Crucial to prevent uploading malicious or huge files)
 # ==============================================================================
-# Datasets
-FER-2013/
-CK+/
-datasets/
-data/
-*.csv
-*.tsv
-*.zip
-*.tar.gz
-*.rar
 
 # Model weights and checkpoints
 models/
