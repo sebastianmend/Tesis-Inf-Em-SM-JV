@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Micro-Expression Recognition PoC</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        
+        .container {
+            text-align: center;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        video {
+            border: 4px solid #333;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.8);
+            width: 100%;
+            max-width: 640px;
+            height: auto;
+            transform: scaleX(-1); /* Efecto espejo */
+        }
+
+        h1 {
+            margin-top: 2rem;
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.6);
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        #hidden-canvas {
+            display: none;
+        }
+        
+        .subtitle {
+            color: #888;
+            font-size: 1rem;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="subtitle">Micro-Expression FER Model - ONNX Inference PoC</div>
+        
+        <!-- Video capturado por webcam -->
+        <video id="webcam" width="640" height="480" autoplay playsinline></video>
+        
+        <!-- Canvas oculto para extraer los frames -->
+        <canvas id="hidden-canvas" width="640" height="480"></canvas>
+        
+        <!-- Elemento de visualización gigante -->
+        <h1 id="emotion-display">Cargando modelo...</h1>
+    </div>
+
+    <script>
+        const video = document.getElementById('webcam');
+        const canvas = document.getElementById('hidden-canvas');
+        const ctx = canvas.getContext('2d');
+        const emotionDisplay = document.getElementById('emotion-display');
+
+        // Solicitar acceso a la cámara web
+        navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 } })
+            .then(stream => {
+                video.srcObject = stream;
+                emotionDisplay.innerText = "Iniciando análisis...";
+            })
+            .catch(err => {
+                console.error("Error al acceder a la cámara: ", err);
+                emotionDisplay.innerText = "Error: Sin acceso a la cámara";
+            });
+
+        // Configurar loop de inferencia asíncrono
+        setInterval(async () => {
+            if (video.readyState === video.HAVE_ENOUGH_DATA) {
+                // Dibujar el frame de video actual en el canvas oculto
+                ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+                
+                // Convertir el canvas a un string Base64 (JPEG es más rápido y ligero)
+                const base64Image = canvas.toDataURL('image/jpeg', 0.8);
+
+                try {
+                    // Enviar imagen en Base64 al servidor FastAPI
+                    const response = await fetch('/predict', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ image_base64: base64Image })
+                    });
+
+                    if (response.ok) {
+                        const data = await response.json();
+                        // Actualizar el h1 con la emoción predicha
+                        emotionDisplay.innerText = data.emotion;
+                    } else {
+                        console.error('Error HTTP en la predicción:', response.status);
+                    }
+                } catch (error) {
+                    console.error('Error de red o conexión al servidor:', error);
+                }
+            }
+        }, 500); // 500 ms = 2 FPS
+    </script>
+</body>
+</html>
