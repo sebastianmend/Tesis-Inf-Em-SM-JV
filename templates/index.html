@@ -3,120 +3,471 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Micro-Expression Recognition PoC</title>
+    <title>Entrevista AVI - Edge Computing</title>
+    
+    <!-- ONNX Runtime Web (Version Fija Estable) -->
+    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.14.0/dist/ort.min.js"></script>
+    
     <style>
         body {
-            background-color: #121212;
-            color: #ffffff;
+            background-color: #0f172a; color: #f8fafc;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            margin: 0;
-            overflow: hidden;
+            display: flex; flex-direction: column; align-items: center;
+            margin: 0; min-height: 100vh; padding: 20px; box-sizing: border-box;
         }
+        .header { text-align: center; margin-bottom: 20px; }
+        .header h2 { margin: 0; color: #38bdf8; }
+        .header p { color: #94a3b8; font-size: 0.9rem; margin-top: 5px; }
         
-        .container {
-            text-align: center;
-            width: 100%;
-            max-width: 800px;
+        /* Contenedores de Vistas */
+        .view-screen {
+            display: none; width: 100%; max-width: 1000px;
+            flex-direction: column; align-items: center; gap: 20px;
         }
+        .view-screen.active { display: flex; }
 
-        video {
-            border: 4px solid #333;
-            border-radius: 12px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.8);
-            width: 100%;
-            max-width: 640px;
-            height: auto;
-            transform: scaleX(-1); /* Efecto espejo */
+        /* Setup Screen */
+        .setup-box {
+            background: #1e293b; padding: 40px; border-radius: 16px;
+            text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            width: 100%; max-width: 500px;
         }
+        .setup-box select {
+            padding: 10px; border-radius: 8px; font-size: 1.1rem;
+            margin: 20px 0; width: 100%; background: #334155; color: white; border: none;
+        }
+        .primary-btn {
+            background: #38bdf8; color: #0f172a; border: none;
+            padding: 15px 30px; border-radius: 30px; font-size: 1.2rem;
+            font-weight: bold; cursor: pointer; transition: all 0.3s; width: 100%;
+        }
+        .primary-btn:hover { background: #0ea5e9; }
+        .primary-btn:disabled { background: #475569; cursor: not-allowed; color: #94a3b8; }
 
-        h1 {
-            margin-top: 2rem;
-            font-size: 3.5rem;
-            font-weight: 700;
-            text-shadow: 0 4px 8px rgba(0,0,0,0.6);
-            letter-spacing: 1px;
-            transition: color 0.3s ease;
+        /* Dashboard Screen */
+        .dashboard-grid {
+            display: flex; gap: 30px; width: 100%;
+            justify-content: center; align-items: flex-start; flex-wrap: wrap;
         }
+        .timer-bar {
+            background: #334155; width: 100%; padding: 15px; border-radius: 12px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .timer-text { font-size: 1.5rem; font-weight: bold; font-family: monospace; color: #fde047; }
+        .danger-btn { background: #ef4444; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .danger-btn:hover { background: #dc2626; }
 
-        #hidden-canvas {
-            display: none;
+        .camera-container {
+            background: #1e293b; padding: 15px; border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6); flex: 1; min-width: 300px; max-width: 600px;
         }
+        video { width: 100%; border-radius: 12px; transform: scaleX(-1); background: #000; }
+        .metrics-bar { display: flex; justify-content: space-between; margin-top: 15px; gap: 10px; }
+        .metric { background: #334155; padding: 10px; border-radius: 8px; flex: 1; text-align: center; font-weight: bold; }
         
-        .subtitle {
-            color: #888;
-            font-size: 1rem;
-            margin-bottom: 2rem;
+        .interviewer-panel {
+            background: #1e293b; padding: 30px; border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6); flex: 1; min-width: 300px; max-width: 400px;
+            display: flex; flex-direction: column; align-items: center; text-align: center;
         }
+        .avatar {
+            width: 120px; height: 120px; background: #0ea5e9; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-size: 3rem; margin-bottom: 20px;
+        }
+        .avatar.speaking { animation: pulse 1.5s infinite; background: #38bdf8; }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7); } 70% { box-shadow: 0 0 0 20px rgba(56, 189, 248, 0); } 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); } }
+        
+        .status-text { font-size: 1.2rem; color: #cbd5e1; margin-bottom: 20px; min-height: 30px; }
+        .mic-btn { background: #10b981; color: white; border: none; padding: 15px 30px; border-radius: 30px; font-size: 1.2rem; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 10px; }
+        .mic-btn.recording { background: #ef4444; animation: rec-pulse 1s infinite alternate; }
+        @keyframes rec-pulse { from { transform: scale(1); } to { transform: scale(1.05); } }
+        .mic-btn:disabled { background: #475569; cursor: not-allowed; }
+
+        /* Report Screen */
+        .report-box {
+            background: #1e293b; padding: 40px; border-radius: 16px;
+            width: 100%; box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            line-height: 1.6; color: #cbd5e1;
+        }
+        .report-box h3 { color: #38bdf8; margin-top: 0; }
+        .report-box p, .report-box li { font-size: 1.1rem; }
+        
+        canvas { display: none; }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <div class="subtitle">Micro-Expression FER Model - ONNX Inference PoC</div>
-        
-        <!-- Video capturado por webcam -->
-        <video id="webcam" width="640" height="480" autoplay playsinline></video>
-        
-        <!-- Canvas oculto para extraer los frames -->
-        <canvas id="hidden-canvas" width="640" height="480"></canvas>
-        
-        <!-- Elemento de visualización gigante -->
-        <h1 id="emotion-display">Cargando modelo...</h1>
+    <div class="header">
+        <h2>Entrevista AVI Interactiva</h2>
+        <p>Inferencia visual 100% Edge Computing.</p>
     </div>
 
-    <script>
-        const video = document.getElementById('webcam');
-        const canvas = document.getElementById('hidden-canvas');
-        const ctx = canvas.getContext('2d');
-        const emotionDisplay = document.getElementById('emotion-display');
+    <!-- PANTALLA PRINCIPAL (PREVIEW Y ENTREVISTA) -->
+    <div id="dashboard-screen" class="view-screen active">
+        <div class="dashboard-grid">
+            
+            <!-- Cámara y Biometría -->
+            <div class="camera-container">
+                <video id="webcam" autoplay playsinline></video>
+                <div class="metrics-bar">
+                    <div class="metric">Emoción: <span id="emotion-lbl" style="color: #6ee7b7;">Cargando Modelos...</span></div>
+                    <div class="metric">Atención: <span id="gaze-lbl" style="color: #fde047;">Cargando Modelos...</span></div>
+                </div>
+            </div>
 
-        // Solicitar acceso a la cámara web
-        navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 } })
-            .then(stream => {
-                video.srcObject = stream;
-                emotionDisplay.innerText = "Iniciando análisis...";
-            })
-            .catch(err => {
-                console.error("Error al acceder a la cámara: ", err);
-                emotionDisplay.innerText = "Error: Sin acceso a la cámara";
-            });
-
-        // Configurar loop de inferencia asíncrono
-        setInterval(async () => {
-            if (video.readyState === video.HAVE_ENOUGH_DATA) {
-                // Dibujar el frame de video actual en el canvas oculto
-                ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            <!-- Panel de Control y Entrevistador -->
+            <div class="interviewer-panel">
+                <div id="ai-avatar" class="avatar">🤖</div>
                 
-                // Convertir el canvas a un string Base64 (JPEG es más rápido y ligero)
-                const base64Image = canvas.toDataURL('image/jpeg', 0.8);
+                <!-- Controles Previos a la Entrevista -->
+                <div id="pre-interview-controls" style="width: 100%;">
+                    <h3 style="color:#38bdf8; margin-top:0;">Configurar Sesión</h3>
+                    <select id="duration-select" style="padding: 10px; width: 100%; margin-bottom:15px; border-radius: 8px; background: #334155; color: white; border: none;">
+                        <option value="1200">20 Minutos</option>
+                        <option value="1800">30 Minutos</option>
+                        <option value="3600">1 Hora</option>
+                        <option value="60">1 Minuto (Prueba Rápida)</option>
+                    </select>
+                    <button id="start-interview-btn" class="primary-btn" disabled>Inicializando IA...</button>
+                </div>
+                
+                <!-- Controles Durante la Entrevista -->
+                <div id="active-interview-controls" style="display: none; width: 100%;">
+                    <div class="timer-bar" style="margin-bottom: 20px;">
+                        <div>Tiempo: <span id="timer-display" class="timer-text">00:00</span></div>
+                        <button id="end-interview-btn" class="danger-btn">Terminar</button>
+                    </div>
+                    
+                    <div id="status-text" class="status-text">Conectando...</div>
+                    <button id="mic-btn" class="mic-btn" disabled style="margin: 0 auto;">
+                        🎤 <span>Micrófono Apagado</span>
+                    </button>
+                    <p id="transcript" style="color: #94a3b8; font-size: 0.9rem; font-style: italic; margin-top: 15px;"></p>
+                </div>
+            </div>
+            
+        </div>
+    </div>
 
-                try {
-                    // Enviar imagen en Base64 al servidor FastAPI
-                    const response = await fetch('/predict', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json'
-                        },
-                        body: JSON.stringify({ image_base64: base64Image })
-                    });
+    <!-- PANTALLA DE REPORTE -->
+    <div id="report-screen" class="view-screen">
+        <div class="report-box">
+            <h3>Resultados de la Evaluación Final</h3>
+            <div id="report-content">
+                <p>Procesando métricas biométricas y analizando la transcripción de tus respuestas con Gemini. Por favor espera...</p>
+            </div>
+            <button class="primary-btn" onclick="location.reload()" style="margin-top:20px; max-width: 200px;">Volver a Entrevistar</button>
+        </div>
+    </div>
 
-                    if (response.ok) {
-                        const data = await response.json();
-                        // Actualizar el h1 con la emoción predicha
-                        emotionDisplay.innerText = data.emotion;
-                    } else {
-                        console.error('Error HTTP en la predicción:', response.status);
+    <canvas id="hidden-canvas"></canvas>
+    <canvas id="crop-canvas" width="224" height="224"></canvas>
+
+    <script type="module">
+        import { FaceLandmarker, FilesetResolver } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3";
+        
+        // --- UI References ---
+        const screens = {
+            dashboard: document.getElementById('dashboard-screen'),
+            report: document.getElementById('report-screen')
+        };
+        const preControls = document.getElementById('pre-interview-controls');
+        const activeControls = document.getElementById('active-interview-controls');
+        
+        const video = document.getElementById('webcam');
+        const hiddenCanvas = document.getElementById('hidden-canvas');
+        const hiddenCtx = hiddenCanvas.getContext('2d', { willReadFrequently: true });
+        const cropCanvas = document.getElementById('crop-canvas');
+        const cropCtx = cropCanvas.getContext('2d', { willReadFrequently: true });
+        
+        const emotionLbl = document.getElementById('emotion-lbl');
+        const gazeLbl = document.getElementById('gaze-lbl');
+        
+        const avatar = document.getElementById('ai-avatar');
+        const statusText = document.getElementById('status-text');
+        const micBtn = document.getElementById('mic-btn');
+        const micSpan = micBtn.querySelector('span');
+        const transcriptP = document.getElementById('transcript');
+        const startBtn = document.getElementById('start-interview-btn');
+        const endBtn = document.getElementById('end-interview-btn');
+        const timerDisplay = document.getElementById('timer-display');
+        const reportContent = document.getElementById('report-content');
+        
+        const emotionDict = ["Enojo", "Asco", "Miedo", "Felicidad", "Neutral", "Tristeza", "Sorpresa"];
+        
+        // --- State Variables ---
+        let faceLandmarker, onnxSession;
+        let isInferring = false, isInterviewActive = false;
+        let currentEmotion = "Neutral", currentAttention = "Pantalla";
+        let recognition, isRecording = false, isAISpeaking = false;
+        
+        // Session Data
+        let timeRemaining = 0;
+        let timerInterval = null;
+        let biometricLog = { emotions: [], attention: [] };
+        let fullTranscript = "";
+
+        // --- View Controller ---
+        function switchScreen(screenName) {
+            Object.values(screens).forEach(s => s.classList.remove('active'));
+            screens[screenName].classList.add('active');
+        }
+
+        // --- 1. Audio System (STT/TTS) ---
+        function initAudioSystem() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (SpeechRecognition) {
+                recognition = new SpeechRecognition();
+                recognition.lang = 'es-ES';
+                recognition.interimResults = true;
+                
+                recognition.onstart = () => {
+                    isRecording = true;
+                    micBtn.classList.add('recording');
+                    micSpan.innerText = "Terminar respuesta";
+                    statusText.innerText = "Te estoy escuchando...";
+                    transcriptP.innerText = "";
+                };
+                
+                recognition.onresult = (event) => {
+                    let interimTranscript = '';
+                    for (let i = event.resultIndex; i < event.results.length; ++i) {
+                        if (event.results[i].isFinal) {
+                            const finalTxt = event.results[i][0].transcript;
+                            fullTranscript += `\nCandidato: ${finalTxt}`;
+                            processUserResponse(finalTxt);
+                        } else {
+                            interimTranscript += event.results[i][0].transcript;
+                            transcriptP.innerText = interimTranscript;
+                        }
                     }
-                } catch (error) {
-                    console.error('Error de red o conexión al servidor:', error);
-                }
+                };
+                
+                recognition.onend = () => {
+                    isRecording = false;
+                    micBtn.classList.remove('recording');
+                    if(isInterviewActive && !isAISpeaking) {
+                        micSpan.innerText = "Responder";
+                        statusText.innerText = "Es tu turno de hablar.";
+                    }
+                };
             }
-        }, 500); // 500 ms = 2 FPS
+            
+            micBtn.onclick = () => {
+                if (!isInterviewActive || isAISpeaking) return;
+                isRecording ? recognition.stop() : recognition.start();
+            };
+        }
+
+        async function processUserResponse(text) {
+            if(!isInterviewActive) return;
+            transcriptP.innerText = `"${text}"`;
+            statusText.innerText = "Analizando respuesta...";
+            micBtn.disabled = true;
+            
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: text, emotion: currentEmotion, attention: currentAttention })
+                });
+                const data = await response.json();
+                fullTranscript += `\nReclutador: ${data.reply}`;
+                speakAIResponse(data.reply);
+            } catch(e) {
+                console.error(e);
+                statusText.innerText = "Error conectando con Gemini.";
+                micBtn.disabled = false;
+            }
+        }
+
+        function speakAIResponse(text) {
+            if (!isInterviewActive || !window.speechSynthesis) return;
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'es-ES';
+            
+            utterance.onstart = () => {
+                isAISpeaking = true;
+                avatar.classList.add('speaking');
+                statusText.innerText = "Reclutador hablando...";
+                micBtn.disabled = true; micSpan.innerText = "Escuchando...";
+            };
+            
+            utterance.onend = () => {
+                isAISpeaking = false;
+                avatar.classList.remove('speaking');
+                if(isInterviewActive) {
+                    statusText.innerText = "Es tu turno de hablar.";
+                    micBtn.disabled = false; micSpan.innerText = "Responder";
+                }
+            };
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // --- 2. Session Management ---
+        function startInterview() {
+            timeRemaining = parseInt(document.getElementById('duration-select').value);
+            isInterviewActive = true;
+            biometricLog = { emotions: [], attention: [] };
+            fullTranscript = "";
+            
+            // Switch UI Controls
+            preControls.style.display = 'none';
+            activeControls.style.display = 'block';
+            
+            updateTimerDisplay();
+            
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+                if (timeRemaining <= 0) endInterview();
+            }, 1000);
+            
+            micBtn.disabled = false;
+            const initialGreeting = "Hola, bienvenido a la entrevista en video. Para empezar, cuéntame un poco sobre tu experiencia laboral.";
+            fullTranscript += `\nReclutador: ${initialGreeting}`;
+            speakAIResponse(initialGreeting);
+        }
+
+        function updateTimerDisplay() {
+            const m = Math.floor(timeRemaining / 60).toString().padStart(2, '0');
+            const s = (timeRemaining % 60).toString().padStart(2, '0');
+            timerDisplay.innerText = `${m}:${s}`;
+        }
+
+        async function endInterview() {
+            isInterviewActive = false;
+            clearInterval(timerInterval);
+            if(recognition) recognition.stop();
+            if(window.speechSynthesis) window.speechSynthesis.cancel();
+            
+            switchScreen('report');
+            
+            // Calculate final statistics
+            const totalFrames = biometricLog.attention.length || 1;
+            const attentionCount = biometricLog.attention.filter(a => a === "Pantalla").length;
+            const attentionPct = Math.round((attentionCount / totalFrames) * 100);
+            
+            const emotionCounts = {};
+            biometricLog.emotions.forEach(e => { emotionCounts[e] = (emotionCounts[e] || 0) + 1; });
+            const emotionStr = Object.entries(emotionCounts)
+                .map(([emo, count]) => `${emo} (${Math.round((count/totalFrames)*100)}%)`)
+                .join(", ");
+                
+            const statsSummary = `El candidato miró a la pantalla el ${attentionPct}% del tiempo. Desglose de emociones: ${emotionStr}.`;
+            
+            try {
+                const response = await fetch('/api/evaluate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ transcript: fullTranscript, stats: statsSummary })
+                });
+                const data = await response.json();
+                reportContent.innerHTML = data.report;
+            } catch(err) {
+                reportContent.innerHTML = `<p style="color:red">Error generando reporte: ${err}</p>`;
+            }
+        }
+
+        // --- 3. Biometric Vision System ---
+        async function loadModels() {
+            try {
+                startBtn.innerText = "Pidiendo Cámara...";
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                video.srcObject = stream;
+                
+                startBtn.innerText = "Cargando Video...";
+                await new Promise((resolve) => { video.onloadedmetadata = resolve; });
+                hiddenCanvas.width = video.videoWidth; hiddenCanvas.height = video.videoHeight;
+                
+                startBtn.innerText = "Descargando MediaPipe...";
+                const filesetResolver = await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3/wasm");
+                
+                startBtn.innerText = "Iniciando GPU...";
+                faceLandmarker = await FaceLandmarker.createFromOptions(filesetResolver, {
+                    baseOptions: { modelAssetPath: `https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task`, delegate: "GPU" },
+                    outputFaceBlendshapes: false, runningMode: "VIDEO", numFaces: 1
+                });
+                
+                startBtn.innerText = "Cargando Modelo ONNX...";
+                onnxSession = await ort.InferenceSession.create('/static/models/fer_model_final.onnx', { executionProviders: ['wasm'] });
+                
+                startBtn.innerText = "Iniciar Entrevista";
+                startBtn.disabled = false;
+                startBtn.onclick = startInterview;
+                endBtn.onclick = endInterview;
+                
+                initAudioSystem();
+                setInterval(inferenceLoop, 500);
+            } catch (err) {
+                console.error("Error cargando modelos:", err);
+                startBtn.innerText = "Error: " + err.message;
+            }
+        }
+
+        async function inferenceLoop() {
+            if (isInferring || !faceLandmarker || !onnxSession || video.paused) return;
+            isInferring = true;
+
+            try {
+                const results = faceLandmarker.detectForVideo(video, performance.now());
+                if (results.faceLandmarks.length > 0) {
+                    const l = results.faceLandmarks[0];
+                    
+                    // Gaze Tracking Equilibrado
+                    const rightGaze = Math.abs(l[473].x - l[362].x) / Math.abs(l[263].x - l[362].x);
+                    const leftGaze = Math.abs(l[468].x - l[133].x) / Math.abs(l[33].x - l[133].x);
+                    const gazeRatio = (rightGaze + leftGaze) / 2.0;
+                    const yawRatio = Math.abs(l[1].x - l[234].x) / Math.abs(l[1].x - l[454].x);
+                    
+                    if (gazeRatio < 0.35 || gazeRatio > 0.65 || yawRatio < 0.5 || yawRatio > 2.0) {
+                        currentAttention = "Mirando Fuera"; gazeLbl.style.color = "#ef4444"; 
+                    } else {
+                        currentAttention = "Pantalla"; gazeLbl.style.color = "#fde047"; 
+                    }
+                    gazeLbl.innerText = currentAttention;
+
+                    // FER Model
+                    const w = hiddenCanvas.width; const h = hiddenCanvas.height;
+                    const xMin = l[234].x * w; const xMax = l[454].x * w;
+                    const yMin = l[10].y * h; const yMax = l[152].y * h;
+                    const cx = (xMin + xMax) / 2; const cy = (yMin + yMax) / 2;
+                    const size = Math.max(xMax - xMin, yMax - yMin) * 1.0; 
+                    
+                    hiddenCtx.drawImage(video, 0, 0, w, h);
+                    cropCtx.fillStyle = "black"; cropCtx.fillRect(0, 0, 224, 224);
+                    cropCtx.drawImage(hiddenCanvas, cx - size/2, cy - size/2, size, size, 0, 0, 224, 224);
+                    
+                    const imgData = cropCtx.getImageData(0, 0, 224, 224).data;
+                    const float32Data = new Float32Array(3 * 224 * 224);
+                    const mean = [0.485, 0.456, 0.406], std = [0.229, 0.224, 0.225];
+                    
+                    for (let i = 0; i < 224 * 224; i++) {
+                        const gray = (0.299*imgData[i*4] + 0.587*imgData[i*4+1] + 0.114*imgData[i*4+2]) / 255.0; 
+                        float32Data[i] = (gray - mean[0]) / std[0];                   
+                        float32Data[i + 50176] = (gray - mean[1]) / std[1];         
+                        float32Data[i + 100352] = (gray - mean[2]) / std[2];     
+                    }
+                    
+                    const out = await onnxSession.run({ [onnxSession.inputNames[0]]: new ort.Tensor('float32', float32Data, [1, 3, 224, 224]) });
+                    const logits = out[onnxSession.outputNames[0]].data;
+                    currentEmotion = emotionDict[logits.indexOf(Math.max(...logits))];
+                    emotionLbl.innerText = currentEmotion;
+                    
+                    // Solo registrar métricas si la entrevista está corriendo
+                    if (isInterviewActive) {
+                        biometricLog.attention.push(currentAttention);
+                        biometricLog.emotions.push(currentEmotion);
+                    }
+                    
+                } else {
+                    emotionLbl.innerText = "Sin Rostro"; gazeLbl.innerText = "Sin Rostro";
+                }
+            } catch (err) { console.error(err); }
+            isInferring = false;
+        }
+
+        window.onload = loadModels;
     </script>
 </body>
 </html>
