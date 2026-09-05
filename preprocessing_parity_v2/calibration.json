@@ -1,0 +1,4 @@
+{
+    "temperature": 1.0,
+    "decision": "Temperature scaling discarded due to label smoothing naturally calibrating the network (ECE 9.15%)."
+}

@@ -390,7 +390,7 @@
                 });
                 
                 startBtn.innerText = "Cargando Modelo ONNX...";
-                onnxSession = await ort.InferenceSession.create('/static/models/fer_model_final.onnx', { executionProviders: ['wasm'] });
+                onnxSession = await ort.InferenceSession.create('/static/models/best_ft_hibrido_v2.onnx', { executionProviders: ['wasm'] });
                 
                 startBtn.innerText = "Iniciar Entrevista";
                 startBtn.disabled = false;
