@@ -213,6 +213,8 @@
             screens[screenName].classList.add('active');
         }
 
+        let currentResponseText = "";
+        
         // --- 1. Audio System (STT/TTS) ---
         function initAudioSystem() {
             const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -220,35 +222,50 @@
                 recognition = new SpeechRecognition();
                 recognition.lang = 'es-ES';
                 recognition.interimResults = true;
+                recognition.continuous = true; // Mantener escuchando aunque haya pausas largas
                 
                 recognition.onstart = () => {
                     isRecording = true;
+                    currentResponseText = "";
                     micBtn.classList.add('recording');
                     micSpan.innerText = "Terminar respuesta";
-                    statusText.innerText = "Te estoy escuchando...";
+                    statusText.innerText = "Te estoy escuchando (puedes pausar al hablar)...";
                     transcriptP.innerText = "";
                 };
                 
                 recognition.onresult = (event) => {
                     let interimTranscript = '';
+                    let finalChunk = '';
+                    
                     for (let i = event.resultIndex; i < event.results.length; ++i) {
                         if (event.results[i].isFinal) {
-                            const finalTxt = event.results[i][0].transcript;
-                            fullTranscript += `\nCandidato: ${finalTxt}`;
-                            processUserResponse(finalTxt);
+                            finalChunk += event.results[i][0].transcript + ' ';
                         } else {
                             interimTranscript += event.results[i][0].transcript;
-                            transcriptP.innerText = interimTranscript;
                         }
                     }
+                    
+                    if (finalChunk) {
+                        currentResponseText += finalChunk;
+                    }
+                    
+                    // Mostrar todo lo confirmado + lo que se está dudando
+                    transcriptP.innerText = currentResponseText + interimTranscript;
                 };
                 
                 recognition.onend = () => {
                     isRecording = false;
                     micBtn.classList.remove('recording');
+                    
                     if(isInterviewActive && !isAISpeaking) {
                         micSpan.innerText = "Responder";
                         statusText.innerText = "Es tu turno de hablar.";
+                        
+                        // Enviar respuesta al LLM solo cuando se detiene el micrófono y hay texto
+                        if (currentResponseText.trim().length > 0) {
+                            fullTranscript += `\nCandidato: ${currentResponseText.trim()}`;
+                            processUserResponse(currentResponseText.trim());
+                        }
                     }
                 };
             }
@@ -318,9 +335,12 @@
             updateTimerDisplay();
             
             timerInterval = setInterval(() => {
-                timeRemaining--;
-                updateTimerDisplay();
-                if (timeRemaining <= 0) endInterview();
+                // Solo descontar el tiempo si el usuario está grabando su respuesta
+                if (isRecording) {
+                    timeRemaining--;
+                    updateTimerDisplay();
+                    if (timeRemaining <= 0) endInterview();
+                }
             }, 1000);
             
             micBtn.disabled = false;
