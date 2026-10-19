@@ -55,12 +55,12 @@ venv.bak/
 # ==============================================================================
 
 # Model weights and checkpoints
-models/
+# models/ <- habilitado: todos los archivos <100MB, subidos directamente
 *.h5
 *.hdf5
-*.pt
-*.pth
-*.onnx
+# *.pt   <- habilitado para modelos de la tesis
+# *.pth  <- habilitado para modelos de la tesis
+# *.onnx <- habilitado para modelos de la tesis
 *.weights
 *.ckpt
 *.pb
@@ -160,6 +160,6 @@ static/models/
 # Scripts de extracción temporales
 extract_preview.py
 
-# Modelos dentro de notebooks/
+# Modelos dentro de notebooks/ (duplicados, no necesarios)
 notebooks/*.pth
 notebooks/*.onnx
