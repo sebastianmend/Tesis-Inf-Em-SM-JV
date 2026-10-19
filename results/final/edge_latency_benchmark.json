@@ -1,0 +1,39 @@
+{
+  "model_name": "Trial 21 (Final Seed 42)",
+  "parameters": {
+    "total": 15889283,
+    "trainable": 15889283
+  },
+  "file_sizes_mb": {
+    "pytorch_pth": 60.887887954711914,
+    "onnx": 60.63486289978027
+  },
+  "parity_check": {
+    "max_diff_logits": 2.51084566116333e-06,
+    "mean_diff_logits": 1.516725319561374e-06,
+    "max_diff_probs": 4.76837158203125e-07,
+    "argmax_match": true,
+    "verified": true
+  },
+  "onnx_runtime_cpu": {
+    "device": "CPU (ONNX Runtime CPUExecutionProvider)",
+    "batch_size": 1,
+    "warmup_runs": 25,
+    "benchmark_runs": 250,
+    "median_ms": 125.18264999744133,
+    "p95_ms": 175.99355999846006,
+    "mean_ms": 131.09083239972824,
+    "std_ms": 28.894975023157066
+  },
+  "pytorch_gpu": {
+    "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "batch_size": 1,
+    "median_ms": 33.8735999976052,
+    "p95_ms": 40.846330003478215,
+    "mean_ms": 33.71312319999561,
+    "std_ms": 4.3972325668063075
+  },
+  "generated_by": "scripts/reproduce_discrepancies.py",
+  "generated_at": "2026-10-16T13:47:17.752905+00:00",
+  "input_hashes": {}
+}

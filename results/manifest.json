@@ -1,0 +1,124 @@
+{
+  "manifest_version": "1.0.0",
+  "generated_at": "2026-10-15T21:31:12.762604+00:00",
+  "system_environment": {
+    "python": "3.12.10",
+    "os": "Windows 11 (10.0.26200)",
+    "torch": "2.5.1+cu121",
+    "torchvision": "0.20.1+cu121",
+    "transformers": "5.12.0",
+    "optuna": "5.0.0",
+    "scikit_learn": "1.9.0",
+    "onnxruntime": "1.27.0",
+    "numpy": "2.4.4",
+    "pandas": "3.0.3",
+    "cuda_available": true,
+    "cuda_version": "12.1",
+    "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "gpu_memory_total_mb": 8187.5
+  },
+  "models_sha256": {
+    "models/best_ft_hibrido_v2.pth": {
+      "size_bytes": 63864059,
+      "size_mb": 60.91,
+      "sha256": "fd0d152eee3def470d2c16c4dcdc18341c373b670e030f49c23d6e1b6a1ea0d1"
+    },
+    "models/best_ft_hibrido_v2.onnx": {
+      "size_bytes": 63580272,
+      "size_mb": 60.63,
+      "sha256": "cdf7753f516db0952b620fefa66d387620702f7345b4a6485d15d4e8fa14fca0"
+    },
+    "models/temp_hibrido_v2.pth": {
+      "size_bytes": 63862928,
+      "size_mb": 60.9,
+      "sha256": "5f2f80352c5edd98dc9aeeb1eaf26d04e01ea301e94ec2cf0c36c21315f8afda"
+    },
+    "models/best_hybrid_model.pth": {
+      "size_bytes": 68799114,
+      "size_mb": 65.61,
+      "sha256": "ce32075d206c01025e8ab9b2f96d9d6cdfb3647f0b1ef1d182f30aa3fe12e1f4"
+    },
+    "models/final/best_model_trial21_seed42.pth": {
+      "size_bytes": 63866954,
+      "size_mb": 60.91,
+      "sha256": "83571bfb7f9aa9dd032fe3919f5339c39f9ce46035d7c5891ba993cec8b0dc86"
+    },
+    "models/final/best_model_trial21_seed42.onnx": {
+      "size_bytes": 63580272,
+      "size_mb": 60.63,
+      "sha256": "bf87638ceaf5b030d954badd498ef90fa0c20d8638fad89797b6b8deb8456b5c"
+    }
+  },
+  "data_partitions": {
+    "class_to_idx": {
+      "Angry": 0,
+      "Disgust": 1,
+      "Fear": 2,
+      "Happy": 3,
+      "Neutral": 4,
+      "Sad": 5,
+      "Surprise": 6
+    },
+    "classes": [
+      "Angry",
+      "Disgust",
+      "Fear",
+      "Happy",
+      "Neutral",
+      "Sad",
+      "Surprise"
+    ],
+    "seeds": {
+      "standard_split_seed": 42,
+      "train_val_ratio": "80/20",
+      "cv_folds": 5,
+      "cv_seed": 42
+    },
+    "counts": {
+      "train_80_split": {
+        "Angry": 558,
+        "Disgust": 576,
+        "Fear": 224,
+        "Happy": 3865,
+        "Neutral": 2010,
+        "Sad": 1579,
+        "Surprise": 1004
+      },
+      "val_20_split": {
+        "Angry": 147,
+        "Disgust": 141,
+        "Fear": 57,
+        "Happy": 907,
+        "Neutral": 514,
+        "Sad": 403,
+        "Surprise": 286
+      },
+      "test_raf_db": {
+        "Angry": 162,
+        "Disgust": 160,
+        "Fear": 74,
+        "Happy": 1185,
+        "Neutral": 680,
+        "Sad": 478,
+        "Surprise": 329
+      },
+      "test_fer_2013": {
+        "Angry": 958,
+        "Disgust": 111,
+        "Fear": 1024,
+        "Happy": 1774,
+        "Neutral": 1233,
+        "Sad": 1247,
+        "Surprise": 831
+      }
+    },
+    "totals": {
+      "train_80": 9816,
+      "val_20": 2455,
+      "test_raf_db": 3068,
+      "test_fer_2013": 7178
+    }
+  },
+  "generated_by": "scripts/reproduce_discrepancies.py",
+  "input_hashes": {}
+}

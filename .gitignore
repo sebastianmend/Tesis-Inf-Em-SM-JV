@@ -105,3 +105,61 @@ desktop.ini
 *.swo
 *~
 .ipynb_checkpoints/
+
+# ==============================================================================
+# Archivos temporales y de trabajo (Tesis)
+# ==============================================================================
+
+# Backups locales de modelos y resultados
+backup/
+
+# Carpeta scratch de trabajo temporal
+scratch/
+
+# Archivos de texto temporales de trabajo
+scratch_*.txt
+scratch_*.py
+scratch_fase3.txt
+*_errors.txt
+nbconvert_log.txt
+test_loaders.txt
+prompt_fase3_full.txt
+prompt_fase3_section.txt
+extracted_metrics.txt
+PROMPT.md
+
+# Scripts de celda temporales
+cell_*.py
+backup_block0.py
+test_block0.py
+
+# Archivos de verificación de métricas temporales
+verification_metrics.txt
+final_verification_metrics.txt
+
+# Preprocessing parity (datos de prueba grandes)
+preprocessing_parity/
+preprocessing_parity_v1/
+preprocessing_parity_v2/
+
+# Resultados con archivos JSON muy grandes (>50MB)
+results/final/node_compat_100_inputs.json
+results/final/archive_v0_variant/*.onnx
+results/final/archive_v0_variant/*.pth
+
+# Bases de datos de Optuna (pueden crecer mucho)
+*.db
+
+# Archivos de log de entrenamiento sueltos en raíz
+eval_test*.log
+train_final*.log
+
+# Carpeta static/models (contiene modelos .onnx grandes)
+static/models/
+
+# Scripts de extracción temporales
+extract_preview.py
+
+# Modelos dentro de notebooks/
+notebooks/*.pth
+notebooks/*.onnx

@@ -1,0 +1,54 @@
+diff --git "a/C:\\Users\\Usuario\\Documents\\Universidad\\Tesis\\Code\\Tesis-Inf-Em-SM-JV\\backup\\round_H_final\\results\\final\\edge_latency_benchmark.json" "b/C:\\Users\\Usuario\\Documents\\Universidad\\Tesis\\Code\\Tesis-Inf-Em-SM-JV\\results\\final\\edge_latency_benchmark.json"
+index 85500e482..d9750f464 100644
+--- "a/C:\\Users\\Usuario\\Documents\\Universidad\\Tesis\\Code\\Tesis-Inf-Em-SM-JV\\backup\\round_H_final\\results\\final\\edge_latency_benchmark.json"
++++ "b/C:\\Users\\Usuario\\Documents\\Universidad\\Tesis\\Code\\Tesis-Inf-Em-SM-JV\\results\\final\\edge_latency_benchmark.json"
+@@ -5,13 +5,13 @@
+     "trainable": 15889283
+   },
+   "file_sizes_mb": {
+-    "pytorch_pth": 60.908273696899414,
+-    "onnx": 60.63487243652344
++    "pytorch_pth": 60.887887954711914,
++    "onnx": 60.63486289978027
+   },
+   "parity_check": {
+-    "max_diff_logits": 0.0007281899452209473,
+-    "mean_diff_logits": 0.0004640987899620086,
+-    "max_diff_probs": 7.992982864379883e-05,
++    "max_diff_logits": 2.51084566116333e-06,
++    "mean_diff_logits": 1.516725319561374e-06,
++    "max_diff_probs": 4.76837158203125e-07,
+     "argmax_match": true,
+     "verified": true
+   },
+@@ -20,20 +20,20 @@
+     "batch_size": 1,
+     "warmup_runs": 25,
+     "benchmark_runs": 250,
+-    "median_ms": 8.729199995286763,
+-    "p95_ms": 10.188324999762697,
+-    "mean_ms": 8.982622001320124,
+-    "std_ms": 1.74190998402731
++    "median_ms": 125.18264999744133,
++    "p95_ms": 175.99355999846006,
++    "mean_ms": 131.09083239972824,
++    "std_ms": 28.894975023157066
+   },
+   "pytorch_gpu": {
+     "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+     "batch_size": 1,
+-    "median_ms": 10.241350042633712,
+-    "p95_ms": 11.75214000395499,
+-    "mean_ms": 10.376716400031,
+-    "std_ms": 0.8012037919779489
++    "median_ms": 33.8735999976052,
++    "p95_ms": 40.846330003478215,
++    "mean_ms": 33.71312319999561,
++    "std_ms": 4.3972325668063075
+   },
+   "generated_by": "scripts/reproduce_discrepancies.py",
+-  "generated_at": "2026-10-15T21:31:29.970992+00:00",
++  "generated_at": "2026-10-16T13:47:17.752905+00:00",
+   "input_hashes": {}
+ }
+\ No newline at end of file

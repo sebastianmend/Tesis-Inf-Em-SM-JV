@@ -1,0 +1,60 @@
+{
+  "generated_by": "scripts/generate_stratified_mean_face_and_landmarks.py",
+  "generated_at": "2026-10-16T04:58:10.785950+00:00",
+  "input_hashes": {
+    "scripts/generate_stratified_mean_face_and_landmarks.py": "9610749f2d47e3a8a0495607dfb49e04a3b1cf9b350d4eef420a3de7bcd8a61e"
+  },
+  "sampling": {
+    "dataset": "RAF-DB Test",
+    "method": "Muestreo estratificado aleatorio determinista",
+    "seed": 42,
+    "total_sample_images": 782,
+    "images_evaluated_for_landmarks": 250,
+    "faces_detected": 216
+  },
+  "bands_definition_px": {
+    "tercio_superior": "[0, 75) px (y < 75)",
+    "tercio_medio": "[75, 149) px (75 <= y < 150)",
+    "tercio_inferior": "[149, 224) px (y >= 150)"
+  },
+  "anatomical_landmarks_y_stats": {
+    "eyebrows": {
+      "median_y": 51.29,
+      "q25_y": 46.24,
+      "q75_y": 56.06,
+      "iqr_y": 9.82,
+      "min_y": 28.69,
+      "max_y": 94.83
+    },
+    "eyes": {
+      "median_y": 78.08,
+      "q25_y": 75.28,
+      "q75_y": 81.05,
+      "iqr_y": 5.77,
+      "min_y": 59.0,
+      "max_y": 111.46
+    },
+    "nose": {
+      "median_y": 134.81,
+      "q25_y": 128.6,
+      "q75_y": 139.77,
+      "iqr_y": 11.17,
+      "min_y": 92.41,
+      "max_y": 173.62
+    },
+    "mouth": {
+      "median_y": 167.16,
+      "q25_y": 162.64,
+      "q75_y": 177.54,
+      "iqr_y": 14.91,
+      "min_y": 124.67,
+      "max_y": 221.57
+    }
+  },
+  "eyes_distribution_by_third": {
+    "tercio_superior_pct": 23.75,
+    "tercio_medio_pct": 76.25,
+    "tercio_inferior_pct": 0.0,
+    "verification_conclusion": "El 76.25% de los landmarks oculares se concentran en el Tercio Medio [75, 150). La mediana ocular se ubica en y = 78.08 px (IQR: 5.77 px). Las cejas se ubican en y = 51.29 px, la nariz en y = 134.81 px y la boca en y = 167.16 px. Esto confirma rigurosamente que los ojos caen en el tercio medio."
+  }
+}

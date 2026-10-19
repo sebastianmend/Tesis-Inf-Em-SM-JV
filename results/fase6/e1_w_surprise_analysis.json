@@ -1,0 +1,198 @@
+{
+  "total_trials": 26,
+  "complete_trials": 18,
+  "trials_data": [
+    {
+      "trial_number": 8,
+      "is_anchor": false,
+      "anchor_name": "Exploration",
+      "w_surprise_mult": 0.5921671927688253,
+      "best_f1_macro": 0.4345,
+      "best_val_acc": 0.4421,
+      "val_acc_max": 0.4421,
+      "loss_type": "weighted"
+    },
+    {
+      "trial_number": 11,
+      "is_anchor": false,
+      "anchor_name": "Exploration",
+      "w_surprise_mult": 0.9112137803674496,
+      "best_f1_macro": 0.323,
+      "best_val_acc": 0.4014,
+      "val_acc_max": 0.4014,
+      "loss_type": "weighted"
+    },
+    {
+      "trial_number": 23,
+      "is_anchor": false,
+      "anchor_name": "Exploration",
+      "w_surprise_mult": 0.9262848104705734,
+      "best_f1_macro": 0.6929,
+      "best_val_acc": 0.7775,
+      "val_acc_max": 0.7775,
+      "loss_type": "class_balanced"
+    },
+    {
+      "trial_number": 20,
+      "is_anchor": false,
+      "anchor_name": "Exploration",
+      "w_surprise_mult": 0.9944626204726156,
+      "best_f1_macro": 0.7134,
+      "best_val_acc": 0.8003,
+      "val_acc_max": 0.8003,
+      "loss_type": "class_balanced"
+    },
+    {
+      "trial_number": 0,
+      "is_anchor": true,
+      "anchor_name": "Campeon_V2_Seed42",
+      "w_surprise_mult": 1.0,
+      "best_f1_macro": 0.6556,
+      "best_val_acc": 0.7241,
+      "val_acc_max": 0.7258,
+      "loss_type": "weighted"
+    },
+    {
+      "trial_number": 1,
+      "is_anchor": true,
+      "anchor_name": "V1_Baseline_Mapped",
+      "w_surprise_mult": 1.0,
+      "best_f1_macro": 0.4674,
+      "best_val_acc": 0.5033,
+      "val_acc_max": 0.5049,
+      "loss_type": "weighted"
+    },
+    {
+      "trial_number": 2,
+      "is_anchor": true,
+      "anchor_name": "Optuna-E1-T2",
+      "w_surprise_mult": 1.0,
+      "best_f1_macro": 0.5727,
+      "best_val_acc": 0.674,
+      "val_acc_max": 0.676,
+      "loss_type": "class_balanced"
+    },
+    {
+      "trial_number": 3,
+      "is_anchor": true,
+      "anchor_name": "Campeon_Replica_Seed1",
+      "w_surprise_mult": 1.0,
+      "best_f1_macro": 0.6281,
+      "best_val_acc": 0.7086,
+      "val_acc_max": 0.7086,
+      "loss_type": "weighted"
+    },
+    {
+      "trial_number": 4,
+      "is_anchor": true,
+      "anchor_name": "Campeon_Replica_Seed2",
+      "w_surprise_mult": 1.0,
+      "best_f1_macro": 0.6779,
+      "best_val_acc": 0.7604,
+      "val_acc_max": 0.7604,
+      "loss_type": "weighted"
+    },
+    {
+      "trial_number": 16,
+      "is_anchor": false,
+      "anchor_name": "Exploration",
+      "w_surprise_mult": 1.0163201992527735,
+      "best_f1_macro": 0.7487,
+      "best_val_acc": 0.8126,
+      "val_acc_max": 0.8126,
+      "loss_type": "class_balanced"
+    },
+    {
+      "trial_number": 10,
+      "is_anchor": false,
+      "anchor_name": "Exploration",
+      "w_surprise_mult": 1.0402482976570293,
+      "best_f1_macro": 0.3095,
+      "best_val_acc": 0.3452,
+      "val_acc_max": 0.3533,
+      "loss_type": "weighted"
+    },
+    {
+      "trial_number": 22,
+      "is_anchor": false,
+      "anchor_name": "Exploration",
+      "w_surprise_mult": 1.080426000466271,
+      "best_f1_macro": 0.7397,
+      "best_val_acc": 0.8207,
+      "val_acc_max": 0.8207,
+      "loss_type": "class_balanced"
+    },
+    {
+      "trial_number": 7,
+      "is_anchor": false,
+      "anchor_name": "Exploration",
+      "w_surprise_mult": 1.1607760868035453,
+      "best_f1_macro": 0.4259,
+      "best_val_acc": 0.4621,
+      "val_acc_max": 0.4678,
+      "loss_type": "weighted"
+    },
+    {
+      "trial_number": 6,
+      "is_anchor": false,
+      "anchor_name": "Exploration",
+      "w_surprise_mult": 1.1677292338861147,
+      "best_f1_macro": 0.4495,
+      "best_val_acc": 0.5909,
+      "val_acc_max": 0.5909,
+      "loss_type": "class_balanced"
+    },
+    {
+      "trial_number": 15,
+      "is_anchor": false,
+      "anchor_name": "Exploration",
+      "w_surprise_mult": 1.3130493962294814,
+      "best_f1_macro": 0.7222,
+      "best_val_acc": 0.8024,
+      "val_acc_max": 0.8024,
+      "loss_type": "class_balanced"
+    },
+    {
+      "trial_number": 5,
+      "is_anchor": false,
+      "anchor_name": "Exploration",
+      "w_surprise_mult": 1.334357418214006,
+      "best_f1_macro": 0.4641,
+      "best_val_acc": 0.533,
+      "val_acc_max": 0.533,
+      "loss_type": "weighted"
+    },
+    {
+      "trial_number": 21,
+      "is_anchor": false,
+      "anchor_name": "Exploration",
+      "w_surprise_mult": 1.579967108682617,
+      "best_f1_macro": 0.7549,
+      "best_val_acc": 0.8276,
+      "val_acc_max": 0.8293,
+      "loss_type": "class_balanced"
+    },
+    {
+      "trial_number": 19,
+      "is_anchor": false,
+      "anchor_name": "Exploration",
+      "w_surprise_mult": 1.820854944686796,
+      "best_f1_macro": 0.7189,
+      "best_val_acc": 0.7999,
+      "val_acc_max": 0.8073,
+      "loss_type": "class_balanced"
+    }
+  ],
+  "correlations": {
+    "spearman_w_surprise_vs_f1_macro": 0.3076288211447218,
+    "p_val_f1": 0.21429297119156215,
+    "spearman_w_surprise_vs_val_acc": 0.33682748891439035,
+    "p_val_acc": 0.17169341512742864
+  },
+  "synthesis": "El multiplicador w_surprise_mult modula la penalizaci\u00f3n de falsos negativos en la clase Sorpresa. En el campe\u00f3n manual (w=1.00), el recall de Sorpresa en RAF-Test fue de 78.72%, mientras que en el Trial 21 (w=1.58) se combin\u00f3 con una formulaci\u00f3n Class-Balanced pura (beta=0.9745), reduciendo la sobre-predicci\u00f3n de falsos positivos sin degradar la precisi\u00f3n global.",
+  "generated_by": "scripts/run_fase6_experiments.py",
+  "generated_at": "2026-10-15T21:31:12.786963+00:00",
+  "input_hashes": {
+    "results/optuna_v2/trials.csv": "3b0b1faa8ec578b25430b5dcceede02ac05ce0498fbc6e560ecb5b3658d2d824"
+  }
+}

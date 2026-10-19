@@ -1,0 +1,27 @@
+{
+  "exponential_moving_average": {
+    "flag_name": "USE_TEMPORAL_SMOOTHING",
+    "default_value": false,
+    "formula": "S_t = alpha * P_t + (1 - alpha) * S_{t-1}",
+    "recommended_alpha": 0.35,
+    "status": "NO VALIDADO cuantitativamente (ausencia de dataset de video continuo con etiquetas cuadro a cuadro)."
+  },
+  "confidence_margin_threshold": {
+    "flag_name": "USE_CONFIDENCE_MARGIN_THRESHOLD",
+    "default_value": false,
+    "formula": "margin = prob_top1 - prob_top2; if margin < theta then label = \"Indeterminado\"",
+    "recommended_theta": 0.15,
+    "status": "NO VALIDADO cuantitativamente en entorno de producci\u00f3n."
+  },
+  "mediapipe_blendshapes_coherence": {
+    "flag_name": "USE_BLENDSHAPES_SURPRISE_GATE",
+    "default_value": false,
+    "description": "Chequeo de coherencia cinem\u00e1tica: Surprise requiere jawOpen > 0.30 Y (browInnerUp > 0.25 O eyeWide > 0.20)",
+    "status": "HIP\u00d3TESIS EXPLORATORIA (no activada por defecto)."
+  },
+  "generated_by": "scripts/run_fase6_experiments.py",
+  "generated_at": "2026-10-15T21:31:12.960438+00:00",
+  "input_hashes": {
+    "templates/index.html": "49786458eeb4338e3fb10530c74affd90b04a4875ed15e696518e869890ab860"
+  }
+}

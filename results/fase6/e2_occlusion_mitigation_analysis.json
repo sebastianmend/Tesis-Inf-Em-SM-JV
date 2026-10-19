@@ -1,0 +1,54 @@
+{
+  "protocol": "Oclusi\u00f3n sint\u00e9tica por bandas anat\u00f3micas en test set RAF-DB (3,068 im\u00e1genes)",
+  "per_occlusion_metrics": {
+    "none": {
+      "overall_acc": 0.757496740547588,
+      "disgust_ratio": 1.5125,
+      "disgust_f1": 0.4527363184079602,
+      "disgust_precision": 0.3760330578512397,
+      "disgust_recall": 0.56875,
+      "surprise_recall": 0.7872340425531915,
+      "surprise_precision": 0.7708333333333334,
+      "surprise_f1": 0.7789473684210526,
+      "surprise_ratio": 1.0212765957446808
+    },
+    "bottom": {
+      "overall_acc": 0.60625814863103,
+      "disgust_ratio": 3.28125,
+      "disgust_f1": 0.28029197080291973,
+      "disgust_precision": 0.18285714285714286,
+      "disgust_recall": 0.6,
+      "surprise_recall": 0.5714285714285714,
+      "surprise_precision": 0.6287625418060201,
+      "surprise_f1": 0.5987261146496815,
+      "surprise_ratio": 0.9088145896656535
+    },
+    "middle": {
+      "overall_acc": 0.6704693611473272,
+      "disgust_ratio": 1.50625,
+      "disgust_f1": 0.3092269326683292,
+      "disgust_precision": 0.2572614107883817,
+      "disgust_recall": 0.3875,
+      "surprise_recall": 0.5866261398176292,
+      "surprise_precision": 0.6843971631205674,
+      "surprise_f1": 0.6317512274959084,
+      "surprise_ratio": 0.8571428571428571
+    },
+    "top": {
+      "overall_acc": 0.64374185136897,
+      "disgust_ratio": 2.475,
+      "disgust_f1": 0.33093525179856115,
+      "disgust_precision": 0.23232323232323232,
+      "disgust_recall": 0.575,
+      "surprise_recall": 0.46808510638297873,
+      "surprise_precision": 0.8191489361702128,
+      "surprise_f1": 0.5957446808510638,
+      "surprise_ratio": 0.5714285714285714
+    }
+  },
+  "generated_by": "scripts/run_fase6_experiments.py",
+  "generated_at": "2026-10-15T21:31:12.799731+00:00",
+  "input_hashes": {
+    "models/final/best_model_trial21_seed42.onnx": "2156308f864e2d065f4baa7ccfff0cd3d765543a125cd1f4e15beaeddefb6677"
+  }
+}

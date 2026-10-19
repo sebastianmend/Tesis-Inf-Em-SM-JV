@@ -1,0 +1,608 @@
+Línea 8054: {"step_index":7465,"source":"MODEL","type":"PLANNER_RESPONSE","status":"DONE","created_at":"2026-10-14T22:41:20Z","tool_calls":[{"name":"run_command","args":{"CommandLine":".\\venv\\Scripts\\python.exe scripts/train_exact_trial21.py","Cwd":"c:\\Users\\Usuario\\Documents\\Universidad\\Tesis\\Code\\Tesis-Inf-Em-SM-JV","WaitMsBeforeAsync":5000,"toolAction":"Running train_exact_trial21.py","toolSummary":"Execute exact Trial 21 training"}}]}
+Línea 8172: {"step_index":7584,"source":"MODEL","type":"PLANNER_RESPONSE","status":"DONE","created_at":"2026-10-14T23:08:40Z","content":"Evaluando FER-2013 Test. Concluyendo en breves segundos."}
+Línea 13484: {"step_index":12902,"source":"MODEL","type":"GENERIC","status":"DONE","created_at":"2026-10-15T22:43:28Z","content":"Created At: 2026-10-15T17:43:28-05:00\nCompleted At: 2026-10-15T17:43:28-05:00\nTask: 742dba0c-27cb-4e9a-8184-0d52f6e7238c/task-12896\nStatus: DONE\nLog: C:\\Users\\Usuario\\.gemini\\antigravity-ide\\brain\\742dba0c-27cb-4e9a-8184-0d52f6e7238c\\.system_generated\\tasks\\task-12896.log\nLog output:\n<truncated 7 lines>\n86\r\ntau=0.10: Disgust recall = 45.95%, F1 = 0.3991\r\ntau=0.15: Disgust recall = 47.75%, F1 = 0.4008\r\ntau=0.20: Disgust recall = 47.75%, F1 = 0.4021\r\ntau=0.25: Disgust recall = 48.65%, F1 = 0.4016\r\nMATCH! tau=0.30: Disgust recall = 50.45%, F1 = 0.4029\r\nMATCH! tau=0.35: Disgust recall = 50.45%, F1 = 0.4040\r\nMATCH! tau=0.40: Disgust recall = 50.45%, ... [truncado]
+results/round_K_notes.md:64:   - El resultado en **PyTorch GPU TF32 (84.22% en RAF-DB Test / 48.58% en FER-2013 Test)** se presenta como fila secundaria rotulada con su respectivo backend empírico. (Se corrige la cifra 48.65% por la oficial 48.58% [EVIDENCIA: results/final/backend_table.json:35]; el valor 48.65% provino del recall de Disgust en FER-2013 Test con tau=0.25 [EVIDENCIA: transcript line 13484], confundido con exactitud).
+Campo                    | Línea | Origen             | Estado     | Línea literal en script
+--------------------------------------------------------------------------------------------------------------
+trial_number             | 92    | literal            | IGUAL      | 'trial_number': 21,
+seed                     | 93    | lee de trials.csv  | IGUAL      | 'seed': int(t21_row['seed']),
+lr_backbone              | 94    | lee de trials.csv  | IGUAL      | 'lr_backbone': float(t21_row['lr_backbone']),
+lr_head                  | 95    | lee de trials.csv  | IGUAL      | 'lr_head': float(t21_row['lr_head']),
+weight_decay             | 96    | lee de trials.csv  | IGUAL      | 'weight_decay': float(t21_row['weight_decay']),
+dropout                  | 97    | lee de trials.csv  | IGUAL      | 'dropout': float(t21_row['dropout']),
+loss_type                | 98    | lee de trials.csv  | IGUAL      | 'loss_type': str(t21_row['loss_type']),
+beta                     | 99    | lee de trials.csv  | IGUAL      | 'beta': float(t21_row['beta']),
+w_surprise_mult          | 100   | lee de trials.csv  | IGUAL      | 'w_surprise_mult': float(t21_row['w_surprise_mult']),
+label_smoothing          | 101   | lee de trials.csv  | IGUAL      | 'label_smoothing': float(t21_row['label_smoothing']),
+scheduler                | 102   | lee de trials.csv  | IGUAL      | 'scheduler': str(t21_row['scheduler']),
+max_epochs               | 103   | literal            | N/A en csv | 'max_epochs': 35,
+patience_early_stopping  | 104   | literal            | N/A en csv | 'patience_early_stopping': 6
+
+Verificación de tasa de aprendizaje en train_log_trial21_seed42.csv:
+lr época 1: 0.00033135906021 vs trials.csv lr_backbone: 0.00033135906021 -> IGUAL
+Épocas calculadas de cambio de lr por scheduler ReduceLROnPlateau: [18, 27, 30]
+  * Época 18: 0.00033136 -> 0.00016568 (reducción a 0.5x)
+  * Época 27: 0.00016568 -> 0.00008284 (reducción a 0.5x)
+  * Época 30: 0.00008284 -> 0.00004142 (reducción a 0.5x)
+
+[ÉXITO] Todos los hiperparámetros verificados con paridad exacta.
+Campo                    | Línea | Origen             | Estado     | Línea literal en script
+--------------------------------------------------------------------------------------------------------------
+trial_number             | 92    | literal            | DISTINTO   | 'trial_number': 99,
+seed                     | 93    | lee de trials.csv  | IGUAL      | 'seed': int(t21_row['seed']),
+lr_backbone              | 94    | lee de trials.csv  | IGUAL      | 'lr_backbone': float(t21_row['lr_backbone']),
+lr_head                  | 95    | lee de trials.csv  | IGUAL      | 'lr_head': float(t21_row['lr_head']),
+weight_decay             | 96    | lee de trials.csv  | IGUAL      | 'weight_decay': float(t21_row['weight_decay']),
+dropout                  | 97    | lee de trials.csv  | IGUAL      | 'dropout': float(t21_row['dropout']),
+loss_type                | 98    | lee de trials.csv  | IGUAL      | 'loss_type': str(t21_row['loss_type']),
+beta                     | 99    | lee de trials.csv  | IGUAL      | 'beta': float(t21_row['beta']),
+w_surprise_mult          | 100   | lee de trials.csv  | IGUAL      | 'w_surprise_mult': float(t21_row['w_surprise_mult']),
+label_smoothing          | 101   | lee de trials.csv  | IGUAL      | 'label_smoothing': float(t21_row['label_smoothing']),
+scheduler                | 102   | lee de trials.csv  | IGUAL      | 'scheduler': str(t21_row['scheduler']),
+max_epochs               | 103   | literal            | N/A en csv | 'max_epochs': 35,
+patience_early_stopping  | 104   | literal            | N/A en csv | 'patience_early_stopping': 6
+
+Verificación de tasa de aprendizaje en train_log_trial21_seed42.csv:
+lr época 1: 0.00033135906021 vs trials.csv lr_backbone: 0.00033135906021 -> IGUAL
+Épocas calculadas de cambio de lr por scheduler ReduceLROnPlateau: [18, 27, 30]
+  * Época 18: 0.00033136 -> 0.00016568 (reducción a 0.5x)
+  * Época 27: 0.00016568 -> 0.00008284 (reducción a 0.5x)
+  * Época 30: 0.00008284 -> 0.00004142 (reducción a 0.5x)
+
+[FALLO DE PARIDAD] Se encontraron discrepancias.
+=== REPORTE COMPLETO DE DISCREPANCIAS DE ARGMAX ENTRE BACKENDS ===
+
+RAF-DB Test: 2584/3068 (84.2243%) PyTorch vs 2582/3068 (84.1591%) ONNX
+Total discrepancias: 2
+  * idx=2258: real=Neutral (4), PyTorch=Neutral (4), ONNX=Disgust (1), margen_onnx=0.002728, tipo=accuracy_flip_pt_correct_onnx_wrong
+  * idx=2725: real=Sad (5), PyTorch=Sad (5), ONNX=Disgust (1), margen_onnx=0.000803, tipo=accuracy_flip_pt_correct_onnx_wrong
+
+FER-2013 Test: 3487/7178 (48.579%) PyTorch vs 3486/7178 (48.5651%) ONNX
+Total discrepancias: 5
+  * idx=219: real=Angry (0), PyTorch=Angry (0), ONNX=Neutral (4), margen_onnx=0.000127, tipo=accuracy_flip_pt_correct_onnx_wrong
+  * idx=355: real=Angry (0), PyTorch=Sad (5), ONNX=Neutral (4), margen_onnx=0.005520, tipo=joint_error_divergent_prediction
+  * idx=1650: real=Fear (2), PyTorch=Surprise (6), ONNX=Happy (3), margen_onnx=0.008309, tipo=joint_error_divergent_prediction
+  * idx=2452: real=Happy (3), PyTorch=Sad (5), ONNX=Disgust (1), margen_onnx=0.000693, tipo=joint_error_divergent_prediction
+  * idx=7110: real=Surprise (6), PyTorch=Sad (5), ONNX=Angry (0), margen_onnx=0.007674, tipo=joint_error_divergent_prediction
+
+Guardado exitoso en C:\Users\Usuario\Documents\Universidad\Tesis\Code\Tesis-Inf-Em-SM-JV\results\final\backend_flips.json
+reports/fase3.md:55:| 22 | 0.7397 | 82.07% | 82.07% | 1.41e-04 | 1.18e-03 | 0.0589 | 0.3933 | class_balanced | 0.972196 | 1.0804 |
+reports/fase4.md:20:| ROC-AUC Macro | 0.9022 | 0.9523 | +0.0501 | [+0.0323, +0.0679] | 11.698 | 7.798 | 0.0015 | 0.0219 | SÍ |
+reports/fase4.md:26:| Surprise F1 | 0.7812 | 0.8358 | +0.0546 | [+0.0130, +0.0962] | 5.463 | 3.642 | 0.0219 | 0.2412 | NO |
+reports/fase6.md:12:- **Causa Determinada Empíricamente de la Discrepancia 84.16% vs 84.22%:** Al evaluar el modelo final PyTorch frente a ONNX Runtime CPU en RAF-DB Test (N=3068), exactamente **2 imágenes cambian de predicción** debido a diferencias infinitesimales de punto flotante en muestras límite: **índice 2258** (clase real Neutral, acertada por PyTorch pero clasificada como Disgust por ONNX) e **índice 2725** (clase real Sad, acertada por PyTorch pero clasificada como Disgust por ONNX). PyTorch acierta 2584/3068 (84.22%) y ONNX acierta 2582/3068 (84.16%) (ver `results/fase6/discrepancy_8416_vs_8422.json` (procedencia no verificada)).
+================================================================================
+VERIFICADOR DE CONSISTENCIA NUMÉRICA Y COBERTURA EN DISCO v6
+Modo: AUDITORÍA ESTÁNDAR
+================================================================================
+
+================================================================================
+LISTA BLANCA COMPLETA DE TOKENS NUMÉRICOS (v6 - AUDITORÍA ESTRICTA)
+Total de tokens permitidos fuera de celdas de tabla: 44
+================================================================================
+Token        | Motivo / Justificación Técnica
+--------------------------------------------------------------------------------
+1            | Numeración de sección de primer nivel §1
+2            | Numeración de sección de primer nivel §2
+3            | Numeración de sección de primer nivel §3
+4            | Numeración de sección de primer nivel §4
+5            | Numeración de sección de primer nivel §5
+6            | Numeración de sección de primer nivel §6
+7            | Numeración de sección de primer nivel §7
+1.1          | Subsección jerárquica §1.1
+1.2          | Subsección jerárquica §1.2
+1.3          | Subsección jerárquica §1.3
+2.1          | Subsección jerárquica §2.1
+2.2          | Subsección jerárquica §2.2
+2.3          | Subsección jerárquica §2.3
+3.1          | Subsección jerárquica §3.1
+3.2          | Subsección jerárquica §3.2
+3.3          | Subsección jerárquica §3.3
+5.1          | Subsección jerárquica §5.1
+5.2          | Subsección jerárquica §5.2
+5.3          | Subsección jerárquica §5.3
+2013         | Identificador oficial del conjunto de datos FER-2013
+2026         | Año oficial de titulación y auditoría experimental
+0.05         | Nivel de significancia alfa global declarado (alpha=0.05)
+1000         | Número de remuestreos bootstrap declarado (B=1000)
+16           | Número de hipótesis en familia por dataset para corrección de Holm (m=16)
+32           | Número de contrastes en familia global combinada de Holm (m=32)
+95%          | Nivel de confianza declarado para intervalos bootstrap y Nadeau-Bengio (IC 95%)
+95           | Nivel de confianza entero declarado para intervalos bootstrap
+2.776445     | Valor crítico t de Student con 4 grados de libertad para IC 95% Nadeau-Bengio
+4            | Grados de libertad (K-1=4) de validación cruzada de 5 folds
+0            | Valor nulo de referencia para contraste de hipótesis (z > 0 y cruce de cero en IC)
+0.075        | P-valor corregido Holm de referencia en familia global m=32 (p_Holm ~ 0.075)
+80           | Proporción de entrenamiento en partición canónica (split 80/20)
+20           | Proporción de validación en partición canónica (split 80/20)
+42           | Semilla determinista canónica para particiones, entrenamiento y reproducibilidad
+1            | Semilla determinista secundaria para réplica de ruido del campeón
+2            | Semilla determinista terciaria para réplica de ruido del campeón
+466          | Número de línea de código de templates/index.html analizada
+255.0        | Divisor de normalización en escala flotante de templates/index.html
+0.299        | Coeficiente ITU-R BT.601 canal R para escala de grises
+0.587        | Coeficiente ITU-R BT.601 canal G para escala de grises
+0.114        | Coeficiente ITU-R BT.601 canal B para escala de grises
+21           | Identificador numérico del ensayo óptimo Trial 21 seleccionado en Optuna
+15           | Número de bins estándar para cálculo de Expected Calibration Error (ECE-15)
+601          | Recomendación UIT-R BT.601 para coeficientes de luminancia de escala de grises
+================================================================================
+
+Manifiesto cargado: 996 interpolaciones registradas.
+  [VERIFICACIÓN SHA256 MODELOS] model_Hibrido_sha256 coincide con models/final/best_model_trial21_seed42.onnx (2156308f864e2d06...)
+  [VERIFICACIÓN SHA256 MODELOS] model_PureCNN_sha256 coincide con models/final/pure_cnn.onnx (baa7ca3a3139b161...)
+  [VERIFICACIÓN SHA256 MODELOS] model_MobileViT_sha256 coincide con models/final/mobilevit.onnx (da8fabe4760840fb...)
+[VERIFICACIÓN R13] Todos los archivos JSON referenciados contienen campos presentes.
+
+REPORTE DE COBERTURA NUMÉRICA POR .MD (VERIFICADOR v6):
+Archivo                              | Total  | Manifiesto (%)  | Lista Blanca (%)   | SIN VERIFICAR 
+------------------------------------------------------------------------------------------------
+reports/fase3.md                     | 163    | 149   ( 91.4%) | 14    (  8.6%)   | 0             
+reports/fase4.md                     | 406    | 369   ( 90.9%) | 37    (  9.1%)   | 0             
+reports/fase5.md                     | 197    | 176   ( 89.3%) | 21    ( 10.7%)   | 0             
+reports/fase6.md                     | 131    | 122   ( 93.1%) | 9     (  6.9%)   | 0             
+reports/resumen_ejecutivo.md         | 116    | 100   ( 86.2%) | 16    ( 13.8%)   | 0             
+reports/informe_final_consolidado.md | 226    | 197   ( 87.2%) | 29    ( 12.8%)   | 0             
+------------------------------------------------------------------------------------------------
+TOTAL                                | 1239   | 1113  ( 89.8%) | 126   ( 10.2%)   | 0             
+
+USO DETALLADO DE LISTA BLANCA POR INFORME:
+Token        | Motivo                                                            | Usos por informe
+-------------------------------------------------------------------------------------------------------------------
+1            | Numeración de sección de primer nivel §1                          | fase3: 1, fase4: 1, fase6: 1, informe_final_consolidado: 3
+2            | Numeración de sección de primer nivel §2                          | fase3: 1, fase4: 1, fase5: 1, fase6: 1, informe_final_consolidado: 2
+3            | Numeración de sección de primer nivel §3                          | fase3: 2, fase4: 1, informe_final_consolidado: 3
+4            | Numeración de sección de primer nivel §4                          | fase3: 1, fase4: 1, informe_final_consolidado: 1
+5            | Numeración de sección de primer nivel §5                          | fase3: 3, fase4: 5, fase5: 2, informe_final_consolidado: 1
+6            | Numeración de sección de primer nivel §6                          | fase6: 1, informe_final_consolidado: 3
+7            | Numeración de sección de primer nivel §7                          | informe_final_consolidado: 1
+1.1          | Subsección jerárquica §1.1                                        | fase3: 1, fase4: 2
+1.2          | Subsección jerárquica §1.2                                        | fase3: 1
+1.3          | Subsección jerárquica §1.3                                        | 0 usos
+2.1          | Subsección jerárquica §2.1                                        | fase6: 1
+2.2          | Subsección jerárquica §2.2                                        | fase6: 1
+2.3          | Subsección jerárquica §2.3                                        | fase6: 1
+3.1          | Subsección jerárquica §3.1                                        | 0 usos
+3.2          | Subsección jerárquica §3.2                                        | 0 usos
+3.3          | Subsección jerárquica §3.3                                        | 0 usos
+5.1          | Subsección jerárquica §5.1                                        | fase5: 1
+5.2          | Subsección jerárquica §5.2                                        | fase5: 1
+5.3          | Subsección jerárquica §5.3                                        | fase5: 1
+2013         | Identificador oficial del conjunto de datos FER-2013              | fase3: 1, fase4: 9, fase5: 3, fase6: 1, informe_final_consolidado: 7, resumen_ejecutivo: 9
+2026         | Año oficial de titulación y auditoría experimental                | informe_final_consolidado: 1
+0.05         | Nivel de significancia alfa global declarado (alpha=0.05)         | fase4: 1
+1000         | Número de remuestreos bootstrap declarado (B=1000)                | fase4: 1, fase5: 2
+16           | Número de hipótesis en familia por dataset para corrección de Hol | fase4: 5
+32           | Número de contrastes en familia global combinada de Holm (m=32)   | fase4: 1
+95%          | Nivel de confianza declarado para intervalos bootstrap y Nadeau-B | fase4: 3, fase5: 2, informe_final_consolidado: 4, resumen_ejecutivo: 1
+95           | Nivel de confianza entero declarado para intervalos bootstrap     | 0 usos
+2.776445     | Valor crítico t de Student con 4 grados de libertad para IC 95% N | 0 usos
+4            | Grados de libertad (K-1=4) de validación cruzada de 5 folds       | fase3: 1, fase4: 1, informe_final_consolidado: 1
+0            | Valor nulo de referencia para contraste de hipótesis (z > 0 y cru | fase6: 1
+0.075        | P-valor corregido Holm de referencia en familia global m=32 (p_Ho | fase4: 1
+80           | Proporción de entrenamiento en partición canónica (split 80/20)   | fase3: 1
+20           | Proporción de validación en partición canónica (split 80/20)      | fase3: 1
+42           | Semilla determinista canónica para particiones, entrenamiento y r | fase3: 1, fase4: 2, fase5: 2, fase6: 1, informe_final_consolidado: 1, resumen_ejecutivo: 1
+1            | Semilla determinista secundaria para réplica de ruido del campeón | fase3: 1, fase4: 1, fase6: 1, informe_final_consolidado: 3
+2            | Semilla determinista terciaria para réplica de ruido del campeón  | fase3: 1, fase4: 1, fase5: 1, fase6: 1, informe_final_consolidado: 2
+466          | Número de línea de código de templates/index.html analizada       | fase5: 1, informe_final_consolidado: 1
+255.0        | Divisor de normalización en escala flotante de templates/index.ht | 0 usos
+0.299        | Coeficiente ITU-R BT.601 canal R para escala de grises            | fase5: 1
+0.587        | Coeficiente ITU-R BT.601 canal G para escala de grises            | fase5: 1
+0.114        | Coeficiente ITU-R BT.601 canal B para escala de grises            | fase5: 1
+21           | Identificador numérico del ensayo óptimo Trial 21 seleccionado en | fase4: 2, resumen_ejecutivo: 3
+15           | Número de bins estándar para cálculo de Expected Calibration Erro | fase4: 1, informe_final_consolidado: 1, resumen_ejecutivo: 2
+601          | Recomendación UIT-R BT.601 para coeficientes de luminancia de esc | fase5: 2
+
+RESULTADO FINAL:
+[ÉXITO] Verificación completada sin discrepancias (0 errores, 0 valores sin verificar).
+================================================================================
+VERIFICADOR DE CONSISTENCIA NUMÉRICA Y COBERTURA EN DISCO v6
+Modo: SABOTAJE 15
+================================================================================
+
+================================================================================
+LISTA BLANCA COMPLETA DE TOKENS NUMÉRICOS (v6 - AUDITORÍA ESTRICTA)
+Total de tokens permitidos fuera de celdas de tabla: 44
+================================================================================
+Token        | Motivo / Justificación Técnica
+--------------------------------------------------------------------------------
+1            | Numeración de sección de primer nivel §1
+2            | Numeración de sección de primer nivel §2
+3            | Numeración de sección de primer nivel §3
+4            | Numeración de sección de primer nivel §4
+5            | Numeración de sección de primer nivel §5
+6            | Numeración de sección de primer nivel §6
+7            | Numeración de sección de primer nivel §7
+1.1          | Subsección jerárquica §1.1
+1.2          | Subsección jerárquica §1.2
+1.3          | Subsección jerárquica §1.3
+2.1          | Subsección jerárquica §2.1
+2.2          | Subsección jerárquica §2.2
+2.3          | Subsección jerárquica §2.3
+3.1          | Subsección jerárquica §3.1
+3.2          | Subsección jerárquica §3.2
+3.3          | Subsección jerárquica §3.3
+5.1          | Subsección jerárquica §5.1
+5.2          | Subsección jerárquica §5.2
+5.3          | Subsección jerárquica §5.3
+2013         | Identificador oficial del conjunto de datos FER-2013
+2026         | Año oficial de titulación y auditoría experimental
+0.05         | Nivel de significancia alfa global declarado (alpha=0.05)
+1000         | Número de remuestreos bootstrap declarado (B=1000)
+16           | Número de hipótesis en familia por dataset para corrección de Holm (m=16)
+32           | Número de contrastes en familia global combinada de Holm (m=32)
+95%          | Nivel de confianza declarado para intervalos bootstrap y Nadeau-Bengio (IC 95%)
+95           | Nivel de confianza entero declarado para intervalos bootstrap
+2.776445     | Valor crítico t de Student con 4 grados de libertad para IC 95% Nadeau-Bengio
+4            | Grados de libertad (K-1=4) de validación cruzada de 5 folds
+0            | Valor nulo de referencia para contraste de hipótesis (z > 0 y cruce de cero en IC)
+0.075        | P-valor corregido Holm de referencia en familia global m=32 (p_Holm ~ 0.075)
+80           | Proporción de entrenamiento en partición canónica (split 80/20)
+20           | Proporción de validación en partición canónica (split 80/20)
+42           | Semilla determinista canónica para particiones, entrenamiento y reproducibilidad
+1            | Semilla determinista secundaria para réplica de ruido del campeón
+2            | Semilla determinista terciaria para réplica de ruido del campeón
+466          | Número de línea de código de templates/index.html analizada
+255.0        | Divisor de normalización en escala flotante de templates/index.html
+0.299        | Coeficiente ITU-R BT.601 canal R para escala de grises
+0.587        | Coeficiente ITU-R BT.601 canal G para escala de grises
+0.114        | Coeficiente ITU-R BT.601 canal B para escala de grises
+21           | Identificador numérico del ensayo óptimo Trial 21 seleccionado en Optuna
+15           | Número de bins estándar para cálculo de Expected Calibration Error (ECE-15)
+601          | Recomendación UIT-R BT.601 para coeficientes de luminancia de escala de grises
+================================================================================
+
+Manifiesto cargado: 996 interpolaciones registradas.
+  [VERIFICACIÓN SHA256 MODELOS] model_Hibrido_sha256 coincide con models/final/best_model_trial21_seed42.onnx (2156308f864e2d06...)
+  [VERIFICACIÓN SHA256 MODELOS] model_PureCNN_sha256 coincide con models/final/pure_cnn.onnx (baa7ca3a3139b161...)
+  [VERIFICACIÓN SHA256 MODELOS] model_MobileViT_sha256 coincide con models/final/mobilevit.onnx (da8fabe4760840fb...)
+[VERIFICACIÓN R13] Todos los archivos JSON referenciados contienen campos presentes.
+  [SABOTAJE MODO 15] Sustituciones realizadas: 1 ocurrencia(s) de '| **PyTorch GPU TF32 (entrenamiento / ref)** | FER-2013 Test (Cross-Domain) | **48.58% [47.38%, 49.74%]** | **0.3983** |' reemplazadas en reports/informe_final_consolidado.md.
+
+REPORTE DE COBERTURA NUMÉRICA POR .MD (VERIFICADOR v6):
+Archivo                              | Total  | Manifiesto (%)  | Lista Blanca (%)   | SIN VERIFICAR 
+------------------------------------------------------------------------------------------------
+reports/fase3.md                     | 163    | 149   ( 91.4%) | 14    (  8.6%)   | 0             
+reports/fase4.md                     | 406    | 369   ( 90.9%) | 37    (  9.1%)   | 0             
+reports/fase5.md                     | 197    | 176   ( 89.3%) | 21    ( 10.7%)   | 0             
+reports/fase6.md                     | 131    | 122   ( 93.1%) | 9     (  6.9%)   | 0             
+reports/resumen_ejecutivo.md         | 116    | 100   ( 86.2%) | 16    ( 13.8%)   | 0             
+reports/informe_final_consolidado.md | 226    | 197   ( 87.2%) | 29    ( 12.8%)   | 0             
+------------------------------------------------------------------------------------------------
+TOTAL                                | 1239   | 1113  ( 89.8%) | 126   ( 10.2%)   | 0             
+
+USO DETALLADO DE LISTA BLANCA POR INFORME:
+Token        | Motivo                                                            | Usos por informe
+-------------------------------------------------------------------------------------------------------------------
+1            | Numeración de sección de primer nivel §1                          | fase3: 1, fase4: 1, fase6: 1, informe_final_consolidado: 3
+2            | Numeración de sección de primer nivel §2                          | fase3: 1, fase4: 1, fase5: 1, fase6: 1, informe_final_consolidado: 2
+3            | Numeración de sección de primer nivel §3                          | fase3: 2, fase4: 1, informe_final_consolidado: 3
+4            | Numeración de sección de primer nivel §4                          | fase3: 1, fase4: 1, informe_final_consolidado: 1
+5            | Numeración de sección de primer nivel §5                          | fase3: 3, fase4: 5, fase5: 2, informe_final_consolidado: 1
+6            | Numeración de sección de primer nivel §6                          | fase6: 1, informe_final_consolidado: 3
+7            | Numeración de sección de primer nivel §7                          | informe_final_consolidado: 1
+1.1          | Subsección jerárquica §1.1                                        | fase3: 1, fase4: 2
+1.2          | Subsección jerárquica §1.2                                        | fase3: 1
+1.3          | Subsección jerárquica §1.3                                        | 0 usos
+2.1          | Subsección jerárquica §2.1                                        | fase6: 1
+2.2          | Subsección jerárquica §2.2                                        | fase6: 1
+2.3          | Subsección jerárquica §2.3                                        | fase6: 1
+3.1          | Subsección jerárquica §3.1                                        | 0 usos
+3.2          | Subsección jerárquica §3.2                                        | 0 usos
+3.3          | Subsección jerárquica §3.3                                        | 0 usos
+5.1          | Subsección jerárquica §5.1                                        | fase5: 1
+5.2          | Subsección jerárquica §5.2                                        | fase5: 1
+5.3          | Subsección jerárquica §5.3                                        | fase5: 1
+2013         | Identificador oficial del conjunto de datos FER-2013              | fase3: 1, fase4: 9, fase5: 3, fase6: 1, informe_final_consolidado: 7, resumen_ejecutivo: 9
+2026         | Año oficial de titulación y auditoría experimental                | informe_final_consolidado: 1
+0.05         | Nivel de significancia alfa global declarado (alpha=0.05)         | fase4: 1
+1000         | Número de remuestreos bootstrap declarado (B=1000)                | fase4: 1, fase5: 2
+16           | Número de hipótesis en familia por dataset para corrección de Hol | fase4: 5
+32           | Número de contrastes en familia global combinada de Holm (m=32)   | fase4: 1
+95%          | Nivel de confianza declarado para intervalos bootstrap y Nadeau-B | fase4: 3, fase5: 2, informe_final_consolidado: 4, resumen_ejecutivo: 1
+95           | Nivel de confianza entero declarado para intervalos bootstrap     | 0 usos
+2.776445     | Valor crítico t de Student con 4 grados de libertad para IC 95% N | 0 usos
+4            | Grados de libertad (K-1=4) de validación cruzada de 5 folds       | fase3: 1, fase4: 1, informe_final_consolidado: 1
+0            | Valor nulo de referencia para contraste de hipótesis (z > 0 y cru | fase6: 1
+0.075        | P-valor corregido Holm de referencia en familia global m=32 (p_Ho | fase4: 1
+80           | Proporción de entrenamiento en partición canónica (split 80/20)   | fase3: 1
+20           | Proporción de validación en partición canónica (split 80/20)      | fase3: 1
+42           | Semilla determinista canónica para particiones, entrenamiento y r | fase3: 1, fase4: 2, fase5: 2, fase6: 1, informe_final_consolidado: 1, resumen_ejecutivo: 1
+1            | Semilla determinista secundaria para réplica de ruido del campeón | fase3: 1, fase4: 1, fase6: 1, informe_final_consolidado: 3
+2            | Semilla determinista terciaria para réplica de ruido del campeón  | fase3: 1, fase4: 1, fase5: 1, fase6: 1, informe_final_consolidado: 2
+466          | Número de línea de código de templates/index.html analizada       | fase5: 1, informe_final_consolidado: 1
+255.0        | Divisor de normalización en escala flotante de templates/index.ht | 0 usos
+0.299        | Coeficiente ITU-R BT.601 canal R para escala de grises            | fase5: 1
+0.587        | Coeficiente ITU-R BT.601 canal G para escala de grises            | fase5: 1
+0.114        | Coeficiente ITU-R BT.601 canal B para escala de grises            | fase5: 1
+21           | Identificador numérico del ensayo óptimo Trial 21 seleccionado en | fase4: 2, resumen_ejecutivo: 3
+15           | Número de bins estándar para cálculo de Expected Calibration Erro | fase4: 1, informe_final_consolidado: 1, resumen_ejecutivo: 2
+601          | Recomendación UIT-R BT.601 para coeficientes de luminancia de esc | fase5: 2
+
+RESULTADO FINAL:
+[FALLO] Se detectaron 13 discrepancias o anomalías:
+  - etiqueta de fila 'GPU TF32 (entrenamiento / ref)' en línea 24 de reports/informe_final_consolidado.md no coincide con etiqueta esperada 'PyTorch GPU TF32 (entrenamiento / ref)' para fer.acc_pt
+  - etiqueta de fila 'GPU TF32 (entrenamiento / ref)' en línea 24 de reports/informe_final_consolidado.md no coincide con etiqueta esperada 'PyTorch GPU TF32 (entrenamiento / ref)' para fer.acc_low
+  - etiqueta de fila 'GPU TF32 (entrenamiento / ref)' en línea 24 de reports/informe_final_consolidado.md no coincide con etiqueta esperada 'PyTorch GPU TF32 (entrenamiento / ref)' para fer.acc_high
+  - etiqueta de fila 'GPU TF32 (entrenamiento / ref)' en línea 24 de reports/informe_final_consolidado.md no coincide con etiqueta esperada 'PyTorch GPU TF32 (entrenamiento / ref)' para fer.f1_tbl
+  - etiqueta de fila 'GPU TF32 (entrenamiento / ref)' en línea 24 de reports/informe_final_consolidado.md no coincide con etiqueta esperada 'PyTorch GPU TF32 (entrenamiento / ref)' para fer.ll_tbl
+  - etiqueta de fila 'GPU TF32 (entrenamiento / ref)' en línea 24 de reports/informe_final_consolidado.md no coincide con etiqueta esperada 'PyTorch GPU TF32 (entrenamiento / ref)' para fer.ece_tbl
+  - etiqueta de fila 'GPU TF32 (entrenamiento / ref)' en línea 24 de reports/informe_final_consolidado.md no coincide con etiqueta esperada 'PyTorch GPU TF32 (entrenamiento / ref)' para fer.dis_ratio_tbl
+  - etiqueta de fila 'GPU TF32 (entrenamiento / ref)' en línea 24 de reports/informe_final_consolidado.md no coincide con etiqueta esperada 'PyTorch GPU TF32 (entrenamiento / ref)' para fer.sur_ratio_tbl
+  - [reports/informe_final_consolidado.md:L24] VIOLACIÓN R27: Línea con cifra exclusiva PyTorch ('48.58%') no lleva el rótulo 'PyTorch' en la misma línea.
+  - [reports/informe_final_consolidado.md:L24] VIOLACIÓN R27: Línea con cifra exclusiva PyTorch ('0.3983') no lleva el rótulo 'PyTorch' en la misma línea.
+  - [reports/informe_final_consolidado.md:L24] VIOLACIÓN R27: Línea con cifra exclusiva PyTorch ('0.3099') no lleva el rótulo 'PyTorch' en la misma línea.
+  - [reports/informe_final_consolidado.md:L24] VIOLACIÓN R27: Línea con cifra exclusiva PyTorch ('48.58') no lleva el rótulo 'PyTorch' en la misma línea.
+  - [reports/informe_final_consolidado.md:L24] VIOLACIÓN R27: Línea con cifra exclusiva PyTorch ('3.36x') no lleva el rótulo 'PyTorch' en la misma línea.
+
+[PASS PRUEBA DE SABOTAJE 15] Sabotaje detectado por la regla general exitosamente.
+Archivo en results/                                     | Clasificación      | Detalle
+---------------------------------------------------------------------------------------------------------
+anchor_test_results.json                                | idéntico           | Bytes idénticos a backup
+class_counts.json                                       | idéntico           | Bytes idénticos a backup
+config_registry.json                                    | idéntico           | Bytes idénticos a backup
+cv/curves/campeon_fold0.json                            | idéntico           | Bytes idénticos a backup
+cv/curves/campeon_fold1.json                            | idéntico           | Bytes idénticos a backup
+cv/curves/campeon_fold2.json                            | idéntico           | Bytes idénticos a backup
+cv/curves/campeon_fold3.json                            | idéntico           | Bytes idénticos a backup
+cv/curves/campeon_fold4.json                            | idéntico           | Bytes idénticos a backup
+cv/curves/trial_16_fold0.json                           | idéntico           | Bytes idénticos a backup
+cv/curves/trial_16_fold1.json                           | idéntico           | Bytes idénticos a backup
+cv/curves/trial_16_fold2.json                           | idéntico           | Bytes idénticos a backup
+cv/curves/trial_16_fold3.json                           | idéntico           | Bytes idénticos a backup
+cv/curves/trial_16_fold4.json                           | idéntico           | Bytes idénticos a backup
+cv/curves/trial_21_fold0.json                           | idéntico           | Bytes idénticos a backup
+cv/curves/trial_21_fold1.json                           | idéntico           | Bytes idénticos a backup
+cv/curves/trial_21_fold2.json                           | idéntico           | Bytes idénticos a backup
+cv/curves/trial_21_fold3.json                           | idéntico           | Bytes idénticos a backup
+cv/curves/trial_21_fold4.json                           | idéntico           | Bytes idénticos a backup
+cv/cv_summary.json                                      | idéntico           | Bytes idénticos a backup
+cv/metrics/campeon_fold0.json                           | idéntico           | Bytes idénticos a backup
+cv/metrics/campeon_fold1.json                           | idéntico           | Bytes idénticos a backup
+cv/metrics/campeon_fold2.json                           | idéntico           | Bytes idénticos a backup
+cv/metrics/campeon_fold3.json                           | idéntico           | Bytes idénticos a backup
+cv/metrics/campeon_fold4.json                           | idéntico           | Bytes idénticos a backup
+cv/metrics/trial_16_fold0.json                          | idéntico           | Bytes idénticos a backup
+cv/metrics/trial_16_fold1.json                          | idéntico           | Bytes idénticos a backup
+cv/metrics/trial_16_fold2.json                          | idéntico           | Bytes idénticos a backup
+cv/metrics/trial_16_fold3.json                          | idéntico           | Bytes idénticos a backup
+cv/metrics/trial_16_fold4.json                          | idéntico           | Bytes idénticos a backup
+cv/metrics/trial_21_fold0.json                          | idéntico           | Bytes idénticos a backup
+cv/metrics/trial_21_fold1.json                          | idéntico           | Bytes idénticos a backup
+cv/metrics/trial_21_fold2.json                          | idéntico           | Bytes idénticos a backup
+cv/metrics/trial_21_fold3.json                          | idéntico           | Bytes idénticos a backup
+cv/metrics/trial_21_fold4.json                          | idéntico           | Bytes idénticos a backup
+cv/progress.json                                        | idéntico           | Bytes idénticos a backup
+cv/test_metrics/cv_test_statistical_report.json         | contenido distinto | Cifras o estructura interna modificada
+cv/test_metrics/cv_test_summary.json                    | idéntico           | Bytes idénticos a backup
+environment.json                                        | solo metadatos     | Contenido idéntico, difiere solo en generated_by/at/input_hashes
+fase1_rigorous_results.json                             | idéntico           | Bytes idénticos a backup
+fase2/diagnostico_flujos_error.json                     | idéntico           | Bytes idénticos a backup
+fase2/occlusion_test_results.json                       | idéntico           | Bytes idénticos a backup
+fase6/discrepancy_8416_vs_8422.json                     | idéntico           | Bytes idénticos a backup
+fase6/e1_w_surprise_analysis.json                       | idéntico           | Bytes idénticos a backup
+fase6/e2_occlusion_mitigation_analysis.json             | idéntico           | Bytes idénticos a backup
+fase6/e3_logit_adjustment_results.json                  | contenido distinto | Cifras o estructura interna modificada
+fase6/e4_frontend_mitigation_spec.json                  | idéntico           | Bytes idénticos a backup
+fase6/face_landmarker_metadata.json                     | idéntico           | Bytes idénticos a backup
+fase6/landmarks_distribution_audit.json                 | solo metadatos     | Contenido idéntico, difiere solo en generated_by/at/input_hashes
+fase6/occlusion_controlled_audit.json                   | idéntico           | Bytes idénticos a backup
+fase6/occlusion_raw.json                                | nuevo              | No existe en backup round_H_final
+fase6/occlusion_raw_controls.json                       | nuevo              | No existe en backup round_H_final
+final/archive_v0_variant/final_model_metrics.json       | idéntico           | Bytes idénticos a backup
+final/backend_flips.json                                | nuevo              | No existe en backup round_H_final
+final/backend_table.json                                | nuevo              | No existe en backup round_H_final
+final/confusion_matrices_three_families.json            | contenido distinto | Cifras o estructura interna modificada
+final/discrepancies_reproduction_report.json            | idéntico           | Bytes idénticos a backup
+final/disgust_breakdown_official.json                   | solo metadatos     | Contenido idéntico, difiere solo en generated_by/at/input_hashes
+final/disgust_breakdown_onnx.json                       | nuevo              | No existe en backup round_H_final
+final/edge_latency_benchmark.json                       | contenido distinto | Cifras o estructura interna modificada
+final/final_model_metrics.json                          | contenido distinto | Cifras o estructura interna modificada
+final/final_model_statistical_tests.json                | contenido distinto | Cifras o estructura interna modificada
+final/node_compat_100_inputs.json                       | idéntico           | Bytes idénticos a backup
+final/node_parity_100_report.json                       | idéntico           | Bytes idénticos a backup
+final/node_web_compat_report.json                       | idéntico           | Bytes idénticos a backup
+final/onnx_models_inventory.json                        | idéntico           | Bytes idénticos a backup
+final/three_families_comparison.json                    | idéntico           | Bytes idénticos a backup
+final/three_families_statistical_comparison.json        | contenido distinto | Cifras o estructura interna modificada
+final/web_grayscale_evaluation.json                     | idéntico           | Bytes idénticos a backup
+legacy_sin_procedencia/occlusion_controlled_results.json | nuevo              | No existe en backup round_H_final
+manifest.json                                           | idéntico           | Bytes idénticos a backup
+metrics/Optuna2_Test-FER.json                           | idéntico           | Bytes idénticos a backup
+metrics/Optuna2_Test-RAF.json                           | idéntico           | Bytes idénticos a backup
+metrics/Optuna2_Train.json                              | idéntico           | Bytes idénticos a backup
+metrics/Optuna2_Val.json                                | idéntico           | Bytes idénticos a backup
+metrics/V1_Test-FER.json                                | idéntico           | Bytes idénticos a backup
+metrics/V1_Test-RAF.json                                | idéntico           | Bytes idénticos a backup
+metrics/V1_Train.json                                   | idéntico           | Bytes idénticos a backup
+metrics/V1_Val.json                                     | idéntico           | Bytes idénticos a backup
+metrics/V2_Test-FER.json                                | idéntico           | Bytes idénticos a backup
+metrics/V2_Test-RAF.json                                | idéntico           | Bytes idénticos a backup
+metrics/V2_Train.json                                   | idéntico           | Bytes idénticos a backup
+metrics/V2_Val.json                                     | idéntico           | Bytes idénticos a backup
+optuna_v2/baseline_weights_audit.json                   | solo metadatos     | Contenido idéntico, difiere solo en generated_by/at/input_hashes
+optuna_v2/champion_replicas_noise.json                  | idéntico           | Bytes idénticos a backup
+optuna_v2/effective_weights_analysis.json               | idéntico           | Bytes idénticos a backup
+reports_manifest.json                                   | contenido distinto | Cifras o estructura interna modificada
+
+=== GENERACIÓN DE DIFFS LITERALES EN results/diffs_N/ ===
+Diff guardado: results/diffs_N/final_model_metrics.diff (761 bytes) | Generador: scripts/train_final_model.py
+Diff guardado: results/diffs_N/e3_logit_adjustment_results.diff (747 bytes) | Generador: scripts/run_fase6_experiments.py
+Diff guardado: results/diffs_N/cv_test_statistical_report.diff (1506 bytes) | Generador: scripts/compute_cv_test_statistics.py
+Diff guardado: results/diffs_N/three_families_statistical_comparison.diff (2665 bytes) | Generador: scripts/recompute_families_from_predictions.py
+Diff guardado: results/diffs_N/edge_latency_benchmark.diff (2158 bytes) | Generador: scripts/reproduce_discrepancies.py
+Diff guardado: results/diffs_N/reports_manifest.diff (166883 bytes) | Generador: scripts/make_reports.py
+
+=== GIT GREP DE ensure_r13_metadata EN scripts/ Y notebooks/ ===
+scripts/_legacy_no_usar/ensure_r13_metadata.py:2:scripts/ensure_r13_metadata.py
+scripts/audit_provenance_round_n.py:11:- Ejecuta git grep de ensure_r13_metadata en scripts/ y notebooks/.
+scripts/audit_provenance_round_n.py:12:- Mueve scripts/ensure_r13_metadata.py a scripts/_legacy_no_usar/ (sin borrarlo).
+scripts/audit_provenance_round_n.py:99:    # Git grep de ensure_r13_metadata en scripts/ y notebooks/
+scripts/audit_provenance_round_n.py:100:    print("\n=== GIT GREP DE ensure_r13_metadata EN scripts/ Y notebooks/ ===")
+scripts/audit_provenance_round_n.py:101:    cmd_grep = ['git', 'grep', '--no-index', '-n', 'ensure_r13_metadata', '--', 'scripts/', 'notebooks/']
+scripts/audit_provenance_round_n.py:108:    # Mover ensure_r13_metadata.py a scripts/_legacy_no_usar/
+scripts/audit_provenance_round_n.py:111:    orig_ensure = REPO_ROOT / 'scripts/ensure_r13_metadata.py'
+scripts/audit_provenance_round_n.py:112:    dest_ensure = legacy_dir / 'ensure_r13_metadata.py'
+scripts/audit_provenance_round_n.py:115:        print(f"\nMovido: scripts/ensure_r13_metadata.py -> {dest_ensure.relative_to(REPO_ROOT)}")
+scripts/generate_round_i_evidence.py:195:    sec_i4.append("--- Comando: python scripts/ensure_r13_metadata.py ---")
+scripts/generate_round_i_evidence.py:196:    sec_i4.append(run_cmd([PYTHON_EXE, 'scripts/ensure_r13_metadata.py']))
+scripts/generate_round_j1_evidence.py:83:    sec_j1_3.append("--- Comando: python scripts/ensure_r13_metadata.py ---")
+scripts/generate_round_j1_evidence.py:84:    sec_j1_3.append(run_cmd([PYTHON_EXE, 'scripts/ensure_r13_metadata.py']))
+scripts/generate_round_m_evidence.py:77:    # M6: Archivo ensure_r13_metadata.py completo
+scripts/generate_round_m_evidence.py:78:    p_r13 = REPO_ROOT / "scripts/ensure_r13_metadata.py"
+scripts/generate_round_m_evidence.py:89:    cmd_m6_invocations = ["git", "grep", "--no-index", "-n", "ensure_r13_metadata.py", "--", "scripts/make_reports.py", "scripts/check_consistency_v6.py", "scripts/benchmark_onnx_edge.py", "scripts/benchmark_three_families.py"]
+
+Ya movido previamente: scripts\_legacy_no_usar\ensure_r13_metadata.py
+ M fase2_notebook_final_consolidado.ipynb
+?? PROMPT.md
+?? backup/
+?? backup_block0.py
+?? cell_16_code.py
+?? cell_17_code.py
+?? cell_17_source.py
+?? documentacion/
+?? extract_preview.py
+?? extracted_metrics.txt
+?? figures/
+?? final_verification_metrics.txt
+?? nbconvert_log.txt
+?? notebooks/fase2_notebook_definitivo.ipynb
+?? prompt_fase3_full.txt
+?? prompt_fase3_section.txt
+?? reports/
+?? results/
+?? scratch/
+?? scratch_cells_2_5.py
+?? scratch_errors.txt
+?? scratch_fase3.txt
+?? scripts/
+?? summary.md
+?? test_block0.py
+?? test_loaders.txt
+?? verification_metrics.txt
+Diff regenerado exitosamente en: C:\Users\Usuario\Documents\Universidad\Tesis\Code\Tesis-Inf-Em-SM-JV\results\round_K_scripts.diff
+{
+  "generated_by": "scripts/generate_backend_flips.py",
+  "generated_at": "2026-10-18T01:51:57.283138+00:00",
+  "input_hashes": {
+    "results/final/final_model_preds_raf.npz": "edc205fa367baa3e5bee7906474deb2a25ae9a4b6ca8e748453dc185686a0392",
+    "results/final/final_model_preds_fer.npz": "4cc9a854ba0748ecdf1f36c296b06fcb54859d22aa1f48e48070af21b76f939b",
+    "results/final/logits/hibrido_raf_logits.npy": "0624311f4d70159653756e8711f3fc587893022fab16281058fc811018e45db0",
+    "results/final/logits/hibrido_fer_logits.npy": "59a90e96d8d5955228f8aafe84a41a98f81032d13f39ffd5acf6466f609c5df4"
+  },
+  "backends": {
+    "pytorch": "PyTorch GPU TF32",
+    "onnx": "ONNX Runtime CPU FP32"
+  },
+  "raf_test": {
+    "total_samples": 3068,
+    "pytorch_hits": 2584,
+    "pytorch_accuracy_pct": 84.2243,
+    "onnx_hits": 2582,
+    "onnx_accuracy_pct": 84.1591,
+    "total_discrepancies": 2,
+    "flips": [
+      {
+        "index": 2258,
+        "true_class_id": 4,
+        "true_class_name": "Neutral",
+        "pred_pytorch_id": 4,
+        "pred_pytorch_name": "Neutral",
+        "pred_onnx_id": 1,
+        "pred_onnx_name": "Disgust",
+        "onnx_top2_margin": 0.002728,
+        "pt_correct": true,
+        "onnx_correct": false,
+        "flip_type": "accuracy_flip_pt_correct_onnx_wrong"
+      },
+      {
+        "index": 2725,
+        "true_class_id": 5,
+        "true_class_name": "Sad",
+        "pred_pytorch_id": 5,
+        "pred_pytorch_name": "Sad",
+        "pred_onnx_id": 1,
+        "pred_onnx_name": "Disgust",
+        "onnx_top2_margin": 0.000803,
+        "pt_correct": true,
+        "onnx_correct": false,
+        "flip_type": "accuracy_flip_pt_correct_onnx_wrong"
+      }
+    ]
+  },
+  "fer_test": {
+    "total_samples": 7178,
+    "pytorch_hits": 3487,
+    "pytorch_accuracy_pct": 48.579,
+    "onnx_hits": 3486,
+    "onnx_accuracy_pct": 48.5651,
+    "total_discrepancies": 5,
+    "flips": [
+      {
+        "index": 219,
+        "true_class_id": 0,
+        "true_class_name": "Angry",
+        "pred_pytorch_id": 0,
+        "pred_pytorch_name": "Angry",
+        "pred_onnx_id": 4,
+        "pred_onnx_name": "Neutral",
+        "onnx_top2_margin": 0.000127,
+        "pt_correct": true,
+        "onnx_correct": false,
+        "flip_type": "accuracy_flip_pt_correct_onnx_wrong"
+      },
+      {
+        "index": 355,
+        "true_class_id": 0,
+        "true_class_name": "Angry",
+        "pred_pytorch_id": 5,
+        "pred_pytorch_name": "Sad",
+        "pred_onnx_id": 4,
+        "pred_onnx_name": "Neutral",
+        "onnx_top2_margin": 0.00552,
+        "pt_correct": false,
+        "onnx_correct": false,
+        "flip_type": "joint_error_divergent_prediction"
+      },
+      {
+        "index": 1650,
+        "true_class_id": 2,
+        "true_class_name": "Fear",
+        "pred_pytorch_id": 6,
+        "pred_pytorch_name": "Surprise",
+        "pred_onnx_id": 3,
+        "pred_onnx_name": "Happy",
+        "onnx_top2_margin": 0.008309,
+        "pt_correct": false,
+        "onnx_correct": false,
+        "flip_type": "joint_error_divergent_prediction"
+      },
+      {
+        "index": 2452,
+        "true_class_id": 3,
+        "true_class_name": "Happy",
+        "pred_pytorch_id": 5,
+        "pred_pytorch_name": "Sad",
+        "pred_onnx_id": 1,
+        "pred_onnx_name": "Disgust",
+        "onnx_top2_margin": 0.000693,
+        "pt_correct": false,
+        "onnx_correct": false,
+        "flip_type": "joint_error_divergent_prediction"
+      },
+      {
+        "index": 7110,
+        "true_class_id": 6,
+        "true_class_name": "Surprise",
+        "pred_pytorch_id": 5,
+        "pred_pytorch_name": "Sad",
+        "pred_onnx_id": 0,
+        "pred_onnx_name": "Angry",
+        "onnx_top2_margin": 0.007674,
+        "pt_correct": false,
+        "onnx_correct": false,
+        "flip_type": "joint_error_divergent_prediction"
+      }
+    ]
+  }
+}

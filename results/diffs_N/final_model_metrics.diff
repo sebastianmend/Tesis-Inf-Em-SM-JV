@@ -1,0 +1,11 @@
+diff --git "a/C:\\Users\\Usuario\\Documents\\Universidad\\Tesis\\Code\\Tesis-Inf-Em-SM-JV\\backup\\round_H_final\\results\\final\\final_model_metrics.json" "b/C:\\Users\\Usuario\\Documents\\Universidad\\Tesis\\Code\\Tesis-Inf-Em-SM-JV\\results\\final\\final_model_metrics.json"
+index 66295ecdb..17df3074f 100644
+--- "a/C:\\Users\\Usuario\\Documents\\Universidad\\Tesis\\Code\\Tesis-Inf-Em-SM-JV\\backup\\round_H_final\\results\\final\\final_model_metrics.json"
++++ "b/C:\\Users\\Usuario\\Documents\\Universidad\\Tesis\\Code\\Tesis-Inf-Em-SM-JV\\results\\final\\final_model_metrics.json"
+@@ -1,5 +1,6 @@
+ {
+   "model_name": "Trial 21 Exact (Final Seed 42)",
++  "backend": "pytorch_gpu_tf32",
+   "best_epoch": 24,
+   "hyperparameters": {
+     "trial_number": 21,

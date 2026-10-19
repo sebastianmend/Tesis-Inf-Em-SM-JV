@@ -1,0 +1,4129 @@
+{
+  "V1": {
+    "Test-RAF": {
+      "model": "V1",
+      "split": "Test-RAF",
+      "total_samples": 3068,
+      "classes": {
+        "Angry": {
+          "real_count": 162,
+          "pred_count": 237,
+          "pred_real_ratio": 1.462962962962963,
+          "tp": 111,
+          "fp": 126,
+          "fn": 51,
+          "fp_origins": {
+            "Disgust": {
+              "count": 17,
+              "pct_of_fp": 13.492063492063492
+            },
+            "Fear": {
+              "count": 6,
+              "pct_of_fp": 4.761904761904762
+            },
+            "Happy": {
+              "count": 52,
+              "pct_of_fp": 41.269841269841265
+            },
+            "Neutral": {
+              "count": 22,
+              "pct_of_fp": 17.46031746031746
+            },
+            "Sad": {
+              "count": 15,
+              "pct_of_fp": 11.904761904761903
+            },
+            "Surprise": {
+              "count": 14,
+              "pct_of_fp": 11.11111111111111
+            }
+          },
+          "fn_destinations": {
+            "Disgust": {
+              "count": 17,
+              "pct_of_fn": 33.33333333333333
+            },
+            "Fear": {
+              "count": 14,
+              "pct_of_fn": 27.450980392156865
+            },
+            "Happy": {
+              "count": 2,
+              "pct_of_fn": 3.9215686274509802
+            },
+            "Neutral": {
+              "count": 7,
+              "pct_of_fn": 13.725490196078432
+            },
+            "Sad": {
+              "count": 7,
+              "pct_of_fn": 13.725490196078432
+            },
+            "Surprise": {
+              "count": 4,
+              "pct_of_fn": 7.8431372549019605
+            }
+          },
+          "mean_confidence": 0.5837745070457458,
+          "mean_margin": 0.4030017554759979,
+          "low_margin_pct": 37.9746835443038,
+          "fp_mean_margin": 0.22072815895080566,
+          "fp_low_margin_pct": 57.14285714285714
+        },
+        "Disgust": {
+          "real_count": 160,
+          "pred_count": 329,
+          "pred_real_ratio": 2.05625,
+          "tp": 81,
+          "fp": 248,
+          "fn": 79,
+          "fp_origins": {
+            "Angry": {
+              "count": 17,
+              "pct_of_fp": 6.854838709677419
+            },
+            "Fear": {
+              "count": 3,
+              "pct_of_fp": 1.2096774193548387
+            },
+            "Happy": {
+              "count": 97,
+              "pct_of_fp": 39.11290322580645
+            },
+            "Neutral": {
+              "count": 70,
+              "pct_of_fp": 28.225806451612907
+            },
+            "Sad": {
+              "count": 43,
+              "pct_of_fp": 17.338709677419356
+            },
+            "Surprise": {
+              "count": 18,
+              "pct_of_fp": 7.258064516129033
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 17,
+              "pct_of_fn": 21.518987341772153
+            },
+            "Fear": {
+              "count": 6,
+              "pct_of_fn": 7.59493670886076
+            },
+            "Happy": {
+              "count": 2,
+              "pct_of_fn": 2.5316455696202533
+            },
+            "Neutral": {
+              "count": 25,
+              "pct_of_fn": 31.645569620253166
+            },
+            "Sad": {
+              "count": 24,
+              "pct_of_fn": 30.37974683544304
+            },
+            "Surprise": {
+              "count": 5,
+              "pct_of_fn": 6.329113924050633
+            }
+          },
+          "mean_confidence": 0.43577951192855835,
+          "mean_margin": 0.21532252430915833,
+          "low_margin_pct": 55.319148936170215,
+          "fp_mean_margin": 0.1913955807685852,
+          "fp_low_margin_pct": 59.2741935483871
+        },
+        "Fear": {
+          "real_count": 74,
+          "pred_count": 263,
+          "pred_real_ratio": 3.554054054054054,
+          "tp": 45,
+          "fp": 218,
+          "fn": 29,
+          "fp_origins": {
+            "Angry": {
+              "count": 14,
+              "pct_of_fp": 6.422018348623854
+            },
+            "Disgust": {
+              "count": 6,
+              "pct_of_fp": 2.7522935779816518
+            },
+            "Happy": {
+              "count": 104,
+              "pct_of_fp": 47.706422018348626
+            },
+            "Neutral": {
+              "count": 25,
+              "pct_of_fp": 11.46788990825688
+            },
+            "Sad": {
+              "count": 35,
+              "pct_of_fp": 16.055045871559635
+            },
+            "Surprise": {
+              "count": 34,
+              "pct_of_fp": 15.59633027522936
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 6,
+              "pct_of_fn": 20.689655172413794
+            },
+            "Disgust": {
+              "count": 3,
+              "pct_of_fn": 10.344827586206897
+            },
+            "Happy": {
+              "count": 2,
+              "pct_of_fn": 6.896551724137931
+            },
+            "Neutral": {
+              "count": 6,
+              "pct_of_fn": 20.689655172413794
+            },
+            "Sad": {
+              "count": 4,
+              "pct_of_fn": 13.793103448275861
+            },
+            "Surprise": {
+              "count": 8,
+              "pct_of_fn": 27.586206896551722
+            }
+          },
+          "mean_confidence": 0.4808943569660187,
+          "mean_margin": 0.262773334980011,
+          "low_margin_pct": 60.836501901140686,
+          "fp_mean_margin": 0.17657454311847687,
+          "fp_low_margin_pct": 69.72477064220183
+        },
+        "Happy": {
+          "real_count": 1185,
+          "pred_count": 718,
+          "pred_real_ratio": 0.6059071729957806,
+          "tp": 693,
+          "fp": 25,
+          "fn": 492,
+          "fp_origins": {
+            "Angry": {
+              "count": 2,
+              "pct_of_fp": 8.0
+            },
+            "Disgust": {
+              "count": 2,
+              "pct_of_fp": 8.0
+            },
+            "Fear": {
+              "count": 2,
+              "pct_of_fp": 8.0
+            },
+            "Neutral": {
+              "count": 6,
+              "pct_of_fp": 24.0
+            },
+            "Sad": {
+              "count": 11,
+              "pct_of_fp": 44.0
+            },
+            "Surprise": {
+              "count": 2,
+              "pct_of_fp": 8.0
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 52,
+              "pct_of_fn": 10.569105691056912
+            },
+            "Disgust": {
+              "count": 97,
+              "pct_of_fn": 19.715447154471544
+            },
+            "Fear": {
+              "count": 104,
+              "pct_of_fn": 21.138211382113823
+            },
+            "Neutral": {
+              "count": 114,
+              "pct_of_fn": 23.170731707317074
+            },
+            "Sad": {
+              "count": 96,
+              "pct_of_fn": 19.51219512195122
+            },
+            "Surprise": {
+              "count": 29,
+              "pct_of_fn": 5.894308943089431
+            }
+          },
+          "mean_confidence": 0.563129186630249,
+          "mean_margin": 0.3780505657196045,
+          "low_margin_pct": 27.99442896935933,
+          "fp_mean_margin": 0.11898878216743469,
+          "fp_low_margin_pct": 80.0
+        },
+        "Neutral": {
+          "real_count": 680,
+          "pred_count": 693,
+          "pred_real_ratio": 1.0191176470588235,
+          "tp": 443,
+          "fp": 250,
+          "fn": 237,
+          "fp_origins": {
+            "Angry": {
+              "count": 7,
+              "pct_of_fp": 2.8000000000000003
+            },
+            "Disgust": {
+              "count": 25,
+              "pct_of_fp": 10.0
+            },
+            "Fear": {
+              "count": 6,
+              "pct_of_fp": 2.4
+            },
+            "Happy": {
+              "count": 114,
+              "pct_of_fp": 45.6
+            },
+            "Sad": {
+              "count": 60,
+              "pct_of_fp": 24.0
+            },
+            "Surprise": {
+              "count": 38,
+              "pct_of_fp": 15.2
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 22,
+              "pct_of_fn": 9.282700421940929
+            },
+            "Disgust": {
+              "count": 70,
+              "pct_of_fn": 29.535864978902953
+            },
+            "Fear": {
+              "count": 25,
+              "pct_of_fn": 10.548523206751055
+            },
+            "Happy": {
+              "count": 6,
+              "pct_of_fn": 2.5316455696202533
+            },
+            "Sad": {
+              "count": 76,
+              "pct_of_fn": 32.06751054852321
+            },
+            "Surprise": {
+              "count": 38,
+              "pct_of_fn": 16.033755274261605
+            }
+          },
+          "mean_confidence": 0.45873451232910156,
+          "mean_margin": 0.2552143335342407,
+          "low_margin_pct": 44.01154401154401,
+          "fp_mean_margin": 0.19653277099132538,
+          "fp_low_margin_pct": 57.199999999999996
+        },
+        "Sad": {
+          "real_count": 478,
+          "pred_count": 523,
+          "pred_real_ratio": 1.094142259414226,
+          "tp": 308,
+          "fp": 215,
+          "fn": 170,
+          "fp_origins": {
+            "Angry": {
+              "count": 7,
+              "pct_of_fp": 3.255813953488372
+            },
+            "Disgust": {
+              "count": 24,
+              "pct_of_fp": 11.162790697674419
+            },
+            "Fear": {
+              "count": 4,
+              "pct_of_fp": 1.8604651162790697
+            },
+            "Happy": {
+              "count": 96,
+              "pct_of_fp": 44.651162790697676
+            },
+            "Neutral": {
+              "count": 76,
+              "pct_of_fp": 35.348837209302324
+            },
+            "Surprise": {
+              "count": 8,
+              "pct_of_fp": 3.7209302325581395
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 15,
+              "pct_of_fn": 8.823529411764707
+            },
+            "Disgust": {
+              "count": 43,
+              "pct_of_fn": 25.294117647058822
+            },
+            "Fear": {
+              "count": 35,
+              "pct_of_fn": 20.588235294117645
+            },
+            "Happy": {
+              "count": 11,
+              "pct_of_fn": 6.470588235294119
+            },
+            "Neutral": {
+              "count": 60,
+              "pct_of_fn": 35.294117647058826
+            },
+            "Surprise": {
+              "count": 6,
+              "pct_of_fn": 3.5294117647058822
+            }
+          },
+          "mean_confidence": 0.5272656679153442,
+          "mean_margin": 0.32982176542282104,
+          "low_margin_pct": 39.5793499043977,
+          "fp_mean_margin": 0.2061343938112259,
+          "fp_low_margin_pct": 60.0
+        },
+        "Surprise": {
+          "real_count": 329,
+          "pred_count": 305,
+          "pred_real_ratio": 0.9270516717325228,
+          "tp": 215,
+          "fp": 90,
+          "fn": 114,
+          "fp_origins": {
+            "Angry": {
+              "count": 4,
+              "pct_of_fp": 4.444444444444445
+            },
+            "Disgust": {
+              "count": 5,
+              "pct_of_fp": 5.555555555555555
+            },
+            "Fear": {
+              "count": 8,
+              "pct_of_fp": 8.88888888888889
+            },
+            "Happy": {
+              "count": 29,
+              "pct_of_fp": 32.22222222222222
+            },
+            "Neutral": {
+              "count": 38,
+              "pct_of_fp": 42.22222222222222
+            },
+            "Sad": {
+              "count": 6,
+              "pct_of_fp": 6.666666666666667
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 14,
+              "pct_of_fn": 12.280701754385964
+            },
+            "Disgust": {
+              "count": 18,
+              "pct_of_fn": 15.789473684210526
+            },
+            "Fear": {
+              "count": 34,
+              "pct_of_fn": 29.82456140350877
+            },
+            "Happy": {
+              "count": 2,
+              "pct_of_fn": 1.7543859649122806
+            },
+            "Neutral": {
+              "count": 38,
+              "pct_of_fn": 33.33333333333333
+            },
+            "Sad": {
+              "count": 8,
+              "pct_of_fn": 7.017543859649122
+            }
+          },
+          "mean_confidence": 0.5857102870941162,
+          "mean_margin": 0.40460389852523804,
+          "low_margin_pct": 31.475409836065577,
+          "fp_mean_margin": 0.20418423414230347,
+          "fp_low_margin_pct": 60.0
+        }
+      }
+    },
+    "Test-FER": {
+      "model": "V1",
+      "split": "Test-FER",
+      "total_samples": 7178,
+      "classes": {
+        "Angry": {
+          "real_count": 958,
+          "pred_count": 302,
+          "pred_real_ratio": 0.31524008350730687,
+          "tp": 145,
+          "fp": 157,
+          "fn": 813,
+          "fp_origins": {
+            "Disgust": {
+              "count": 10,
+              "pct_of_fp": 6.369426751592357
+            },
+            "Fear": {
+              "count": 48,
+              "pct_of_fp": 30.573248407643312
+            },
+            "Happy": {
+              "count": 46,
+              "pct_of_fp": 29.29936305732484
+            },
+            "Neutral": {
+              "count": 17,
+              "pct_of_fp": 10.828025477707007
+            },
+            "Sad": {
+              "count": 30,
+              "pct_of_fp": 19.10828025477707
+            },
+            "Surprise": {
+              "count": 6,
+              "pct_of_fp": 3.821656050955414
+            }
+          },
+          "fn_destinations": {
+            "Disgust": {
+              "count": 160,
+              "pct_of_fn": 19.68019680196802
+            },
+            "Fear": {
+              "count": 183,
+              "pct_of_fn": 22.509225092250922
+            },
+            "Happy": {
+              "count": 11,
+              "pct_of_fn": 1.3530135301353015
+            },
+            "Neutral": {
+              "count": 156,
+              "pct_of_fn": 19.18819188191882
+            },
+            "Sad": {
+              "count": 182,
+              "pct_of_fn": 22.386223862238623
+            },
+            "Surprise": {
+              "count": 121,
+              "pct_of_fn": 14.883148831488317
+            }
+          },
+          "mean_confidence": 0.47758111357688904,
+          "mean_margin": 0.267225444316864,
+          "low_margin_pct": 53.973509933774835,
+          "fp_mean_margin": 0.18370328843593597,
+          "fp_low_margin_pct": 65.60509554140127
+        },
+        "Disgust": {
+          "real_count": 111,
+          "pred_count": 786,
+          "pred_real_ratio": 7.081081081081081,
+          "tp": 36,
+          "fp": 750,
+          "fn": 75,
+          "fp_origins": {
+            "Angry": {
+              "count": 160,
+              "pct_of_fp": 21.333333333333336
+            },
+            "Fear": {
+              "count": 99,
+              "pct_of_fp": 13.200000000000001
+            },
+            "Happy": {
+              "count": 204,
+              "pct_of_fp": 27.200000000000003
+            },
+            "Neutral": {
+              "count": 136,
+              "pct_of_fp": 18.133333333333333
+            },
+            "Sad": {
+              "count": 143,
+              "pct_of_fp": 19.066666666666666
+            },
+            "Surprise": {
+              "count": 8,
+              "pct_of_fp": 1.0666666666666667
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 10,
+              "pct_of_fn": 13.333333333333334
+            },
+            "Fear": {
+              "count": 20,
+              "pct_of_fn": 26.666666666666668
+            },
+            "Happy": {
+              "count": 6,
+              "pct_of_fn": 8.0
+            },
+            "Neutral": {
+              "count": 3,
+              "pct_of_fn": 4.0
+            },
+            "Sad": {
+              "count": 31,
+              "pct_of_fn": 41.333333333333336
+            },
+            "Surprise": {
+              "count": 5,
+              "pct_of_fn": 6.666666666666667
+            }
+          },
+          "mean_confidence": 0.4082162380218506,
+          "mean_margin": 0.18685096502304077,
+          "low_margin_pct": 63.61323155216285,
+          "fp_mean_margin": 0.18202745914459229,
+          "fp_low_margin_pct": 64.4
+        },
+        "Fear": {
+          "real_count": 1024,
+          "pred_count": 1330,
+          "pred_real_ratio": 1.298828125,
+          "tp": 234,
+          "fp": 1096,
+          "fn": 790,
+          "fp_origins": {
+            "Angry": {
+              "count": 183,
+              "pct_of_fp": 16.697080291970803
+            },
+            "Disgust": {
+              "count": 20,
+              "pct_of_fp": 1.824817518248175
+            },
+            "Happy": {
+              "count": 373,
+              "pct_of_fp": 34.03284671532847
+            },
+            "Neutral": {
+              "count": 174,
+              "pct_of_fp": 15.875912408759124
+            },
+            "Sad": {
+              "count": 189,
+              "pct_of_fp": 17.244525547445257
+            },
+            "Surprise": {
+              "count": 157,
+              "pct_of_fp": 14.324817518248176
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 48,
+              "pct_of_fn": 6.075949367088607
+            },
+            "Disgust": {
+              "count": 99,
+              "pct_of_fn": 12.531645569620252
+            },
+            "Happy": {
+              "count": 20,
+              "pct_of_fn": 2.5316455696202533
+            },
+            "Neutral": {
+              "count": 165,
+              "pct_of_fn": 20.88607594936709
+            },
+            "Sad": {
+              "count": 250,
+              "pct_of_fn": 31.645569620253166
+            },
+            "Surprise": {
+              "count": 208,
+              "pct_of_fn": 26.329113924050635
+            }
+          },
+          "mean_confidence": 0.42477482557296753,
+          "mean_margin": 0.19321192800998688,
+          "low_margin_pct": 62.180451127819545,
+          "fp_mean_margin": 0.18076616525650024,
+          "fp_low_margin_pct": 64.23357664233576
+        },
+        "Happy": {
+          "real_count": 1774,
+          "pred_count": 756,
+          "pred_real_ratio": 0.42615558060879366,
+          "tp": 650,
+          "fp": 106,
+          "fn": 1124,
+          "fp_origins": {
+            "Angry": {
+              "count": 11,
+              "pct_of_fp": 10.377358490566039
+            },
+            "Disgust": {
+              "count": 6,
+              "pct_of_fp": 5.660377358490567
+            },
+            "Fear": {
+              "count": 20,
+              "pct_of_fp": 18.867924528301888
+            },
+            "Neutral": {
+              "count": 40,
+              "pct_of_fp": 37.735849056603776
+            },
+            "Sad": {
+              "count": 17,
+              "pct_of_fp": 16.037735849056602
+            },
+            "Surprise": {
+              "count": 12,
+              "pct_of_fp": 11.320754716981133
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 46,
+              "pct_of_fn": 4.092526690391459
+            },
+            "Disgust": {
+              "count": 204,
+              "pct_of_fn": 18.14946619217082
+            },
+            "Fear": {
+              "count": 373,
+              "pct_of_fn": 33.18505338078292
+            },
+            "Neutral": {
+              "count": 118,
+              "pct_of_fn": 10.498220640569395
+            },
+            "Sad": {
+              "count": 222,
+              "pct_of_fn": 19.750889679715304
+            },
+            "Surprise": {
+              "count": 161,
+              "pct_of_fn": 14.323843416370108
+            }
+          },
+          "mean_confidence": 0.4595990777015686,
+          "mean_margin": 0.25027862191200256,
+          "low_margin_pct": 47.75132275132275,
+          "fp_mean_margin": 0.14264924824237823,
+          "fp_low_margin_pct": 74.52830188679245
+        },
+        "Neutral": {
+          "real_count": 1233,
+          "pred_count": 1200,
+          "pred_real_ratio": 0.9732360097323601,
+          "tp": 456,
+          "fp": 744,
+          "fn": 777,
+          "fp_origins": {
+            "Angry": {
+              "count": 156,
+              "pct_of_fp": 20.967741935483872
+            },
+            "Disgust": {
+              "count": 3,
+              "pct_of_fp": 0.4032258064516129
+            },
+            "Fear": {
+              "count": 165,
+              "pct_of_fp": 22.177419354838708
+            },
+            "Happy": {
+              "count": 118,
+              "pct_of_fp": 15.86021505376344
+            },
+            "Sad": {
+              "count": 259,
+              "pct_of_fp": 34.81182795698925
+            },
+            "Surprise": {
+              "count": 43,
+              "pct_of_fp": 5.779569892473118
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 17,
+              "pct_of_fn": 2.187902187902188
+            },
+            "Disgust": {
+              "count": 136,
+              "pct_of_fn": 17.503217503217503
+            },
+            "Fear": {
+              "count": 174,
+              "pct_of_fn": 22.393822393822393
+            },
+            "Happy": {
+              "count": 40,
+              "pct_of_fn": 5.148005148005148
+            },
+            "Sad": {
+              "count": 225,
+              "pct_of_fn": 28.957528957528954
+            },
+            "Surprise": {
+              "count": 185,
+              "pct_of_fn": 23.809523809523807
+            }
+          },
+          "mean_confidence": 0.3971654772758484,
+          "mean_margin": 0.1816701591014862,
+          "low_margin_pct": 60.5,
+          "fp_mean_margin": 0.17089693248271942,
+          "fp_low_margin_pct": 64.51612903225806
+        },
+        "Sad": {
+          "real_count": 1247,
+          "pred_count": 1451,
+          "pred_real_ratio": 1.1635926222935045,
+          "tp": 510,
+          "fp": 941,
+          "fn": 737,
+          "fp_origins": {
+            "Angry": {
+              "count": 182,
+              "pct_of_fp": 19.341126461211477
+            },
+            "Disgust": {
+              "count": 31,
+              "pct_of_fp": 3.294367693942614
+            },
+            "Fear": {
+              "count": 250,
+              "pct_of_fp": 26.567481402763015
+            },
+            "Happy": {
+              "count": 222,
+              "pct_of_fp": 23.59192348565356
+            },
+            "Neutral": {
+              "count": 225,
+              "pct_of_fp": 23.910733262486715
+            },
+            "Surprise": {
+              "count": 31,
+              "pct_of_fp": 3.294367693942614
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 30,
+              "pct_of_fn": 4.07055630936228
+            },
+            "Disgust": {
+              "count": 143,
+              "pct_of_fn": 19.402985074626866
+            },
+            "Fear": {
+              "count": 189,
+              "pct_of_fn": 25.64450474898236
+            },
+            "Happy": {
+              "count": 17,
+              "pct_of_fn": 2.3066485753052914
+            },
+            "Neutral": {
+              "count": 259,
+              "pct_of_fn": 35.14246947082768
+            },
+            "Surprise": {
+              "count": 99,
+              "pct_of_fn": 13.432835820895523
+            }
+          },
+          "mean_confidence": 0.45584672689437866,
+          "mean_margin": 0.24588283896446228,
+          "low_margin_pct": 51.34390075809786,
+          "fp_mean_margin": 0.2305552065372467,
+          "fp_low_margin_pct": 53.8788522848034
+        },
+        "Surprise": {
+          "real_count": 831,
+          "pred_count": 1353,
+          "pred_real_ratio": 1.628158844765343,
+          "tp": 574,
+          "fp": 779,
+          "fn": 257,
+          "fp_origins": {
+            "Angry": {
+              "count": 121,
+              "pct_of_fp": 15.532734274711169
+            },
+            "Disgust": {
+              "count": 5,
+              "pct_of_fp": 0.6418485237483954
+            },
+            "Fear": {
+              "count": 208,
+              "pct_of_fp": 26.700898587933246
+            },
+            "Happy": {
+              "count": 161,
+              "pct_of_fp": 20.667522464698333
+            },
+            "Neutral": {
+              "count": 185,
+              "pct_of_fp": 23.748395378690628
+            },
+            "Sad": {
+              "count": 99,
+              "pct_of_fp": 12.70860077021823
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 6,
+              "pct_of_fn": 2.3346303501945527
+            },
+            "Disgust": {
+              "count": 8,
+              "pct_of_fn": 3.11284046692607
+            },
+            "Fear": {
+              "count": 157,
+              "pct_of_fn": 61.08949416342413
+            },
+            "Happy": {
+              "count": 12,
+              "pct_of_fn": 4.669260700389105
+            },
+            "Neutral": {
+              "count": 43,
+              "pct_of_fn": 16.731517509727624
+            },
+            "Sad": {
+              "count": 31,
+              "pct_of_fn": 12.062256809338521
+            }
+          },
+          "mean_confidence": 0.5647085309028625,
+          "mean_margin": 0.3689150810241699,
+          "low_margin_pct": 36.36363636363637,
+          "fp_mean_margin": 0.2593534290790558,
+          "fp_low_margin_pct": 50.83440308087292
+        }
+      }
+    },
+    "Val": {
+      "model": "V1",
+      "split": "Val",
+      "total_samples": 2454,
+      "classes": {
+        "Angry": {
+          "real_count": 147,
+          "pred_count": 193,
+          "pred_real_ratio": 1.3129251700680271,
+          "tp": 98,
+          "fp": 95,
+          "fn": 49,
+          "fp_origins": {
+            "Disgust": {
+              "count": 14,
+              "pct_of_fp": 14.736842105263156
+            },
+            "Fear": {
+              "count": 5,
+              "pct_of_fp": 5.263157894736842
+            },
+            "Happy": {
+              "count": 30,
+              "pct_of_fp": 31.57894736842105
+            },
+            "Neutral": {
+              "count": 11,
+              "pct_of_fp": 11.578947368421053
+            },
+            "Sad": {
+              "count": 25,
+              "pct_of_fp": 26.31578947368421
+            },
+            "Surprise": {
+              "count": 10,
+              "pct_of_fp": 10.526315789473683
+            }
+          },
+          "fn_destinations": {
+            "Disgust": {
+              "count": 9,
+              "pct_of_fn": 18.367346938775512
+            },
+            "Fear": {
+              "count": 19,
+              "pct_of_fn": 38.775510204081634
+            },
+            "Neutral": {
+              "count": 6,
+              "pct_of_fn": 12.244897959183673
+            },
+            "Sad": {
+              "count": 10,
+              "pct_of_fn": 20.408163265306122
+            },
+            "Surprise": {
+              "count": 5,
+              "pct_of_fn": 10.204081632653061
+            }
+          },
+          "mean_confidence": 0.6139553785324097,
+          "mean_margin": 0.42885902523994446,
+          "low_margin_pct": 32.12435233160622,
+          "fp_mean_margin": 0.22384971380233765,
+          "fp_low_margin_pct": 51.578947368421055
+        },
+        "Disgust": {
+          "real_count": 141,
+          "pred_count": 259,
+          "pred_real_ratio": 1.8368794326241136,
+          "tp": 63,
+          "fp": 196,
+          "fn": 78,
+          "fp_origins": {
+            "Angry": {
+              "count": 9,
+              "pct_of_fp": 4.591836734693878
+            },
+            "Fear": {
+              "count": 2,
+              "pct_of_fp": 1.0204081632653061
+            },
+            "Happy": {
+              "count": 78,
+              "pct_of_fp": 39.795918367346935
+            },
+            "Neutral": {
+              "count": 56,
+              "pct_of_fp": 28.57142857142857
+            },
+            "Sad": {
+              "count": 41,
+              "pct_of_fp": 20.918367346938776
+            },
+            "Surprise": {
+              "count": 10,
+              "pct_of_fp": 5.1020408163265305
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 14,
+              "pct_of_fn": 17.94871794871795
+            },
+            "Fear": {
+              "count": 7,
+              "pct_of_fn": 8.974358974358974
+            },
+            "Happy": {
+              "count": 3,
+              "pct_of_fn": 3.8461538461538463
+            },
+            "Neutral": {
+              "count": 25,
+              "pct_of_fn": 32.05128205128205
+            },
+            "Sad": {
+              "count": 27,
+              "pct_of_fn": 34.61538461538461
+            },
+            "Surprise": {
+              "count": 2,
+              "pct_of_fn": 2.564102564102564
+            }
+          },
+          "mean_confidence": 0.4279397130012512,
+          "mean_margin": 0.19790790975093842,
+          "low_margin_pct": 57.52895752895753,
+          "fp_mean_margin": 0.16804465651512146,
+          "fp_low_margin_pct": 64.28571428571429
+        },
+        "Fear": {
+          "real_count": 57,
+          "pred_count": 227,
+          "pred_real_ratio": 3.982456140350877,
+          "tp": 38,
+          "fp": 189,
+          "fn": 19,
+          "fp_origins": {
+            "Angry": {
+              "count": 19,
+              "pct_of_fp": 10.052910052910052
+            },
+            "Disgust": {
+              "count": 7,
+              "pct_of_fp": 3.7037037037037033
+            },
+            "Happy": {
+              "count": 88,
+              "pct_of_fp": 46.56084656084656
+            },
+            "Neutral": {
+              "count": 18,
+              "pct_of_fp": 9.523809523809524
+            },
+            "Sad": {
+              "count": 30,
+              "pct_of_fp": 15.873015873015872
+            },
+            "Surprise": {
+              "count": 27,
+              "pct_of_fp": 14.285714285714285
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 5,
+              "pct_of_fn": 26.31578947368421
+            },
+            "Disgust": {
+              "count": 2,
+              "pct_of_fn": 10.526315789473683
+            },
+            "Happy": {
+              "count": 1,
+              "pct_of_fn": 5.263157894736842
+            },
+            "Neutral": {
+              "count": 2,
+              "pct_of_fn": 10.526315789473683
+            },
+            "Sad": {
+              "count": 4,
+              "pct_of_fn": 21.052631578947366
+            },
+            "Surprise": {
+              "count": 5,
+              "pct_of_fn": 26.31578947368421
+            }
+          },
+          "mean_confidence": 0.47751855850219727,
+          "mean_margin": 0.25856563448905945,
+          "low_margin_pct": 54.62555066079295,
+          "fp_mean_margin": 0.1970762014389038,
+          "fp_low_margin_pct": 61.37566137566137
+        },
+        "Happy": {
+          "real_count": 906,
+          "pred_count": 556,
+          "pred_real_ratio": 0.6136865342163356,
+          "tp": 540,
+          "fp": 16,
+          "fn": 366,
+          "fp_origins": {
+            "Disgust": {
+              "count": 3,
+              "pct_of_fp": 18.75
+            },
+            "Fear": {
+              "count": 1,
+              "pct_of_fp": 6.25
+            },
+            "Neutral": {
+              "count": 6,
+              "pct_of_fp": 37.5
+            },
+            "Sad": {
+              "count": 6,
+              "pct_of_fp": 37.5
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 30,
+              "pct_of_fn": 8.19672131147541
+            },
+            "Disgust": {
+              "count": 78,
+              "pct_of_fn": 21.311475409836063
+            },
+            "Fear": {
+              "count": 88,
+              "pct_of_fn": 24.043715846994534
+            },
+            "Neutral": {
+              "count": 69,
+              "pct_of_fn": 18.852459016393443
+            },
+            "Sad": {
+              "count": 83,
+              "pct_of_fn": 22.6775956284153
+            },
+            "Surprise": {
+              "count": 18,
+              "pct_of_fn": 4.918032786885246
+            }
+          },
+          "mean_confidence": 0.5534418821334839,
+          "mean_margin": 0.36674702167510986,
+          "low_margin_pct": 29.31654676258993,
+          "fp_mean_margin": 0.14101973176002502,
+          "fp_low_margin_pct": 81.25
+        },
+        "Neutral": {
+          "real_count": 514,
+          "pred_count": 530,
+          "pred_real_ratio": 1.0311284046692606,
+          "tp": 335,
+          "fp": 195,
+          "fn": 179,
+          "fp_origins": {
+            "Angry": {
+              "count": 6,
+              "pct_of_fp": 3.076923076923077
+            },
+            "Disgust": {
+              "count": 25,
+              "pct_of_fp": 12.82051282051282
+            },
+            "Fear": {
+              "count": 2,
+              "pct_of_fp": 1.0256410256410255
+            },
+            "Happy": {
+              "count": 69,
+              "pct_of_fp": 35.38461538461539
+            },
+            "Sad": {
+              "count": 52,
+              "pct_of_fp": 26.666666666666668
+            },
+            "Surprise": {
+              "count": 41,
+              "pct_of_fp": 21.025641025641026
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 11,
+              "pct_of_fn": 6.145251396648044
+            },
+            "Disgust": {
+              "count": 56,
+              "pct_of_fn": 31.28491620111732
+            },
+            "Fear": {
+              "count": 18,
+              "pct_of_fn": 10.05586592178771
+            },
+            "Happy": {
+              "count": 6,
+              "pct_of_fn": 3.35195530726257
+            },
+            "Sad": {
+              "count": 62,
+              "pct_of_fn": 34.63687150837989
+            },
+            "Surprise": {
+              "count": 26,
+              "pct_of_fn": 14.52513966480447
+            }
+          },
+          "mean_confidence": 0.4542383849620819,
+          "mean_margin": 0.24382692575454712,
+          "low_margin_pct": 49.81132075471698,
+          "fp_mean_margin": 0.18270331621170044,
+          "fp_low_margin_pct": 64.61538461538461
+        },
+        "Sad": {
+          "real_count": 403,
+          "pred_count": 434,
+          "pred_real_ratio": 1.0769230769230769,
+          "tp": 238,
+          "fp": 196,
+          "fn": 165,
+          "fp_origins": {
+            "Angry": {
+              "count": 10,
+              "pct_of_fp": 5.1020408163265305
+            },
+            "Disgust": {
+              "count": 27,
+              "pct_of_fp": 13.77551020408163
+            },
+            "Fear": {
+              "count": 4,
+              "pct_of_fp": 2.0408163265306123
+            },
+            "Happy": {
+              "count": 83,
+              "pct_of_fp": 42.3469387755102
+            },
+            "Neutral": {
+              "count": 62,
+              "pct_of_fp": 31.63265306122449
+            },
+            "Surprise": {
+              "count": 10,
+              "pct_of_fp": 5.1020408163265305
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 25,
+              "pct_of_fn": 15.151515151515152
+            },
+            "Disgust": {
+              "count": 41,
+              "pct_of_fn": 24.848484848484848
+            },
+            "Fear": {
+              "count": 30,
+              "pct_of_fn": 18.181818181818183
+            },
+            "Happy": {
+              "count": 6,
+              "pct_of_fn": 3.6363636363636362
+            },
+            "Neutral": {
+              "count": 52,
+              "pct_of_fn": 31.515151515151512
+            },
+            "Surprise": {
+              "count": 11,
+              "pct_of_fn": 6.666666666666667
+            }
+          },
+          "mean_confidence": 0.4986899197101593,
+          "mean_margin": 0.29660764336586,
+          "low_margin_pct": 43.77880184331797,
+          "fp_mean_margin": 0.17571237683296204,
+          "fp_low_margin_pct": 66.83673469387756
+        },
+        "Surprise": {
+          "real_count": 286,
+          "pred_count": 255,
+          "pred_real_ratio": 0.8916083916083916,
+          "tp": 188,
+          "fp": 67,
+          "fn": 98,
+          "fp_origins": {
+            "Angry": {
+              "count": 5,
+              "pct_of_fp": 7.462686567164178
+            },
+            "Disgust": {
+              "count": 2,
+              "pct_of_fp": 2.9850746268656714
+            },
+            "Fear": {
+              "count": 5,
+              "pct_of_fp": 7.462686567164178
+            },
+            "Happy": {
+              "count": 18,
+              "pct_of_fp": 26.865671641791046
+            },
+            "Neutral": {
+              "count": 26,
+              "pct_of_fp": 38.80597014925373
+            },
+            "Sad": {
+              "count": 11,
+              "pct_of_fp": 16.417910447761194
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 10,
+              "pct_of_fn": 10.204081632653061
+            },
+            "Disgust": {
+              "count": 10,
+              "pct_of_fn": 10.204081632653061
+            },
+            "Fear": {
+              "count": 27,
+              "pct_of_fn": 27.55102040816326
+            },
+            "Neutral": {
+              "count": 41,
+              "pct_of_fn": 41.83673469387755
+            },
+            "Sad": {
+              "count": 10,
+              "pct_of_fn": 10.204081632653061
+            }
+          },
+          "mean_confidence": 0.5999748110771179,
+          "mean_margin": 0.42636507749557495,
+          "low_margin_pct": 32.549019607843135,
+          "fp_mean_margin": 0.21316209435462952,
+          "fp_low_margin_pct": 62.68656716417911
+        }
+      }
+    }
+  },
+  "V2": {
+    "Test-RAF": {
+      "model": "V2",
+      "split": "Test-RAF",
+      "total_samples": 3068,
+      "classes": {
+        "Angry": {
+          "real_count": 162,
+          "pred_count": 118,
+          "pred_real_ratio": 0.7283950617283951,
+          "tp": 87,
+          "fp": 31,
+          "fn": 75,
+          "fp_origins": {
+            "Disgust": {
+              "count": 9,
+              "pct_of_fp": 29.03225806451613
+            },
+            "Fear": {
+              "count": 5,
+              "pct_of_fp": 16.129032258064516
+            },
+            "Happy": {
+              "count": 11,
+              "pct_of_fp": 35.483870967741936
+            },
+            "Neutral": {
+              "count": 2,
+              "pct_of_fp": 6.451612903225806
+            },
+            "Surprise": {
+              "count": 4,
+              "pct_of_fp": 12.903225806451612
+            }
+          },
+          "fn_destinations": {
+            "Disgust": {
+              "count": 26,
+              "pct_of_fn": 34.66666666666667
+            },
+            "Fear": {
+              "count": 5,
+              "pct_of_fn": 6.666666666666667
+            },
+            "Happy": {
+              "count": 7,
+              "pct_of_fn": 9.333333333333334
+            },
+            "Neutral": {
+              "count": 13,
+              "pct_of_fn": 17.333333333333336
+            },
+            "Sad": {
+              "count": 11,
+              "pct_of_fn": 14.666666666666666
+            },
+            "Surprise": {
+              "count": 13,
+              "pct_of_fn": 17.333333333333336
+            }
+          },
+          "mean_confidence": 0.5865465998649597,
+          "mean_margin": 0.40221676230430603,
+          "low_margin_pct": 22.033898305084744,
+          "fp_mean_margin": 0.25667789578437805,
+          "fp_low_margin_pct": 41.935483870967744
+        },
+        "Disgust": {
+          "real_count": 160,
+          "pred_count": 242,
+          "pred_real_ratio": 1.5125,
+          "tp": 91,
+          "fp": 151,
+          "fn": 69,
+          "fp_origins": {
+            "Angry": {
+              "count": 26,
+              "pct_of_fp": 17.218543046357617
+            },
+            "Fear": {
+              "count": 1,
+              "pct_of_fp": 0.6622516556291391
+            },
+            "Happy": {
+              "count": 45,
+              "pct_of_fp": 29.80132450331126
+            },
+            "Neutral": {
+              "count": 38,
+              "pct_of_fp": 25.165562913907287
+            },
+            "Sad": {
+              "count": 32,
+              "pct_of_fp": 21.192052980132452
+            },
+            "Surprise": {
+              "count": 9,
+              "pct_of_fp": 5.960264900662252
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 9,
+              "pct_of_fn": 13.043478260869565
+            },
+            "Fear": {
+              "count": 2,
+              "pct_of_fn": 2.898550724637681
+            },
+            "Happy": {
+              "count": 4,
+              "pct_of_fn": 5.797101449275362
+            },
+            "Neutral": {
+              "count": 24,
+              "pct_of_fn": 34.78260869565217
+            },
+            "Sad": {
+              "count": 23,
+              "pct_of_fn": 33.33333333333333
+            },
+            "Surprise": {
+              "count": 7,
+              "pct_of_fn": 10.144927536231885
+            }
+          },
+          "mean_confidence": 0.7508050799369812,
+          "mean_margin": 0.6037424802780151,
+          "low_margin_pct": 19.421487603305785,
+          "fp_mean_margin": 0.5225337743759155,
+          "fp_low_margin_pct": 25.165562913907287
+        },
+        "Fear": {
+          "real_count": 74,
+          "pred_count": 59,
+          "pred_real_ratio": 0.7972972972972973,
+          "tp": 36,
+          "fp": 23,
+          "fn": 38,
+          "fp_origins": {
+            "Angry": {
+              "count": 5,
+              "pct_of_fp": 21.73913043478261
+            },
+            "Disgust": {
+              "count": 2,
+              "pct_of_fp": 8.695652173913043
+            },
+            "Happy": {
+              "count": 6,
+              "pct_of_fp": 26.08695652173913
+            },
+            "Neutral": {
+              "count": 2,
+              "pct_of_fp": 8.695652173913043
+            },
+            "Sad": {
+              "count": 3,
+              "pct_of_fp": 13.043478260869565
+            },
+            "Surprise": {
+              "count": 5,
+              "pct_of_fp": 21.73913043478261
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 5,
+              "pct_of_fn": 13.157894736842104
+            },
+            "Disgust": {
+              "count": 1,
+              "pct_of_fn": 2.631578947368421
+            },
+            "Happy": {
+              "count": 5,
+              "pct_of_fn": 13.157894736842104
+            },
+            "Neutral": {
+              "count": 7,
+              "pct_of_fn": 18.421052631578945
+            },
+            "Sad": {
+              "count": 8,
+              "pct_of_fn": 21.052631578947366
+            },
+            "Surprise": {
+              "count": 12,
+              "pct_of_fn": 31.57894736842105
+            }
+          },
+          "mean_confidence": 0.7461283802986145,
+          "mean_margin": 0.6166808009147644,
+          "low_margin_pct": 15.254237288135593,
+          "fp_mean_margin": 0.47285977005958557,
+          "fp_low_margin_pct": 21.73913043478261
+        },
+        "Happy": {
+          "real_count": 1185,
+          "pred_count": 1022,
+          "pred_real_ratio": 0.8624472573839662,
+          "tp": 970,
+          "fp": 52,
+          "fn": 215,
+          "fp_origins": {
+            "Angry": {
+              "count": 7,
+              "pct_of_fp": 13.461538461538462
+            },
+            "Disgust": {
+              "count": 4,
+              "pct_of_fp": 7.6923076923076925
+            },
+            "Fear": {
+              "count": 5,
+              "pct_of_fp": 9.615384615384617
+            },
+            "Neutral": {
+              "count": 18,
+              "pct_of_fp": 34.61538461538461
+            },
+            "Sad": {
+              "count": 15,
+              "pct_of_fp": 28.846153846153843
+            },
+            "Surprise": {
+              "count": 3,
+              "pct_of_fp": 5.769230769230769
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 11,
+              "pct_of_fn": 5.116279069767442
+            },
+            "Disgust": {
+              "count": 45,
+              "pct_of_fn": 20.930232558139537
+            },
+            "Fear": {
+              "count": 6,
+              "pct_of_fn": 2.7906976744186047
+            },
+            "Neutral": {
+              "count": 91,
+              "pct_of_fn": 42.32558139534884
+            },
+            "Sad": {
+              "count": 41,
+              "pct_of_fn": 19.069767441860467
+            },
+            "Surprise": {
+              "count": 21,
+              "pct_of_fn": 9.767441860465116
+            }
+          },
+          "mean_confidence": 0.6780253052711487,
+          "mean_margin": 0.5348032712936401,
+          "low_margin_pct": 5.772994129158512,
+          "fp_mean_margin": 0.3804117441177368,
+          "fp_low_margin_pct": 28.846153846153843
+        },
+        "Neutral": {
+          "real_count": 680,
+          "pred_count": 707,
+          "pred_real_ratio": 1.0397058823529413,
+          "tp": 500,
+          "fp": 207,
+          "fn": 180,
+          "fp_origins": {
+            "Angry": {
+              "count": 13,
+              "pct_of_fp": 6.280193236714976
+            },
+            "Disgust": {
+              "count": 24,
+              "pct_of_fp": 11.594202898550725
+            },
+            "Fear": {
+              "count": 7,
+              "pct_of_fp": 3.3816425120772946
+            },
+            "Happy": {
+              "count": 91,
+              "pct_of_fp": 43.96135265700483
+            },
+            "Sad": {
+              "count": 43,
+              "pct_of_fp": 20.77294685990338
+            },
+            "Surprise": {
+              "count": 29,
+              "pct_of_fp": 14.009661835748794
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 2,
+              "pct_of_fn": 1.1111111111111112
+            },
+            "Disgust": {
+              "count": 38,
+              "pct_of_fn": 21.11111111111111
+            },
+            "Fear": {
+              "count": 2,
+              "pct_of_fn": 1.1111111111111112
+            },
+            "Happy": {
+              "count": 18,
+              "pct_of_fn": 10.0
+            },
+            "Sad": {
+              "count": 99,
+              "pct_of_fn": 55.00000000000001
+            },
+            "Surprise": {
+              "count": 21,
+              "pct_of_fn": 11.666666666666666
+            }
+          },
+          "mean_confidence": 0.6555918455123901,
+          "mean_margin": 0.4858580529689789,
+          "low_margin_pct": 14.992927864214991,
+          "fp_mean_margin": 0.37083664536476135,
+          "fp_low_margin_pct": 27.053140096618357
+        },
+        "Sad": {
+          "real_count": 478,
+          "pred_count": 584,
+          "pred_real_ratio": 1.2217573221757323,
+          "tp": 382,
+          "fp": 202,
+          "fn": 96,
+          "fp_origins": {
+            "Angry": {
+              "count": 11,
+              "pct_of_fp": 5.445544554455446
+            },
+            "Disgust": {
+              "count": 23,
+              "pct_of_fp": 11.386138613861387
+            },
+            "Fear": {
+              "count": 8,
+              "pct_of_fp": 3.9603960396039604
+            },
+            "Happy": {
+              "count": 41,
+              "pct_of_fp": 20.2970297029703
+            },
+            "Neutral": {
+              "count": 99,
+              "pct_of_fp": 49.00990099009901
+            },
+            "Surprise": {
+              "count": 20,
+              "pct_of_fp": 9.900990099009901
+            }
+          },
+          "fn_destinations": {
+            "Disgust": {
+              "count": 32,
+              "pct_of_fn": 33.33333333333333
+            },
+            "Fear": {
+              "count": 3,
+              "pct_of_fn": 3.125
+            },
+            "Happy": {
+              "count": 15,
+              "pct_of_fn": 15.625
+            },
+            "Neutral": {
+              "count": 43,
+              "pct_of_fn": 44.79166666666667
+            },
+            "Surprise": {
+              "count": 3,
+              "pct_of_fn": 3.125
+            }
+          },
+          "mean_confidence": 0.80417400598526,
+          "mean_margin": 0.6916264295578003,
+          "low_margin_pct": 10.273972602739725,
+          "fp_mean_margin": 0.4841230809688568,
+          "fp_low_margin_pct": 22.277227722772277
+        },
+        "Surprise": {
+          "real_count": 329,
+          "pred_count": 336,
+          "pred_real_ratio": 1.0212765957446808,
+          "tp": 259,
+          "fp": 77,
+          "fn": 70,
+          "fp_origins": {
+            "Angry": {
+              "count": 13,
+              "pct_of_fp": 16.883116883116884
+            },
+            "Disgust": {
+              "count": 7,
+              "pct_of_fp": 9.090909090909092
+            },
+            "Fear": {
+              "count": 12,
+              "pct_of_fp": 15.584415584415584
+            },
+            "Happy": {
+              "count": 21,
+              "pct_of_fp": 27.27272727272727
+            },
+            "Neutral": {
+              "count": 21,
+              "pct_of_fp": 27.27272727272727
+            },
+            "Sad": {
+              "count": 3,
+              "pct_of_fp": 3.896103896103896
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 4,
+              "pct_of_fn": 5.714285714285714
+            },
+            "Disgust": {
+              "count": 9,
+              "pct_of_fn": 12.857142857142856
+            },
+            "Fear": {
+              "count": 5,
+              "pct_of_fn": 7.142857142857142
+            },
+            "Happy": {
+              "count": 3,
+              "pct_of_fn": 4.285714285714286
+            },
+            "Neutral": {
+              "count": 29,
+              "pct_of_fn": 41.42857142857143
+            },
+            "Sad": {
+              "count": 20,
+              "pct_of_fn": 28.57142857142857
+            }
+          },
+          "mean_confidence": 0.7751728892326355,
+          "mean_margin": 0.6713486909866333,
+          "low_margin_pct": 8.928571428571429,
+          "fp_mean_margin": 0.4535238444805145,
+          "fp_low_margin_pct": 27.27272727272727
+        }
+      }
+    },
+    "Test-FER": {
+      "model": "V2",
+      "split": "Test-FER",
+      "total_samples": 7178,
+      "classes": {
+        "Angry": {
+          "real_count": 958,
+          "pred_count": 208,
+          "pred_real_ratio": 0.21711899791231734,
+          "tp": 107,
+          "fp": 101,
+          "fn": 851,
+          "fp_origins": {
+            "Disgust": {
+              "count": 2,
+              "pct_of_fp": 1.9801980198019802
+            },
+            "Fear": {
+              "count": 23,
+              "pct_of_fp": 22.772277227722775
+            },
+            "Happy": {
+              "count": 41,
+              "pct_of_fp": 40.5940594059406
+            },
+            "Neutral": {
+              "count": 13,
+              "pct_of_fp": 12.871287128712872
+            },
+            "Sad": {
+              "count": 17,
+              "pct_of_fp": 16.831683168316832
+            },
+            "Surprise": {
+              "count": 5,
+              "pct_of_fp": 4.9504950495049505
+            }
+          },
+          "fn_destinations": {
+            "Disgust": {
+              "count": 257,
+              "pct_of_fn": 30.19976498237368
+            },
+            "Fear": {
+              "count": 23,
+              "pct_of_fn": 2.7027027027027026
+            },
+            "Happy": {
+              "count": 36,
+              "pct_of_fn": 4.230317273795535
+            },
+            "Neutral": {
+              "count": 174,
+              "pct_of_fn": 20.44653349001175
+            },
+            "Sad": {
+              "count": 174,
+              "pct_of_fn": 20.44653349001175
+            },
+            "Surprise": {
+              "count": 187,
+              "pct_of_fn": 21.974148061104586
+            }
+          },
+          "mean_confidence": 0.5065556764602661,
+          "mean_margin": 0.2968507409095764,
+          "low_margin_pct": 36.53846153846153,
+          "fp_mean_margin": 0.27814042568206787,
+          "fp_low_margin_pct": 37.62376237623762
+        },
+        "Disgust": {
+          "real_count": 111,
+          "pred_count": 1060,
+          "pred_real_ratio": 9.54954954954955,
+          "tp": 61,
+          "fp": 999,
+          "fn": 50,
+          "fp_origins": {
+            "Angry": {
+              "count": 257,
+              "pct_of_fp": 25.725725725725724
+            },
+            "Fear": {
+              "count": 135,
+              "pct_of_fp": 13.513513513513514
+            },
+            "Happy": {
+              "count": 231,
+              "pct_of_fp": 23.123123123123122
+            },
+            "Neutral": {
+              "count": 169,
+              "pct_of_fp": 16.916916916916914
+            },
+            "Sad": {
+              "count": 189,
+              "pct_of_fp": 18.91891891891892
+            },
+            "Surprise": {
+              "count": 18,
+              "pct_of_fp": 1.8018018018018018
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 2,
+              "pct_of_fn": 4.0
+            },
+            "Fear": {
+              "count": 2,
+              "pct_of_fn": 4.0
+            },
+            "Happy": {
+              "count": 7,
+              "pct_of_fn": 14.000000000000002
+            },
+            "Neutral": {
+              "count": 7,
+              "pct_of_fn": 14.000000000000002
+            },
+            "Sad": {
+              "count": 24,
+              "pct_of_fn": 48.0
+            },
+            "Surprise": {
+              "count": 8,
+              "pct_of_fn": 16.0
+            }
+          },
+          "mean_confidence": 0.7235926389694214,
+          "mean_margin": 0.5713779926300049,
+          "low_margin_pct": 18.0188679245283,
+          "fp_mean_margin": 0.5590065717697144,
+          "fp_low_margin_pct": 19.01901901901902
+        },
+        "Fear": {
+          "real_count": 1024,
+          "pred_count": 133,
+          "pred_real_ratio": 0.1298828125,
+          "tp": 46,
+          "fp": 87,
+          "fn": 978,
+          "fp_origins": {
+            "Angry": {
+              "count": 23,
+              "pct_of_fp": 26.436781609195403
+            },
+            "Disgust": {
+              "count": 2,
+              "pct_of_fp": 2.2988505747126435
+            },
+            "Happy": {
+              "count": 20,
+              "pct_of_fp": 22.988505747126435
+            },
+            "Neutral": {
+              "count": 12,
+              "pct_of_fp": 13.793103448275861
+            },
+            "Sad": {
+              "count": 18,
+              "pct_of_fp": 20.689655172413794
+            },
+            "Surprise": {
+              "count": 12,
+              "pct_of_fp": 13.793103448275861
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 23,
+              "pct_of_fn": 2.3517382413087935
+            },
+            "Disgust": {
+              "count": 135,
+              "pct_of_fn": 13.803680981595093
+            },
+            "Happy": {
+              "count": 67,
+              "pct_of_fn": 6.850715746421268
+            },
+            "Neutral": {
+              "count": 193,
+              "pct_of_fn": 19.734151329243353
+            },
+            "Sad": {
+              "count": 279,
+              "pct_of_fn": 28.52760736196319
+            },
+            "Surprise": {
+              "count": 281,
+              "pct_of_fn": 28.732106339468306
+            }
+          },
+          "mean_confidence": 0.6385967135429382,
+          "mean_margin": 0.4586603343486786,
+          "low_margin_pct": 21.804511278195488,
+          "fp_mean_margin": 0.45842769742012024,
+          "fp_low_margin_pct": 22.988505747126435
+        },
+        "Happy": {
+          "real_count": 1774,
+          "pred_count": 1238,
+          "pred_real_ratio": 0.6978579481397971,
+          "tp": 983,
+          "fp": 255,
+          "fn": 791,
+          "fp_origins": {
+            "Angry": {
+              "count": 36,
+              "pct_of_fp": 14.117647058823529
+            },
+            "Disgust": {
+              "count": 7,
+              "pct_of_fp": 2.7450980392156863
+            },
+            "Fear": {
+              "count": 67,
+              "pct_of_fp": 26.27450980392157
+            },
+            "Neutral": {
+              "count": 66,
+              "pct_of_fp": 25.882352941176475
+            },
+            "Sad": {
+              "count": 50,
+              "pct_of_fp": 19.607843137254903
+            },
+            "Surprise": {
+              "count": 29,
+              "pct_of_fp": 11.372549019607844
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 41,
+              "pct_of_fn": 5.183312262958281
+            },
+            "Disgust": {
+              "count": 231,
+              "pct_of_fn": 29.20353982300885
+            },
+            "Fear": {
+              "count": 20,
+              "pct_of_fn": 2.5284450063211126
+            },
+            "Neutral": {
+              "count": 151,
+              "pct_of_fn": 19.089759797724398
+            },
+            "Sad": {
+              "count": 91,
+              "pct_of_fn": 11.504424778761061
+            },
+            "Surprise": {
+              "count": 257,
+              "pct_of_fn": 32.4905183312263
+            }
+          },
+          "mean_confidence": 0.6333690285682678,
+          "mean_margin": 0.47333213686943054,
+          "low_margin_pct": 12.277867528271406,
+          "fp_mean_margin": 0.37535005807876587,
+          "fp_low_margin_pct": 25.882352941176475
+        },
+        "Neutral": {
+          "real_count": 1233,
+          "pred_count": 1513,
+          "pred_real_ratio": 1.2270884022708841,
+          "tp": 620,
+          "fp": 893,
+          "fn": 613,
+          "fp_origins": {
+            "Angry": {
+              "count": 174,
+              "pct_of_fp": 19.48488241881299
+            },
+            "Disgust": {
+              "count": 7,
+              "pct_of_fp": 0.7838745800671892
+            },
+            "Fear": {
+              "count": 193,
+              "pct_of_fp": 21.612541993281077
+            },
+            "Happy": {
+              "count": 151,
+              "pct_of_fp": 16.90929451287794
+            },
+            "Sad": {
+              "count": 333,
+              "pct_of_fp": 37.29003359462486
+            },
+            "Surprise": {
+              "count": 35,
+              "pct_of_fp": 3.9193729003359463
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 13,
+              "pct_of_fn": 2.1207177814029365
+            },
+            "Disgust": {
+              "count": 169,
+              "pct_of_fn": 27.569331158238175
+            },
+            "Fear": {
+              "count": 12,
+              "pct_of_fn": 1.957585644371941
+            },
+            "Happy": {
+              "count": 66,
+              "pct_of_fn": 10.766721044045676
+            },
+            "Sad": {
+              "count": 189,
+              "pct_of_fn": 30.831973898858074
+            },
+            "Surprise": {
+              "count": 164,
+              "pct_of_fn": 26.753670473083197
+            }
+          },
+          "mean_confidence": 0.6112576127052307,
+          "mean_margin": 0.42345497012138367,
+          "low_margin_pct": 21.216126900198283,
+          "fp_mean_margin": 0.38887929916381836,
+          "fp_low_margin_pct": 24.63605823068309
+        },
+        "Sad": {
+          "real_count": 1247,
+          "pred_count": 1316,
+          "pred_real_ratio": 1.0553327987169205,
+          "tp": 525,
+          "fp": 791,
+          "fn": 722,
+          "fp_origins": {
+            "Angry": {
+              "count": 174,
+              "pct_of_fp": 21.997471554993677
+            },
+            "Disgust": {
+              "count": 24,
+              "pct_of_fp": 3.034134007585335
+            },
+            "Fear": {
+              "count": 279,
+              "pct_of_fp": 35.27180783817952
+            },
+            "Happy": {
+              "count": 91,
+              "pct_of_fp": 11.504424778761061
+            },
+            "Neutral": {
+              "count": 189,
+              "pct_of_fp": 23.893805309734514
+            },
+            "Surprise": {
+              "count": 34,
+              "pct_of_fp": 4.298356510745891
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 17,
+              "pct_of_fn": 2.3545706371191137
+            },
+            "Disgust": {
+              "count": 189,
+              "pct_of_fn": 26.177285318559555
+            },
+            "Fear": {
+              "count": 18,
+              "pct_of_fn": 2.4930747922437675
+            },
+            "Happy": {
+              "count": 50,
+              "pct_of_fn": 6.9252077562326875
+            },
+            "Neutral": {
+              "count": 333,
+              "pct_of_fn": 46.121883656509695
+            },
+            "Surprise": {
+              "count": 115,
+              "pct_of_fn": 15.927977839335181
+            }
+          },
+          "mean_confidence": 0.7326759099960327,
+          "mean_margin": 0.5929408073425293,
+          "low_margin_pct": 15.34954407294833,
+          "fp_mean_margin": 0.5651237964630127,
+          "fp_low_margin_pct": 17.825537294563844
+        },
+        "Surprise": {
+          "real_count": 831,
+          "pred_count": 1710,
+          "pred_real_ratio": 2.0577617328519855,
+          "tp": 698,
+          "fp": 1012,
+          "fn": 133,
+          "fp_origins": {
+            "Angry": {
+              "count": 187,
+              "pct_of_fp": 18.478260869565215
+            },
+            "Disgust": {
+              "count": 8,
+              "pct_of_fp": 0.7905138339920948
+            },
+            "Fear": {
+              "count": 281,
+              "pct_of_fp": 27.766798418972332
+            },
+            "Happy": {
+              "count": 257,
+              "pct_of_fp": 25.395256916996047
+            },
+            "Neutral": {
+              "count": 164,
+              "pct_of_fp": 16.205533596837945
+            },
+            "Sad": {
+              "count": 115,
+              "pct_of_fp": 11.363636363636363
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 5,
+              "pct_of_fn": 3.7593984962406015
+            },
+            "Disgust": {
+              "count": 18,
+              "pct_of_fn": 13.533834586466165
+            },
+            "Fear": {
+              "count": 12,
+              "pct_of_fn": 9.022556390977442
+            },
+            "Happy": {
+              "count": 29,
+              "pct_of_fn": 21.804511278195488
+            },
+            "Neutral": {
+              "count": 35,
+              "pct_of_fn": 26.31578947368421
+            },
+            "Sad": {
+              "count": 34,
+              "pct_of_fn": 25.563909774436087
+            }
+          },
+          "mean_confidence": 0.768050491809845,
+          "mean_margin": 0.6649729609489441,
+          "low_margin_pct": 10.760233918128655,
+          "fp_mean_margin": 0.5610304474830627,
+          "fp_low_margin_pct": 17.193675889328063
+        }
+      }
+    },
+    "Val": {
+      "model": "V2",
+      "split": "Val",
+      "total_samples": 2454,
+      "classes": {
+        "Angry": {
+          "real_count": 147,
+          "pred_count": 105,
+          "pred_real_ratio": 0.7142857142857143,
+          "tp": 86,
+          "fp": 19,
+          "fn": 61,
+          "fp_origins": {
+            "Disgust": {
+              "count": 5,
+              "pct_of_fp": 26.31578947368421
+            },
+            "Fear": {
+              "count": 4,
+              "pct_of_fp": 21.052631578947366
+            },
+            "Happy": {
+              "count": 2,
+              "pct_of_fp": 10.526315789473683
+            },
+            "Neutral": {
+              "count": 2,
+              "pct_of_fp": 10.526315789473683
+            },
+            "Sad": {
+              "count": 3,
+              "pct_of_fp": 15.789473684210526
+            },
+            "Surprise": {
+              "count": 3,
+              "pct_of_fp": 15.789473684210526
+            }
+          },
+          "fn_destinations": {
+            "Disgust": {
+              "count": 19,
+              "pct_of_fn": 31.147540983606557
+            },
+            "Fear": {
+              "count": 4,
+              "pct_of_fn": 6.557377049180328
+            },
+            "Happy": {
+              "count": 4,
+              "pct_of_fn": 6.557377049180328
+            },
+            "Neutral": {
+              "count": 9,
+              "pct_of_fn": 14.754098360655737
+            },
+            "Sad": {
+              "count": 14,
+              "pct_of_fn": 22.950819672131146
+            },
+            "Surprise": {
+              "count": 11,
+              "pct_of_fn": 18.0327868852459
+            }
+          },
+          "mean_confidence": 0.609342098236084,
+          "mean_margin": 0.4236573278903961,
+          "low_margin_pct": 19.047619047619047,
+          "fp_mean_margin": 0.32871630787849426,
+          "fp_low_margin_pct": 31.57894736842105
+        },
+        "Disgust": {
+          "real_count": 141,
+          "pred_count": 196,
+          "pred_real_ratio": 1.3900709219858156,
+          "tp": 87,
+          "fp": 109,
+          "fn": 54,
+          "fp_origins": {
+            "Angry": {
+              "count": 19,
+              "pct_of_fp": 17.431192660550458
+            },
+            "Fear": {
+              "count": 2,
+              "pct_of_fp": 1.834862385321101
+            },
+            "Happy": {
+              "count": 20,
+              "pct_of_fp": 18.34862385321101
+            },
+            "Neutral": {
+              "count": 40,
+              "pct_of_fp": 36.69724770642202
+            },
+            "Sad": {
+              "count": 19,
+              "pct_of_fp": 17.431192660550458
+            },
+            "Surprise": {
+              "count": 9,
+              "pct_of_fp": 8.256880733944955
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 5,
+              "pct_of_fn": 9.25925925925926
+            },
+            "Happy": {
+              "count": 8,
+              "pct_of_fn": 14.814814814814813
+            },
+            "Neutral": {
+              "count": 24,
+              "pct_of_fn": 44.44444444444444
+            },
+            "Sad": {
+              "count": 14,
+              "pct_of_fn": 25.925925925925924
+            },
+            "Surprise": {
+              "count": 3,
+              "pct_of_fn": 5.555555555555555
+            }
+          },
+          "mean_confidence": 0.7326986193656921,
+          "mean_margin": 0.573855459690094,
+          "low_margin_pct": 20.918367346938776,
+          "fp_mean_margin": 0.4407685399055481,
+          "fp_low_margin_pct": 31.19266055045872
+        },
+        "Fear": {
+          "real_count": 57,
+          "pred_count": 47,
+          "pred_real_ratio": 0.8245614035087719,
+          "tp": 30,
+          "fp": 17,
+          "fn": 27,
+          "fp_origins": {
+            "Angry": {
+              "count": 4,
+              "pct_of_fp": 23.52941176470588
+            },
+            "Happy": {
+              "count": 3,
+              "pct_of_fp": 17.647058823529413
+            },
+            "Neutral": {
+              "count": 1,
+              "pct_of_fp": 5.88235294117647
+            },
+            "Sad": {
+              "count": 4,
+              "pct_of_fp": 23.52941176470588
+            },
+            "Surprise": {
+              "count": 5,
+              "pct_of_fp": 29.411764705882355
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 4,
+              "pct_of_fn": 14.814814814814813
+            },
+            "Disgust": {
+              "count": 2,
+              "pct_of_fn": 7.4074074074074066
+            },
+            "Neutral": {
+              "count": 4,
+              "pct_of_fn": 14.814814814814813
+            },
+            "Sad": {
+              "count": 5,
+              "pct_of_fn": 18.51851851851852
+            },
+            "Surprise": {
+              "count": 12,
+              "pct_of_fn": 44.44444444444444
+            }
+          },
+          "mean_confidence": 0.7154808044433594,
+          "mean_margin": 0.5809665322303772,
+          "low_margin_pct": 21.27659574468085,
+          "fp_mean_margin": 0.4347613751888275,
+          "fp_low_margin_pct": 29.411764705882355
+        },
+        "Happy": {
+          "real_count": 906,
+          "pred_count": 814,
+          "pred_real_ratio": 0.8984547461368654,
+          "tp": 765,
+          "fp": 49,
+          "fn": 141,
+          "fp_origins": {
+            "Angry": {
+              "count": 4,
+              "pct_of_fp": 8.16326530612245
+            },
+            "Disgust": {
+              "count": 8,
+              "pct_of_fp": 16.3265306122449
+            },
+            "Neutral": {
+              "count": 17,
+              "pct_of_fp": 34.69387755102041
+            },
+            "Sad": {
+              "count": 18,
+              "pct_of_fp": 36.734693877551024
+            },
+            "Surprise": {
+              "count": 2,
+              "pct_of_fp": 4.081632653061225
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 2,
+              "pct_of_fn": 1.4184397163120568
+            },
+            "Disgust": {
+              "count": 20,
+              "pct_of_fn": 14.184397163120568
+            },
+            "Fear": {
+              "count": 3,
+              "pct_of_fn": 2.127659574468085
+            },
+            "Neutral": {
+              "count": 66,
+              "pct_of_fn": 46.808510638297875
+            },
+            "Sad": {
+              "count": 37,
+              "pct_of_fn": 26.24113475177305
+            },
+            "Surprise": {
+              "count": 13,
+              "pct_of_fn": 9.219858156028367
+            }
+          },
+          "mean_confidence": 0.6700485944747925,
+          "mean_margin": 0.5224757790565491,
+          "low_margin_pct": 6.756756756756757,
+          "fp_mean_margin": 0.33734139800071716,
+          "fp_low_margin_pct": 36.734693877551024
+        },
+        "Neutral": {
+          "real_count": 514,
+          "pred_count": 532,
+          "pred_real_ratio": 1.0350194552529184,
+          "tp": 360,
+          "fp": 172,
+          "fn": 154,
+          "fp_origins": {
+            "Angry": {
+              "count": 9,
+              "pct_of_fp": 5.232558139534884
+            },
+            "Disgust": {
+              "count": 24,
+              "pct_of_fp": 13.953488372093023
+            },
+            "Fear": {
+              "count": 4,
+              "pct_of_fp": 2.3255813953488373
+            },
+            "Happy": {
+              "count": 66,
+              "pct_of_fp": 38.372093023255815
+            },
+            "Sad": {
+              "count": 36,
+              "pct_of_fp": 20.930232558139537
+            },
+            "Surprise": {
+              "count": 33,
+              "pct_of_fp": 19.186046511627907
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 2,
+              "pct_of_fn": 1.2987012987012987
+            },
+            "Disgust": {
+              "count": 40,
+              "pct_of_fn": 25.97402597402597
+            },
+            "Fear": {
+              "count": 1,
+              "pct_of_fn": 0.6493506493506493
+            },
+            "Happy": {
+              "count": 17,
+              "pct_of_fn": 11.03896103896104
+            },
+            "Sad": {
+              "count": 80,
+              "pct_of_fn": 51.94805194805194
+            },
+            "Surprise": {
+              "count": 14,
+              "pct_of_fn": 9.090909090909092
+            }
+          },
+          "mean_confidence": 0.6662237048149109,
+          "mean_margin": 0.4992420971393585,
+          "low_margin_pct": 14.285714285714285,
+          "fp_mean_margin": 0.3998190462589264,
+          "fp_low_margin_pct": 25.0
+        },
+        "Sad": {
+          "real_count": 403,
+          "pred_count": 483,
+          "pred_real_ratio": 1.1985111662531018,
+          "tp": 321,
+          "fp": 162,
+          "fn": 82,
+          "fp_origins": {
+            "Angry": {
+              "count": 14,
+              "pct_of_fp": 8.641975308641975
+            },
+            "Disgust": {
+              "count": 14,
+              "pct_of_fp": 8.641975308641975
+            },
+            "Fear": {
+              "count": 5,
+              "pct_of_fp": 3.0864197530864197
+            },
+            "Happy": {
+              "count": 37,
+              "pct_of_fp": 22.839506172839506
+            },
+            "Neutral": {
+              "count": 80,
+              "pct_of_fp": 49.382716049382715
+            },
+            "Surprise": {
+              "count": 12,
+              "pct_of_fp": 7.4074074074074066
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 3,
+              "pct_of_fn": 3.6585365853658534
+            },
+            "Disgust": {
+              "count": 19,
+              "pct_of_fn": 23.170731707317074
+            },
+            "Fear": {
+              "count": 4,
+              "pct_of_fn": 4.878048780487805
+            },
+            "Happy": {
+              "count": 18,
+              "pct_of_fn": 21.951219512195124
+            },
+            "Neutral": {
+              "count": 36,
+              "pct_of_fn": 43.90243902439025
+            },
+            "Surprise": {
+              "count": 2,
+              "pct_of_fn": 2.4390243902439024
+            }
+          },
+          "mean_confidence": 0.7896322011947632,
+          "mean_margin": 0.6684553623199463,
+          "low_margin_pct": 12.629399585921325,
+          "fp_mean_margin": 0.4840784966945648,
+          "fp_low_margin_pct": 22.839506172839506
+        },
+        "Surprise": {
+          "real_count": 286,
+          "pred_count": 277,
+          "pred_real_ratio": 0.9685314685314685,
+          "tp": 222,
+          "fp": 55,
+          "fn": 64,
+          "fp_origins": {
+            "Angry": {
+              "count": 11,
+              "pct_of_fp": 20.0
+            },
+            "Disgust": {
+              "count": 3,
+              "pct_of_fp": 5.454545454545454
+            },
+            "Fear": {
+              "count": 12,
+              "pct_of_fp": 21.818181818181817
+            },
+            "Happy": {
+              "count": 13,
+              "pct_of_fp": 23.636363636363637
+            },
+            "Neutral": {
+              "count": 14,
+              "pct_of_fp": 25.454545454545453
+            },
+            "Sad": {
+              "count": 2,
+              "pct_of_fp": 3.6363636363636362
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 3,
+              "pct_of_fn": 4.6875
+            },
+            "Disgust": {
+              "count": 9,
+              "pct_of_fn": 14.0625
+            },
+            "Fear": {
+              "count": 5,
+              "pct_of_fn": 7.8125
+            },
+            "Happy": {
+              "count": 2,
+              "pct_of_fn": 3.125
+            },
+            "Neutral": {
+              "count": 33,
+              "pct_of_fn": 51.5625
+            },
+            "Sad": {
+              "count": 12,
+              "pct_of_fn": 18.75
+            }
+          },
+          "mean_confidence": 0.7910522222518921,
+          "mean_margin": 0.6907739043235779,
+          "low_margin_pct": 7.9422382671480145,
+          "fp_mean_margin": 0.5049155950546265,
+          "fp_low_margin_pct": 16.363636363636363
+        }
+      }
+    }
+  },
+  "Optuna2": {
+    "Test-RAF": {
+      "model": "Optuna2",
+      "split": "Test-RAF",
+      "total_samples": 3068,
+      "classes": {
+        "Angry": {
+          "real_count": 162,
+          "pred_count": 201,
+          "pred_real_ratio": 1.2407407407407407,
+          "tp": 98,
+          "fp": 103,
+          "fn": 64,
+          "fp_origins": {
+            "Disgust": {
+              "count": 22,
+              "pct_of_fp": 21.35922330097087
+            },
+            "Fear": {
+              "count": 7,
+              "pct_of_fp": 6.796116504854369
+            },
+            "Happy": {
+              "count": 36,
+              "pct_of_fp": 34.95145631067961
+            },
+            "Neutral": {
+              "count": 12,
+              "pct_of_fp": 11.650485436893204
+            },
+            "Sad": {
+              "count": 15,
+              "pct_of_fp": 14.563106796116504
+            },
+            "Surprise": {
+              "count": 11,
+              "pct_of_fp": 10.679611650485436
+            }
+          },
+          "fn_destinations": {
+            "Disgust": {
+              "count": 9,
+              "pct_of_fn": 14.0625
+            },
+            "Fear": {
+              "count": 5,
+              "pct_of_fn": 7.8125
+            },
+            "Happy": {
+              "count": 19,
+              "pct_of_fn": 29.6875
+            },
+            "Neutral": {
+              "count": 10,
+              "pct_of_fn": 15.625
+            },
+            "Sad": {
+              "count": 14,
+              "pct_of_fn": 21.875
+            },
+            "Surprise": {
+              "count": 7,
+              "pct_of_fn": 10.9375
+            }
+          },
+          "mean_confidence": 0.6949623823165894,
+          "mean_margin": 0.5447179079055786,
+          "low_margin_pct": 23.383084577114428,
+          "fp_mean_margin": 0.3911806643009186,
+          "fp_low_margin_pct": 33.00970873786408
+        },
+        "Disgust": {
+          "real_count": 160,
+          "pred_count": 128,
+          "pred_real_ratio": 0.8,
+          "tp": 35,
+          "fp": 93,
+          "fn": 125,
+          "fp_origins": {
+            "Angry": {
+              "count": 9,
+              "pct_of_fp": 9.67741935483871
+            },
+            "Fear": {
+              "count": 1,
+              "pct_of_fp": 1.0752688172043012
+            },
+            "Happy": {
+              "count": 27,
+              "pct_of_fp": 29.03225806451613
+            },
+            "Neutral": {
+              "count": 24,
+              "pct_of_fp": 25.806451612903224
+            },
+            "Sad": {
+              "count": 25,
+              "pct_of_fp": 26.881720430107524
+            },
+            "Surprise": {
+              "count": 7,
+              "pct_of_fp": 7.526881720430108
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 22,
+              "pct_of_fn": 17.599999999999998
+            },
+            "Fear": {
+              "count": 1,
+              "pct_of_fn": 0.8
+            },
+            "Happy": {
+              "count": 16,
+              "pct_of_fn": 12.8
+            },
+            "Neutral": {
+              "count": 50,
+              "pct_of_fn": 40.0
+            },
+            "Sad": {
+              "count": 28,
+              "pct_of_fn": 22.400000000000002
+            },
+            "Surprise": {
+              "count": 8,
+              "pct_of_fn": 6.4
+            }
+          },
+          "mean_confidence": 0.5135992169380188,
+          "mean_margin": 0.2868238091468811,
+          "low_margin_pct": 42.1875,
+          "fp_mean_margin": 0.2770489454269409,
+          "fp_low_margin_pct": 44.086021505376344
+        },
+        "Fear": {
+          "real_count": 74,
+          "pred_count": 63,
+          "pred_real_ratio": 0.8513513513513513,
+          "tp": 34,
+          "fp": 29,
+          "fn": 40,
+          "fp_origins": {
+            "Angry": {
+              "count": 5,
+              "pct_of_fp": 17.24137931034483
+            },
+            "Disgust": {
+              "count": 1,
+              "pct_of_fp": 3.4482758620689653
+            },
+            "Happy": {
+              "count": 7,
+              "pct_of_fp": 24.137931034482758
+            },
+            "Neutral": {
+              "count": 6,
+              "pct_of_fp": 20.689655172413794
+            },
+            "Sad": {
+              "count": 3,
+              "pct_of_fp": 10.344827586206897
+            },
+            "Surprise": {
+              "count": 7,
+              "pct_of_fp": 24.137931034482758
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 7,
+              "pct_of_fn": 17.5
+            },
+            "Disgust": {
+              "count": 1,
+              "pct_of_fn": 2.5
+            },
+            "Happy": {
+              "count": 11,
+              "pct_of_fn": 27.500000000000004
+            },
+            "Neutral": {
+              "count": 7,
+              "pct_of_fn": 17.5
+            },
+            "Sad": {
+              "count": 4,
+              "pct_of_fn": 10.0
+            },
+            "Surprise": {
+              "count": 10,
+              "pct_of_fn": 25.0
+            }
+          },
+          "mean_confidence": 0.6759120225906372,
+          "mean_margin": 0.5047436356544495,
+          "low_margin_pct": 33.33333333333333,
+          "fp_mean_margin": 0.35630327463150024,
+          "fp_low_margin_pct": 44.827586206896555
+        },
+        "Happy": {
+          "real_count": 1185,
+          "pred_count": 1108,
+          "pred_real_ratio": 0.9350210970464135,
+          "tp": 930,
+          "fp": 178,
+          "fn": 255,
+          "fp_origins": {
+            "Angry": {
+              "count": 19,
+              "pct_of_fp": 10.674157303370785
+            },
+            "Disgust": {
+              "count": 16,
+              "pct_of_fp": 8.98876404494382
+            },
+            "Fear": {
+              "count": 11,
+              "pct_of_fp": 6.179775280898876
+            },
+            "Neutral": {
+              "count": 53,
+              "pct_of_fp": 29.775280898876407
+            },
+            "Sad": {
+              "count": 58,
+              "pct_of_fp": 32.58426966292135
+            },
+            "Surprise": {
+              "count": 21,
+              "pct_of_fp": 11.797752808988763
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 36,
+              "pct_of_fn": 14.117647058823529
+            },
+            "Disgust": {
+              "count": 27,
+              "pct_of_fn": 10.588235294117647
+            },
+            "Fear": {
+              "count": 7,
+              "pct_of_fn": 2.7450980392156863
+            },
+            "Neutral": {
+              "count": 111,
+              "pct_of_fn": 43.529411764705884
+            },
+            "Sad": {
+              "count": 46,
+              "pct_of_fn": 18.03921568627451
+            },
+            "Surprise": {
+              "count": 28,
+              "pct_of_fn": 10.980392156862745
+            }
+          },
+          "mean_confidence": 0.7920721769332886,
+          "mean_margin": 0.6824338436126709,
+          "low_margin_pct": 12.906137184115524,
+          "fp_mean_margin": 0.3648536801338196,
+          "fp_low_margin_pct": 38.20224719101123
+        },
+        "Neutral": {
+          "real_count": 680,
+          "pred_count": 792,
+          "pred_real_ratio": 1.1647058823529413,
+          "tp": 475,
+          "fp": 317,
+          "fn": 205,
+          "fp_origins": {
+            "Angry": {
+              "count": 10,
+              "pct_of_fp": 3.1545741324921135
+            },
+            "Disgust": {
+              "count": 50,
+              "pct_of_fp": 15.772870662460567
+            },
+            "Fear": {
+              "count": 7,
+              "pct_of_fp": 2.2082018927444795
+            },
+            "Happy": {
+              "count": 111,
+              "pct_of_fp": 35.01577287066246
+            },
+            "Sad": {
+              "count": 87,
+              "pct_of_fp": 27.444794952681388
+            },
+            "Surprise": {
+              "count": 52,
+              "pct_of_fp": 16.40378548895899
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 12,
+              "pct_of_fn": 5.853658536585367
+            },
+            "Disgust": {
+              "count": 24,
+              "pct_of_fn": 11.707317073170733
+            },
+            "Fear": {
+              "count": 6,
+              "pct_of_fn": 2.9268292682926833
+            },
+            "Happy": {
+              "count": 53,
+              "pct_of_fn": 25.853658536585368
+            },
+            "Sad": {
+              "count": 59,
+              "pct_of_fn": 28.780487804878046
+            },
+            "Surprise": {
+              "count": 51,
+              "pct_of_fn": 24.878048780487806
+            }
+          },
+          "mean_confidence": 0.5790401697158813,
+          "mean_margin": 0.3659311532974243,
+          "low_margin_pct": 28.535353535353536,
+          "fp_mean_margin": 0.3073839545249939,
+          "fp_low_margin_pct": 38.48580441640379
+        },
+        "Sad": {
+          "real_count": 478,
+          "pred_count": 442,
+          "pred_real_ratio": 0.9246861924686193,
+          "tp": 274,
+          "fp": 168,
+          "fn": 204,
+          "fp_origins": {
+            "Angry": {
+              "count": 14,
+              "pct_of_fp": 8.333333333333332
+            },
+            "Disgust": {
+              "count": 28,
+              "pct_of_fp": 16.666666666666664
+            },
+            "Fear": {
+              "count": 4,
+              "pct_of_fp": 2.380952380952381
+            },
+            "Happy": {
+              "count": 46,
+              "pct_of_fp": 27.380952380952383
+            },
+            "Neutral": {
+              "count": 59,
+              "pct_of_fp": 35.11904761904761
+            },
+            "Surprise": {
+              "count": 17,
+              "pct_of_fp": 10.119047619047619
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 15,
+              "pct_of_fn": 7.352941176470589
+            },
+            "Disgust": {
+              "count": 25,
+              "pct_of_fn": 12.254901960784313
+            },
+            "Fear": {
+              "count": 3,
+              "pct_of_fn": 1.4705882352941175
+            },
+            "Happy": {
+              "count": 58,
+              "pct_of_fn": 28.431372549019606
+            },
+            "Neutral": {
+              "count": 87,
+              "pct_of_fn": 42.64705882352941
+            },
+            "Surprise": {
+              "count": 16,
+              "pct_of_fn": 7.8431372549019605
+            }
+          },
+          "mean_confidence": 0.6213654279708862,
+          "mean_margin": 0.41795867681503296,
+          "low_margin_pct": 31.674208144796378,
+          "fp_mean_margin": 0.2831091582775116,
+          "fp_low_margin_pct": 46.42857142857143
+        },
+        "Surprise": {
+          "real_count": 329,
+          "pred_count": 334,
+          "pred_real_ratio": 1.0151975683890577,
+          "tp": 214,
+          "fp": 120,
+          "fn": 115,
+          "fp_origins": {
+            "Angry": {
+              "count": 7,
+              "pct_of_fp": 5.833333333333333
+            },
+            "Disgust": {
+              "count": 8,
+              "pct_of_fp": 6.666666666666667
+            },
+            "Fear": {
+              "count": 10,
+              "pct_of_fp": 8.333333333333332
+            },
+            "Happy": {
+              "count": 28,
+              "pct_of_fp": 23.333333333333332
+            },
+            "Neutral": {
+              "count": 51,
+              "pct_of_fp": 42.5
+            },
+            "Sad": {
+              "count": 16,
+              "pct_of_fp": 13.333333333333334
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 11,
+              "pct_of_fn": 9.565217391304348
+            },
+            "Disgust": {
+              "count": 7,
+              "pct_of_fn": 6.086956521739131
+            },
+            "Fear": {
+              "count": 7,
+              "pct_of_fn": 6.086956521739131
+            },
+            "Happy": {
+              "count": 21,
+              "pct_of_fn": 18.26086956521739
+            },
+            "Neutral": {
+              "count": 52,
+              "pct_of_fn": 45.21739130434783
+            },
+            "Sad": {
+              "count": 17,
+              "pct_of_fn": 14.782608695652174
+            }
+          },
+          "mean_confidence": 0.7287017107009888,
+          "mean_margin": 0.5858104228973389,
+          "low_margin_pct": 16.46706586826347,
+          "fp_mean_margin": 0.3746441602706909,
+          "fp_low_margin_pct": 32.5
+        }
+      }
+    },
+    "Test-FER": {
+      "model": "Optuna2",
+      "split": "Test-FER",
+      "total_samples": 7178,
+      "classes": {
+        "Angry": {
+          "real_count": 958,
+          "pred_count": 387,
+          "pred_real_ratio": 0.40396659707724425,
+          "tp": 161,
+          "fp": 226,
+          "fn": 797,
+          "fp_origins": {
+            "Disgust": {
+              "count": 10,
+              "pct_of_fp": 4.424778761061947
+            },
+            "Fear": {
+              "count": 64,
+              "pct_of_fp": 28.31858407079646
+            },
+            "Happy": {
+              "count": 66,
+              "pct_of_fp": 29.20353982300885
+            },
+            "Neutral": {
+              "count": 27,
+              "pct_of_fp": 11.946902654867257
+            },
+            "Sad": {
+              "count": 44,
+              "pct_of_fp": 19.469026548672566
+            },
+            "Surprise": {
+              "count": 15,
+              "pct_of_fp": 6.637168141592921
+            }
+          },
+          "fn_destinations": {
+            "Disgust": {
+              "count": 50,
+              "pct_of_fn": 6.273525721455458
+            },
+            "Fear": {
+              "count": 36,
+              "pct_of_fn": 4.51693851944793
+            },
+            "Happy": {
+              "count": 118,
+              "pct_of_fn": 14.805520702634881
+            },
+            "Neutral": {
+              "count": 252,
+              "pct_of_fn": 31.618569636135508
+            },
+            "Sad": {
+              "count": 136,
+              "pct_of_fn": 17.063989962358846
+            },
+            "Surprise": {
+              "count": 205,
+              "pct_of_fn": 25.72145545796738
+            }
+          },
+          "mean_confidence": 0.5966588854789734,
+          "mean_margin": 0.41139015555381775,
+          "low_margin_pct": 32.55813953488372,
+          "fp_mean_margin": 0.37319156527519226,
+          "fp_low_margin_pct": 36.283185840707965
+        },
+        "Disgust": {
+          "real_count": 111,
+          "pred_count": 225,
+          "pred_real_ratio": 2.027027027027027,
+          "tp": 24,
+          "fp": 201,
+          "fn": 87,
+          "fp_origins": {
+            "Angry": {
+              "count": 50,
+              "pct_of_fp": 24.875621890547265
+            },
+            "Fear": {
+              "count": 40,
+              "pct_of_fp": 19.900497512437813
+            },
+            "Happy": {
+              "count": 30,
+              "pct_of_fp": 14.925373134328357
+            },
+            "Neutral": {
+              "count": 36,
+              "pct_of_fp": 17.91044776119403
+            },
+            "Sad": {
+              "count": 43,
+              "pct_of_fp": 21.393034825870647
+            },
+            "Surprise": {
+              "count": 2,
+              "pct_of_fp": 0.9950248756218906
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 10,
+              "pct_of_fn": 11.494252873563218
+            },
+            "Fear": {
+              "count": 3,
+              "pct_of_fn": 3.4482758620689653
+            },
+            "Happy": {
+              "count": 24,
+              "pct_of_fn": 27.586206896551722
+            },
+            "Neutral": {
+              "count": 15,
+              "pct_of_fn": 17.24137931034483
+            },
+            "Sad": {
+              "count": 22,
+              "pct_of_fn": 25.287356321839084
+            },
+            "Surprise": {
+              "count": 13,
+              "pct_of_fn": 14.942528735632186
+            }
+          },
+          "mean_confidence": 0.46741971373558044,
+          "mean_margin": 0.2411680817604065,
+          "low_margin_pct": 48.44444444444444,
+          "fp_mean_margin": 0.23781421780586243,
+          "fp_low_margin_pct": 48.756218905472636
+        },
+        "Fear": {
+          "real_count": 1024,
+          "pred_count": 148,
+          "pred_real_ratio": 0.14453125,
+          "tp": 32,
+          "fp": 116,
+          "fn": 992,
+          "fp_origins": {
+            "Angry": {
+              "count": 36,
+              "pct_of_fp": 31.03448275862069
+            },
+            "Disgust": {
+              "count": 3,
+              "pct_of_fp": 2.586206896551724
+            },
+            "Happy": {
+              "count": 30,
+              "pct_of_fp": 25.862068965517242
+            },
+            "Neutral": {
+              "count": 12,
+              "pct_of_fp": 10.344827586206897
+            },
+            "Sad": {
+              "count": 21,
+              "pct_of_fp": 18.103448275862068
+            },
+            "Surprise": {
+              "count": 14,
+              "pct_of_fp": 12.068965517241379
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 64,
+              "pct_of_fn": 6.451612903225806
+            },
+            "Disgust": {
+              "count": 40,
+              "pct_of_fn": 4.032258064516129
+            },
+            "Happy": {
+              "count": 134,
+              "pct_of_fn": 13.508064516129032
+            },
+            "Neutral": {
+              "count": 292,
+              "pct_of_fn": 29.435483870967744
+            },
+            "Sad": {
+              "count": 179,
+              "pct_of_fn": 18.04435483870968
+            },
+            "Surprise": {
+              "count": 283,
+              "pct_of_fn": 28.528225806451612
+            }
+          },
+          "mean_confidence": 0.610130786895752,
+          "mean_margin": 0.4080071449279785,
+          "low_margin_pct": 33.108108108108105,
+          "fp_mean_margin": 0.40073463320732117,
+          "fp_low_margin_pct": 32.758620689655174
+        },
+        "Happy": {
+          "real_count": 1774,
+          "pred_count": 1718,
+          "pred_real_ratio": 0.9684329199549042,
+          "tp": 1019,
+          "fp": 699,
+          "fn": 755,
+          "fp_origins": {
+            "Angry": {
+              "count": 118,
+              "pct_of_fp": 16.88125894134478
+            },
+            "Disgust": {
+              "count": 24,
+              "pct_of_fp": 3.4334763948497855
+            },
+            "Fear": {
+              "count": 134,
+              "pct_of_fp": 19.170243204577968
+            },
+            "Neutral": {
+              "count": 182,
+              "pct_of_fp": 26.03719599427754
+            },
+            "Sad": {
+              "count": 170,
+              "pct_of_fp": 24.320457796852647
+            },
+            "Surprise": {
+              "count": 71,
+              "pct_of_fp": 10.157367668097281
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 66,
+              "pct_of_fn": 8.741721854304636
+            },
+            "Disgust": {
+              "count": 30,
+              "pct_of_fn": 3.9735099337748347
+            },
+            "Fear": {
+              "count": 30,
+              "pct_of_fn": 3.9735099337748347
+            },
+            "Neutral": {
+              "count": 245,
+              "pct_of_fn": 32.450331125827816
+            },
+            "Sad": {
+              "count": 122,
+              "pct_of_fn": 16.158940397350992
+            },
+            "Surprise": {
+              "count": 262,
+              "pct_of_fn": 34.70198675496688
+            }
+          },
+          "mean_confidence": 0.6675777435302734,
+          "mean_margin": 0.508640706539154,
+          "low_margin_pct": 23.166472642607683,
+          "fp_mean_margin": 0.37280046939849854,
+          "fp_low_margin_pct": 36.33762517882689
+        },
+        "Neutral": {
+          "real_count": 1233,
+          "pred_count": 1953,
+          "pred_real_ratio": 1.583941605839416,
+          "tp": 598,
+          "fp": 1355,
+          "fn": 635,
+          "fp_origins": {
+            "Angry": {
+              "count": 252,
+              "pct_of_fp": 18.59778597785978
+            },
+            "Disgust": {
+              "count": 15,
+              "pct_of_fp": 1.107011070110701
+            },
+            "Fear": {
+              "count": 292,
+              "pct_of_fp": 21.54981549815498
+            },
+            "Happy": {
+              "count": 245,
+              "pct_of_fp": 18.081180811808117
+            },
+            "Sad": {
+              "count": 473,
+              "pct_of_fp": 34.90774907749078
+            },
+            "Surprise": {
+              "count": 78,
+              "pct_of_fp": 5.756457564575646
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 27,
+              "pct_of_fn": 4.251968503937007
+            },
+            "Disgust": {
+              "count": 36,
+              "pct_of_fn": 5.669291338582677
+            },
+            "Fear": {
+              "count": 12,
+              "pct_of_fn": 1.889763779527559
+            },
+            "Happy": {
+              "count": 182,
+              "pct_of_fn": 28.661417322834648
+            },
+            "Sad": {
+              "count": 153,
+              "pct_of_fn": 24.094488188976378
+            },
+            "Surprise": {
+              "count": 225,
+              "pct_of_fn": 35.43307086614173
+            }
+          },
+          "mean_confidence": 0.5332143902778625,
+          "mean_margin": 0.31211236119270325,
+          "low_margin_pct": 36.91756272401434,
+          "fp_mean_margin": 0.295436829328537,
+          "fp_low_margin_pct": 40.44280442804428
+        },
+        "Sad": {
+          "real_count": 1247,
+          "pred_count": 967,
+          "pred_real_ratio": 0.7754611066559743,
+          "tp": 330,
+          "fp": 637,
+          "fn": 917,
+          "fp_origins": {
+            "Angry": {
+              "count": 136,
+              "pct_of_fp": 21.350078492935637
+            },
+            "Disgust": {
+              "count": 22,
+              "pct_of_fp": 3.453689167974882
+            },
+            "Fear": {
+              "count": 179,
+              "pct_of_fp": 28.100470957613815
+            },
+            "Happy": {
+              "count": 122,
+              "pct_of_fp": 19.15227629513344
+            },
+            "Neutral": {
+              "count": 153,
+              "pct_of_fp": 24.018838304552588
+            },
+            "Surprise": {
+              "count": 25,
+              "pct_of_fp": 3.924646781789639
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 44,
+              "pct_of_fn": 4.79825517993457
+            },
+            "Disgust": {
+              "count": 43,
+              "pct_of_fn": 4.689203925845147
+            },
+            "Fear": {
+              "count": 21,
+              "pct_of_fn": 2.2900763358778624
+            },
+            "Happy": {
+              "count": 170,
+              "pct_of_fn": 18.538713195201744
+            },
+            "Neutral": {
+              "count": 473,
+              "pct_of_fn": 51.581243184296625
+            },
+            "Surprise": {
+              "count": 166,
+              "pct_of_fn": 18.102508178844058
+            }
+          },
+          "mean_confidence": 0.5454437136650085,
+          "mean_margin": 0.319242388010025,
+          "low_margin_pct": 41.88210961737332,
+          "fp_mean_margin": 0.30749478936195374,
+          "fp_low_margin_pct": 44.42700156985872
+        },
+        "Surprise": {
+          "real_count": 831,
+          "pred_count": 1780,
+          "pred_real_ratio": 2.1419975932611313,
+          "tp": 626,
+          "fp": 1154,
+          "fn": 205,
+          "fp_origins": {
+            "Angry": {
+              "count": 205,
+              "pct_of_fp": 17.76429809358752
+            },
+            "Disgust": {
+              "count": 13,
+              "pct_of_fp": 1.1265164644714039
+            },
+            "Fear": {
+              "count": 283,
+              "pct_of_fp": 24.523396880415945
+            },
+            "Happy": {
+              "count": 262,
+              "pct_of_fp": 22.703639514731368
+            },
+            "Neutral": {
+              "count": 225,
+              "pct_of_fp": 19.49740034662045
+            },
+            "Sad": {
+              "count": 166,
+              "pct_of_fp": 14.384748700173311
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 15,
+              "pct_of_fn": 7.317073170731707
+            },
+            "Disgust": {
+              "count": 2,
+              "pct_of_fn": 0.975609756097561
+            },
+            "Fear": {
+              "count": 14,
+              "pct_of_fn": 6.829268292682928
+            },
+            "Happy": {
+              "count": 71,
+              "pct_of_fn": 34.63414634146341
+            },
+            "Neutral": {
+              "count": 78,
+              "pct_of_fn": 38.048780487804876
+            },
+            "Sad": {
+              "count": 25,
+              "pct_of_fn": 12.195121951219512
+            }
+          },
+          "mean_confidence": 0.698279619216919,
+          "mean_margin": 0.5450276732444763,
+          "low_margin_pct": 20.1123595505618,
+          "fp_mean_margin": 0.4468160569667816,
+          "fp_low_margin_pct": 27.469670710571926
+        }
+      }
+    },
+    "Val": {
+      "model": "Optuna2",
+      "split": "Val",
+      "total_samples": 2454,
+      "classes": {
+        "Angry": {
+          "real_count": 147,
+          "pred_count": 168,
+          "pred_real_ratio": 1.1428571428571428,
+          "tp": 87,
+          "fp": 81,
+          "fn": 60,
+          "fp_origins": {
+            "Disgust": {
+              "count": 18,
+              "pct_of_fp": 22.22222222222222
+            },
+            "Fear": {
+              "count": 8,
+              "pct_of_fp": 9.876543209876543
+            },
+            "Happy": {
+              "count": 17,
+              "pct_of_fp": 20.98765432098765
+            },
+            "Neutral": {
+              "count": 12,
+              "pct_of_fp": 14.814814814814813
+            },
+            "Sad": {
+              "count": 18,
+              "pct_of_fp": 22.22222222222222
+            },
+            "Surprise": {
+              "count": 8,
+              "pct_of_fp": 9.876543209876543
+            }
+          },
+          "fn_destinations": {
+            "Disgust": {
+              "count": 4,
+              "pct_of_fn": 6.666666666666667
+            },
+            "Fear": {
+              "count": 9,
+              "pct_of_fn": 15.0
+            },
+            "Happy": {
+              "count": 15,
+              "pct_of_fn": 25.0
+            },
+            "Neutral": {
+              "count": 15,
+              "pct_of_fn": 25.0
+            },
+            "Sad": {
+              "count": 8,
+              "pct_of_fn": 13.333333333333334
+            },
+            "Surprise": {
+              "count": 9,
+              "pct_of_fn": 15.0
+            }
+          },
+          "mean_confidence": 0.709973931312561,
+          "mean_margin": 0.5568128824234009,
+          "low_margin_pct": 21.428571428571427,
+          "fp_mean_margin": 0.424812376499176,
+          "fp_low_margin_pct": 28.39506172839506
+        },
+        "Disgust": {
+          "real_count": 141,
+          "pred_count": 96,
+          "pred_real_ratio": 0.6808510638297872,
+          "tp": 27,
+          "fp": 69,
+          "fn": 114,
+          "fp_origins": {
+            "Angry": {
+              "count": 4,
+              "pct_of_fp": 5.797101449275362
+            },
+            "Fear": {
+              "count": 1,
+              "pct_of_fp": 1.4492753623188406
+            },
+            "Happy": {
+              "count": 18,
+              "pct_of_fp": 26.08695652173913
+            },
+            "Neutral": {
+              "count": 20,
+              "pct_of_fp": 28.985507246376812
+            },
+            "Sad": {
+              "count": 24,
+              "pct_of_fp": 34.78260869565217
+            },
+            "Surprise": {
+              "count": 2,
+              "pct_of_fp": 2.898550724637681
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 18,
+              "pct_of_fn": 15.789473684210526
+            },
+            "Fear": {
+              "count": 2,
+              "pct_of_fn": 1.7543859649122806
+            },
+            "Happy": {
+              "count": 22,
+              "pct_of_fn": 19.298245614035086
+            },
+            "Neutral": {
+              "count": 47,
+              "pct_of_fn": 41.228070175438596
+            },
+            "Sad": {
+              "count": 24,
+              "pct_of_fn": 21.052631578947366
+            },
+            "Surprise": {
+              "count": 1,
+              "pct_of_fn": 0.8771929824561403
+            }
+          },
+          "mean_confidence": 0.4926846921443939,
+          "mean_margin": 0.2550525367259979,
+          "low_margin_pct": 51.041666666666664,
+          "fp_mean_margin": 0.23878993093967438,
+          "fp_low_margin_pct": 52.17391304347826
+        },
+        "Fear": {
+          "real_count": 57,
+          "pred_count": 56,
+          "pred_real_ratio": 0.9824561403508771,
+          "tp": 23,
+          "fp": 33,
+          "fn": 34,
+          "fp_origins": {
+            "Angry": {
+              "count": 9,
+              "pct_of_fp": 27.27272727272727
+            },
+            "Disgust": {
+              "count": 2,
+              "pct_of_fp": 6.0606060606060606
+            },
+            "Happy": {
+              "count": 6,
+              "pct_of_fp": 18.181818181818183
+            },
+            "Neutral": {
+              "count": 4,
+              "pct_of_fp": 12.121212121212121
+            },
+            "Sad": {
+              "count": 7,
+              "pct_of_fp": 21.21212121212121
+            },
+            "Surprise": {
+              "count": 5,
+              "pct_of_fp": 15.151515151515152
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 8,
+              "pct_of_fn": 23.52941176470588
+            },
+            "Disgust": {
+              "count": 1,
+              "pct_of_fn": 2.941176470588235
+            },
+            "Happy": {
+              "count": 5,
+              "pct_of_fn": 14.705882352941178
+            },
+            "Neutral": {
+              "count": 4,
+              "pct_of_fn": 11.76470588235294
+            },
+            "Sad": {
+              "count": 8,
+              "pct_of_fn": 23.52941176470588
+            },
+            "Surprise": {
+              "count": 8,
+              "pct_of_fn": 23.52941176470588
+            }
+          },
+          "mean_confidence": 0.6476978659629822,
+          "mean_margin": 0.4711155295372009,
+          "low_margin_pct": 25.0,
+          "fp_mean_margin": 0.3407881557941437,
+          "fp_low_margin_pct": 33.33333333333333
+        },
+        "Happy": {
+          "real_count": 906,
+          "pred_count": 866,
+          "pred_real_ratio": 0.9558498896247241,
+          "tp": 726,
+          "fp": 140,
+          "fn": 180,
+          "fp_origins": {
+            "Angry": {
+              "count": 15,
+              "pct_of_fp": 10.714285714285714
+            },
+            "Disgust": {
+              "count": 22,
+              "pct_of_fp": 15.714285714285714
+            },
+            "Fear": {
+              "count": 5,
+              "pct_of_fp": 3.571428571428571
+            },
+            "Neutral": {
+              "count": 34,
+              "pct_of_fp": 24.285714285714285
+            },
+            "Sad": {
+              "count": 41,
+              "pct_of_fp": 29.28571428571429
+            },
+            "Surprise": {
+              "count": 23,
+              "pct_of_fp": 16.428571428571427
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 17,
+              "pct_of_fn": 9.444444444444445
+            },
+            "Disgust": {
+              "count": 18,
+              "pct_of_fn": 10.0
+            },
+            "Fear": {
+              "count": 6,
+              "pct_of_fn": 3.3333333333333335
+            },
+            "Neutral": {
+              "count": 77,
+              "pct_of_fn": 42.77777777777778
+            },
+            "Sad": {
+              "count": 43,
+              "pct_of_fn": 23.88888888888889
+            },
+            "Surprise": {
+              "count": 19,
+              "pct_of_fn": 10.555555555555555
+            }
+          },
+          "mean_confidence": 0.7962773442268372,
+          "mean_margin": 0.6913614869117737,
+          "low_margin_pct": 11.085450346420323,
+          "fp_mean_margin": 0.4102534055709839,
+          "fp_low_margin_pct": 31.428571428571427
+        },
+        "Neutral": {
+          "real_count": 514,
+          "pred_count": 641,
+          "pred_real_ratio": 1.2470817120622568,
+          "tp": 359,
+          "fp": 282,
+          "fn": 155,
+          "fp_origins": {
+            "Angry": {
+              "count": 15,
+              "pct_of_fp": 5.319148936170213
+            },
+            "Disgust": {
+              "count": 47,
+              "pct_of_fp": 16.666666666666664
+            },
+            "Fear": {
+              "count": 4,
+              "pct_of_fp": 1.4184397163120568
+            },
+            "Happy": {
+              "count": 77,
+              "pct_of_fp": 27.30496453900709
+            },
+            "Sad": {
+              "count": 84,
+              "pct_of_fp": 29.78723404255319
+            },
+            "Surprise": {
+              "count": 55,
+              "pct_of_fp": 19.50354609929078
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 12,
+              "pct_of_fn": 7.741935483870968
+            },
+            "Disgust": {
+              "count": 20,
+              "pct_of_fn": 12.903225806451612
+            },
+            "Fear": {
+              "count": 4,
+              "pct_of_fn": 2.5806451612903225
+            },
+            "Happy": {
+              "count": 34,
+              "pct_of_fn": 21.935483870967744
+            },
+            "Sad": {
+              "count": 50,
+              "pct_of_fn": 32.25806451612903
+            },
+            "Surprise": {
+              "count": 35,
+              "pct_of_fn": 22.58064516129032
+            }
+          },
+          "mean_confidence": 0.5684710144996643,
+          "mean_margin": 0.3510602116584778,
+          "low_margin_pct": 32.761310452418094,
+          "fp_mean_margin": 0.28161782026290894,
+          "fp_low_margin_pct": 42.90780141843972
+        },
+        "Sad": {
+          "real_count": 403,
+          "pred_count": 363,
+          "pred_real_ratio": 0.9007444168734491,
+          "tp": 221,
+          "fp": 142,
+          "fn": 182,
+          "fp_origins": {
+            "Angry": {
+              "count": 8,
+              "pct_of_fp": 5.633802816901409
+            },
+            "Disgust": {
+              "count": 24,
+              "pct_of_fp": 16.901408450704224
+            },
+            "Fear": {
+              "count": 8,
+              "pct_of_fp": 5.633802816901409
+            },
+            "Happy": {
+              "count": 43,
+              "pct_of_fp": 30.28169014084507
+            },
+            "Neutral": {
+              "count": 50,
+              "pct_of_fp": 35.2112676056338
+            },
+            "Surprise": {
+              "count": 9,
+              "pct_of_fp": 6.338028169014084
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 18,
+              "pct_of_fn": 9.89010989010989
+            },
+            "Disgust": {
+              "count": 24,
+              "pct_of_fn": 13.186813186813188
+            },
+            "Fear": {
+              "count": 7,
+              "pct_of_fn": 3.8461538461538463
+            },
+            "Happy": {
+              "count": 41,
+              "pct_of_fn": 22.52747252747253
+            },
+            "Neutral": {
+              "count": 84,
+              "pct_of_fn": 46.15384615384615
+            },
+            "Surprise": {
+              "count": 8,
+              "pct_of_fn": 4.395604395604396
+            }
+          },
+          "mean_confidence": 0.607433557510376,
+          "mean_margin": 0.402700811624527,
+          "low_margin_pct": 31.129476584022036,
+          "fp_mean_margin": 0.2768115699291229,
+          "fp_low_margin_pct": 45.07042253521127
+        },
+        "Surprise": {
+          "real_count": 286,
+          "pred_count": 264,
+          "pred_real_ratio": 0.9230769230769231,
+          "tp": 184,
+          "fp": 80,
+          "fn": 102,
+          "fp_origins": {
+            "Angry": {
+              "count": 9,
+              "pct_of_fp": 11.25
+            },
+            "Disgust": {
+              "count": 1,
+              "pct_of_fp": 1.25
+            },
+            "Fear": {
+              "count": 8,
+              "pct_of_fp": 10.0
+            },
+            "Happy": {
+              "count": 19,
+              "pct_of_fp": 23.75
+            },
+            "Neutral": {
+              "count": 35,
+              "pct_of_fp": 43.75
+            },
+            "Sad": {
+              "count": 8,
+              "pct_of_fp": 10.0
+            }
+          },
+          "fn_destinations": {
+            "Angry": {
+              "count": 8,
+              "pct_of_fn": 7.8431372549019605
+            },
+            "Disgust": {
+              "count": 2,
+              "pct_of_fn": 1.9607843137254901
+            },
+            "Fear": {
+              "count": 5,
+              "pct_of_fn": 4.901960784313726
+            },
+            "Happy": {
+              "count": 23,
+              "pct_of_fn": 22.54901960784314
+            },
+            "Neutral": {
+              "count": 55,
+              "pct_of_fn": 53.92156862745098
+            },
+            "Sad": {
+              "count": 9,
+              "pct_of_fn": 8.823529411764707
+            }
+          },
+          "mean_confidence": 0.7265368700027466,
+          "mean_margin": 0.5807604193687439,
+          "low_margin_pct": 18.181818181818183,
+          "fp_mean_margin": 0.37255769968032837,
+          "fp_low_margin_pct": 31.25
+        }
+      }
+    }
+  },
+  "generated_by": "scripts/reproduce_discrepancies.py",
+  "generated_at": "2026-10-15T21:31:12.775000+00:00",
+  "input_hashes": {}
+}

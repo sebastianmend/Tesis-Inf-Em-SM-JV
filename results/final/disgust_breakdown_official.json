@@ -1,0 +1,95 @@
+{
+  "generated_by": "scripts/generate_disgust_breakdown.py",
+  "generated_at": "2026-10-16T04:57:01.041165+00:00",
+  "input_hashes": {
+    "results/final/final_model_preds_raf.npz": "edc205fa367baa3e5bee7906474deb2a25ae9a4b6ca8e748453dc185686a0392",
+    "results/final/final_model_preds_fer.npz": "4cc9a854ba0748ecdf1f36c296b06fcb54859d22aa1f48e48070af21b76f939b"
+  },
+  "model_id": "final_model_trial21_seed42",
+  "source_files": {
+    "raf": "results/final/final_model_preds_raf.npz",
+    "fer": "results/final/final_model_preds_fer.npz"
+  },
+  "raf_test": {
+    "dataset_name": "RAF-DB Test (In-Domain)",
+    "total_samples": 3068,
+    "total_real_disgust": 160,
+    "total_pred_disgust": 169,
+    "sum_counts_check": 169,
+    "true_positives": 93,
+    "recall": 0.5813,
+    "recall_percentage": 58.13,
+    "pred_real_ratio": 1.0562,
+    "breakdown_by_real_class": {
+      "Angry": {
+        "count": 11,
+        "percentage_of_predicted_disgust": 6.51
+      },
+      "Disgust": {
+        "count": 93,
+        "percentage_of_predicted_disgust": 55.03
+      },
+      "Fear": {
+        "count": 4,
+        "percentage_of_predicted_disgust": 2.37
+      },
+      "Happy": {
+        "count": 21,
+        "percentage_of_predicted_disgust": 12.43
+      },
+      "Neutral": {
+        "count": 22,
+        "percentage_of_predicted_disgust": 13.02
+      },
+      "Sad": {
+        "count": 11,
+        "percentage_of_predicted_disgust": 6.51
+      },
+      "Surprise": {
+        "count": 7,
+        "percentage_of_predicted_disgust": 4.14
+      }
+    }
+  },
+  "fer_test": {
+    "dataset_name": "FER-2013 Test (Cross-Domain)",
+    "total_samples": 7178,
+    "total_real_disgust": 111,
+    "total_pred_disgust": 373,
+    "sum_counts_check": 373,
+    "true_positives": 49,
+    "recall": 0.4414,
+    "recall_percentage": 44.14,
+    "pred_real_ratio": 3.3604,
+    "breakdown_by_real_class": {
+      "Angry": {
+        "count": 109,
+        "percentage_of_predicted_disgust": 29.22
+      },
+      "Disgust": {
+        "count": 49,
+        "percentage_of_predicted_disgust": 13.14
+      },
+      "Fear": {
+        "count": 72,
+        "percentage_of_predicted_disgust": 19.3
+      },
+      "Happy": {
+        "count": 25,
+        "percentage_of_predicted_disgust": 6.7
+      },
+      "Neutral": {
+        "count": 51,
+        "percentage_of_predicted_disgust": 13.67
+      },
+      "Sad": {
+        "count": 63,
+        "percentage_of_predicted_disgust": 16.89
+      },
+      "Surprise": {
+        "count": 4,
+        "percentage_of_predicted_disgust": 1.07
+      }
+    }
+  }
+}

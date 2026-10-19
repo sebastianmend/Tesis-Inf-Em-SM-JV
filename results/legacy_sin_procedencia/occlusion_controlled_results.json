@@ -1,0 +1,229 @@
+{
+  "description": "Experimento de oclusi\u00f3n dirigida vs control aleatorio de igual \u00e1rea (224x75) sobre RAF-DB Test (N=3068).",
+  "nature": "EXPLORATORIO (hip\u00f3tesis de relevancia facial regional)",
+  "modelo_final": {
+    "directed": {
+      "none": {
+        "accuracy": 0.8422425032594524,
+        "recall": {
+          "Angry": 0.8024691358024691,
+          "Disgust": 0.58125,
+          "Fear": 0.5540540540540541,
+          "Happy": 0.9139240506329114,
+          "Neutral": 0.8308823529411765,
+          "Sad": 0.8242677824267782,
+          "Surprise": 0.8449848024316109
+        },
+        "disgust_ratio": 1.05625,
+        "surprise_ratio": 1.0030395136778116
+      },
+      "top": {
+        "accuracy": 0.7747718383311604,
+        "recall": {
+          "Angry": 0.6111111111111112,
+          "Disgust": 0.25625,
+          "Fear": 0.5,
+          "Happy": 0.9080168776371308,
+          "Neutral": 0.8514705882352941,
+          "Sad": 0.5774058577405857,
+          "Surprise": 0.817629179331307
+        },
+        "disgust_ratio": 0.4125,
+        "surprise_ratio": 1.2066869300911853,
+        "z_against_control": 3.27,
+        "percentile_control": 99.9
+      },
+      "middle": {
+        "accuracy": 0.7066492829204694,
+        "recall": {
+          "Angry": 0.6975308641975309,
+          "Disgust": 0.2625,
+          "Fear": 0.3918918918918919,
+          "Happy": 0.8016877637130801,
+          "Neutral": 0.7161764705882353,
+          "Sad": 0.6171548117154811,
+          "Surprise": 0.7659574468085106
+        },
+        "disgust_ratio": 0.7375,
+        "surprise_ratio": 1.3768996960486322,
+        "z_against_control": 0.69,
+        "percentile_control": 75.5
+      },
+      "bottom": {
+        "accuracy": 0.720013037809648,
+        "recall": {
+          "Angry": 0.5617283950617284,
+          "Disgust": 0.35625,
+          "Fear": 0.21621621621621623,
+          "Happy": 0.8379746835443038,
+          "Neutral": 0.7573529411764706,
+          "Sad": 0.698744769874477,
+          "Surprise": 0.6170212765957447
+        },
+        "disgust_ratio": 0.8125,
+        "surprise_ratio": 0.8206686930091185,
+        "z_against_control": 1.2,
+        "percentile_control": 88.4
+      }
+    },
+    "random_control": {
+      "n_reps": 30,
+      "seed": 42,
+      "band_height": 75,
+      "accuracy_mean": 0.6883854845719252,
+      "accuracy_std": 0.026440109131630255,
+      "disgust_ratio_mean": 0.6527083333333332,
+      "disgust_ratio_std": 0.11585843552945695,
+      "accuracy_min": 0.6421121251629727,
+      "accuracy_max": 0.7747718383311604
+    }
+  },
+  "campeon_historico": {
+    "directed": {
+      "none": {
+        "accuracy": 0.7578226857887875,
+        "disgust_ratio": 1.5125,
+        "surprise_ratio": 1.0212765957446808,
+        "recall": {
+          "Angry": 0.5370370370370371,
+          "Disgust": 0.56875,
+          "Fear": 0.4864864864864865,
+          "Happy": 0.8185654008438819,
+          "Neutral": 0.7352941176470589,
+          "Sad": 0.799163179916318,
+          "Surprise": 0.7872340425531915
+        },
+        "f1": {
+          "Angry": 0.6214285714285714,
+          "Disgust": 0.4527363184079602,
+          "Fear": 0.5413533834586466,
+          "Happy": 0.8790212958767558,
+          "Neutral": 0.7209805335255948,
+          "Sad": 0.71939736346516,
+          "Surprise": 0.7789473684210526
+        }
+      },
+      "top": {
+        "accuracy": 0.6434159061277706,
+        "disgust_ratio": 2.475,
+        "surprise_ratio": 0.5683890577507599,
+        "recall": {
+          "Angry": 0.5370370370370371,
+          "Disgust": 0.575,
+          "Fear": 0.36486486486486486,
+          "Happy": 0.7333333333333333,
+          "Neutral": 0.5779411764705882,
+          "Sad": 0.7384937238493724,
+          "Surprise": 0.46504559270516715
+        },
+        "f1": {
+          "Angry": 0.5594855305466238,
+          "Disgust": 0.33093525179856115,
+          "Fear": 0.46956521739130436,
+          "Happy": 0.8163457022076092,
+          "Neutral": 0.6093023255813953,
+          "Sad": 0.579163248564397,
+          "Surprise": 0.5930232558139535
+        }
+      },
+      "middle": {
+        "accuracy": 0.6707953063885267,
+        "disgust_ratio": 1.50625,
+        "surprise_ratio": 0.8601823708206687,
+        "recall": {
+          "Angry": 0.24691358024691357,
+          "Disgust": 0.3875,
+          "Fear": 0.3918918918918919,
+          "Happy": 0.8421940928270042,
+          "Neutral": 0.6014705882352941,
+          "Sad": 0.6820083682008368,
+          "Surprise": 0.5896656534954408
+        },
+        "f1": {
+          "Angry": 0.38461538461538464,
+          "Disgust": 0.3092269326683292,
+          "Fear": 0.43283582089552236,
+          "Happy": 0.840421052631579,
+          "Neutral": 0.6095380029806259,
+          "Sad": 0.6127819548872181,
+          "Surprise": 0.6339869281045751
+        }
+      },
+      "bottom": {
+        "accuracy": 0.6069100391134289,
+        "disgust_ratio": 3.0625,
+        "surprise_ratio": 0.9422492401215805,
+        "recall": {
+          "Angry": 0.22839506172839505,
+          "Disgust": 0.58125,
+          "Fear": 0.33783783783783783,
+          "Happy": 0.7139240506329114,
+          "Neutral": 0.49264705882352944,
+          "Sad": 0.6903765690376569,
+          "Surprise": 0.5957446808510638
+        },
+        "f1": {
+          "Angry": 0.3333333333333333,
+          "Disgust": 0.28615384615384615,
+          "Fear": 0.37037037037037035,
+          "Happy": 0.7577250335871025,
+          "Neutral": 0.554177005789909,
+          "Sad": 0.6297709923664122,
+          "Surprise": 0.6134585289514867
+        }
+      }
+    },
+    "random_control": {
+      "n_reps": 30,
+      "seed": 42,
+      "band_height": 75,
+      "accuracy_mean": 0.6162646675358541,
+      "accuracy_std": 0.03484815164784817,
+      "disgust_ratio_mean": 1.9952083333333335,
+      "disgust_ratio_std": 0.7533897594668647,
+      "surprise_ratio_mean": 0.8723404255319149,
+      "surprise_ratio_std": 0.22250030484191305,
+      "recall_mean": {
+        "Angry": 0.28724279835390937,
+        "Disgust": 0.4514583333333333,
+        "Fear": 0.2918918918918919,
+        "Happy": 0.7239662447257385,
+        "Neutral": 0.5701470588235295,
+        "Sad": 0.6884937238493725,
+        "Surprise": 0.5338399189463019
+      },
+      "recall_std": {
+        "Angry": 0.0612740480719937,
+        "Disgust": 0.1088325010749541,
+        "Fear": 0.10172190724936293,
+        "Happy": 0.08516602091440045,
+        "Neutral": 0.03124879188692063,
+        "Sad": 0.03381975541505309,
+        "Surprise": 0.10772206859399754
+      },
+      "f1_mean": {
+        "Angry": 0.40333796502666,
+        "Disgust": 0.3023803728364754,
+        "Fear": 0.36898656605946895,
+        "Happy": 0.7779122979983045,
+        "Neutral": 0.574826640940671,
+        "Sad": 0.579134012300795,
+        "Surprise": 0.5652954151672281
+      },
+      "f1_std": {
+        "Angry": 0.056220442222011745,
+        "Disgust": 0.023757266338503273,
+        "Fear": 0.09899894685118067,
+        "Happy": 0.06364430565890049,
+        "Neutral": 0.03151200967257674,
+        "Sad": 0.048304636348059815,
+        "Surprise": 0.04951054376990697
+      }
+    }
+  },
+  "generated_by": "scripts/generate_controlled_occlusion_audit.py",
+  "generated_at": "2026-10-15T21:31:29.607915+00:00",
+  "input_hashes": {
+    "models/final/best_model_trial21_seed42.onnx": "2156308f864e2d065f4baa7ccfff0cd3d765543a125cd1f4e15beaeddefb6677"
+  }
+}

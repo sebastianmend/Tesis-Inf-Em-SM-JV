@@ -1,0 +1,177 @@
+{
+  "generated_by": "scripts/generate_backend_table.py",
+  "generated_at": "2026-10-16T18:10:31.758756+00:00",
+  "input_hashes": {
+    "models/final/best_model_trial21_seed42.pth": "9d161b3ba13c1404e0d859297a572e04af84b89c67ca14bb1905fad0c25d046b",
+    "models/final/best_model_trial21_seed42.onnx": "2156308f864e2d065f4baa7ccfff0cd3d765543a125cd1f4e15beaeddefb6677"
+  },
+  "backends": {
+    "pytorch_gpu_tf32": {
+      "backend": "pytorch_gpu_tf32",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "matmul_allow_tf32": true,
+      "cudnn_allow_tf32": true,
+      "raf_test": {
+        "n_correct": 2584,
+        "total": 3068,
+        "accuracy": 0.842243,
+        "accuracy_pct": 84.2243,
+        "disgust_real": 160,
+        "disgust_pred": 169,
+        "disgust_tp": 93,
+        "disgust_recall": 0.5813,
+        "disgust_ratio": 1.0562,
+        "surprise_real": 329,
+        "surprise_pred": 330,
+        "surprise_tp": 278,
+        "surprise_recall": 0.845,
+        "surprise_ratio": 1.003
+      },
+      "fer_test": {
+        "n_correct": 3487,
+        "total": 7178,
+        "accuracy": 0.48579,
+        "accuracy_pct": 48.579,
+        "disgust_real": 111,
+        "disgust_pred": 373,
+        "disgust_tp": 49,
+        "disgust_recall": 0.4414,
+        "disgust_ratio": 3.3604,
+        "surprise_real": 831,
+        "surprise_pred": 1847,
+        "surprise_tp": 709,
+        "surprise_recall": 0.8532,
+        "surprise_ratio": 2.2226
+      }
+    },
+    "pytorch_gpu_fp32": {
+      "backend": "pytorch_gpu_fp32",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "matmul_allow_tf32": false,
+      "cudnn_allow_tf32": false,
+      "raf_test": {
+        "n_correct": 2582,
+        "total": 3068,
+        "accuracy": 0.841591,
+        "accuracy_pct": 84.1591,
+        "disgust_real": 160,
+        "disgust_pred": 171,
+        "disgust_tp": 93,
+        "disgust_recall": 0.5813,
+        "disgust_ratio": 1.0688,
+        "surprise_real": 329,
+        "surprise_pred": 330,
+        "surprise_tp": 278,
+        "surprise_recall": 0.845,
+        "surprise_ratio": 1.003
+      },
+      "fer_test": {
+        "n_correct": 3486,
+        "total": 7178,
+        "accuracy": 0.485651,
+        "accuracy_pct": 48.5651,
+        "disgust_real": 111,
+        "disgust_pred": 374,
+        "disgust_tp": 49,
+        "disgust_recall": 0.4414,
+        "disgust_ratio": 3.3694,
+        "surprise_real": 831,
+        "surprise_pred": 1847,
+        "surprise_tp": 709,
+        "surprise_recall": 0.8532,
+        "surprise_ratio": 2.2226
+      }
+    },
+    "pytorch_cpu_fp32": {
+      "backend": "pytorch_cpu_fp32",
+      "device": "cpu",
+      "hardware": "x86_64 CPU",
+      "raf_test": {
+        "n_correct": 2582,
+        "total": 3068,
+        "accuracy": 0.841591,
+        "accuracy_pct": 84.1591,
+        "disgust_real": 160,
+        "disgust_pred": 171,
+        "disgust_tp": 93,
+        "disgust_recall": 0.5813,
+        "disgust_ratio": 1.0688,
+        "surprise_real": 329,
+        "surprise_pred": 330,
+        "surprise_tp": 278,
+        "surprise_recall": 0.845,
+        "surprise_ratio": 1.003
+      },
+      "fer_test": {
+        "n_correct": 3486,
+        "total": 7178,
+        "accuracy": 0.485651,
+        "accuracy_pct": 48.5651,
+        "disgust_real": 111,
+        "disgust_pred": 374,
+        "disgust_tp": 49,
+        "disgust_recall": 0.4414,
+        "disgust_ratio": 3.3694,
+        "surprise_real": 831,
+        "surprise_pred": 1847,
+        "surprise_tp": 709,
+        "surprise_recall": 0.8532,
+        "surprise_ratio": 2.2226
+      }
+    },
+    "onnx_cpu_fp32": {
+      "backend": "onnx_cpu_fp32",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "hardware": "x86_64 CPU (ONNX Runtime)",
+      "raf_test": {
+        "n_correct": 2582,
+        "total": 3068,
+        "accuracy": 0.841591,
+        "accuracy_pct": 84.1591,
+        "disgust_real": 160,
+        "disgust_pred": 171,
+        "disgust_tp": 93,
+        "disgust_recall": 0.5813,
+        "disgust_ratio": 1.0688,
+        "surprise_real": 329,
+        "surprise_pred": 330,
+        "surprise_tp": 278,
+        "surprise_recall": 0.845,
+        "surprise_ratio": 1.003
+      },
+      "fer_test": {
+        "n_correct": 3486,
+        "total": 7178,
+        "accuracy": 0.485651,
+        "accuracy_pct": 48.5651,
+        "disgust_real": 111,
+        "disgust_pred": 374,
+        "disgust_tp": 49,
+        "disgust_recall": 0.4414,
+        "disgust_ratio": 3.3694,
+        "surprise_real": 831,
+        "surprise_pred": 1847,
+        "surprise_tp": 709,
+        "surprise_recall": 0.8532,
+        "surprise_ratio": 2.2226
+      }
+    }
+  },
+  "comparisons": {
+    "raf_max_diff_pytorch_gpu_tf32_vs_onnx_cpu": 0.038720354437828064,
+    "raf_max_diff_pytorch_gpu_fp32_vs_onnx_cpu": 0.00028495490550994873,
+    "raf_max_diff_pytorch_cpu_fp32_vs_onnx_cpu": 0.0002679377794265747,
+    "target_2584_reproduced_by": [
+      "pytorch_gpu_tf32"
+    ],
+    "target_2582_reproduced_by": [
+      "pytorch_gpu_fp32",
+      "pytorch_cpu_fp32",
+      "onnx_cpu_fp32"
+    ]
+  }
+}

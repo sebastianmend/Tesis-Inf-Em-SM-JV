@@ -1,0 +1,388 @@
+{
+  "latencies": {
+    "V1": {
+      "median_ms": 10.194450034759939,
+      "p95_ms": 13.346189982257783,
+      "mean_ms": 10.640839200699702,
+      "std_ms": 1.494081317764264,
+      "runs": 250,
+      "warmup": 25
+    },
+    "V2": {
+      "median_ms": 10.210800013737753,
+      "p95_ms": 14.567884994903578,
+      "mean_ms": 10.746827199589461,
+      "std_ms": 1.9183978876938328,
+      "runs": 250,
+      "warmup": 25
+    },
+    "Optuna2": {
+      "median_ms": 10.25699998717755,
+      "p95_ms": 13.820184988435358,
+      "mean_ms": 10.708780800225213,
+      "std_ms": 1.6517507598085126,
+      "runs": 250,
+      "warmup": 25
+    },
+    "ONNX_CPU_V2": {
+      "median_ms": 9.083949989872053,
+      "p95_ms": 11.59796499123331,
+      "mean_ms": 9.535565600264817,
+      "std_ms": 2.2386597701570423,
+      "runs": 250,
+      "warmup": 25
+    }
+  },
+  "mcnemar": {
+    "Test-RAF": {
+      "V1_vs_V2": {
+        "a_both_correct": 1706,
+        "b_m1_only": 190,
+        "c_m2_only": 619,
+        "d_both_wrong": 553,
+        "discordant_b_plus_c": 809,
+        "stat_continuity_corrected": 226.43263288009888,
+        "p_continuity_corrected": 3.575623684420719e-51,
+        "stat_asymptotic": 227.4919653893696,
+        "p_asymptotic": 2.100467137014421e-51,
+        "p_exact_binomial": 9.041216661313553e-54
+      },
+      "V2_vs_Optuna2": {
+        "a_both_correct": 1815,
+        "b_m1_only": 510,
+        "c_m2_only": 245,
+        "d_both_wrong": 498,
+        "discordant_b_plus_c": 755,
+        "stat_continuity_corrected": 92.31258278145695,
+        "p_continuity_corrected": 7.401221946885587e-22,
+        "stat_asymptotic": 93.01324503311258,
+        "p_asymptotic": 5.194554079694879e-22,
+        "p_exact_binomial": 2.751521157889997e-22
+      },
+      "V1_vs_Optuna2": {
+        "a_both_correct": 1593,
+        "b_m1_only": 303,
+        "c_m2_only": 467,
+        "d_both_wrong": 705,
+        "discordant_b_plus_c": 770,
+        "stat_continuity_corrected": 34.505194805194805,
+        "p_continuity_corrected": 4.251152403416142e-09,
+        "stat_asymptotic": 34.92987012987013,
+        "p_asymptotic": 3.4179685346923977e-09,
+        "p_exact_binomial": 3.7294953254377425e-09
+      }
+    },
+    "Test-FER": {
+      "V1_vs_V2": {
+        "a_both_correct": 1951,
+        "b_m1_only": 654,
+        "c_m2_only": 1089,
+        "d_both_wrong": 3484,
+        "discordant_b_plus_c": 1743,
+        "stat_continuity_corrected": 108.06425702811245,
+        "p_continuity_corrected": 2.602039594479603e-25,
+        "stat_asymptotic": 108.56282271944923,
+        "p_asymptotic": 2.023344656986522e-25,
+        "p_exact_binomial": 1.4678412290545816e-25
+      },
+      "V2_vs_Optuna2": {
+        "a_both_correct": 2077,
+        "b_m1_only": 963,
+        "c_m2_only": 713,
+        "d_both_wrong": 3425,
+        "discordant_b_plus_c": 1676,
+        "stat_continuity_corrected": 36.993436754176614,
+        "p_continuity_corrected": 1.185275480384339e-09,
+        "stat_asymptotic": 37.29116945107398,
+        "p_asymptotic": 1.0174426398344488e-09,
+        "p_exact_binomial": 1.106786006942976e-09
+      },
+      "V1_vs_Optuna2": {
+        "a_both_correct": 1790,
+        "b_m1_only": 815,
+        "c_m2_only": 1000,
+        "d_both_wrong": 3573,
+        "discordant_b_plus_c": 1815,
+        "stat_continuity_corrected": 18.6534435261708,
+        "p_continuity_corrected": 1.5676388321171165e-05,
+        "stat_asymptotic": 18.856749311294767,
+        "p_asymptotic": 1.4091162222548773e-05,
+        "p_exact_binomial": 1.5428718888439166e-05
+      }
+    }
+  },
+  "bootstrap": {
+    "Test-RAF": {
+      "V1": {
+        "accuracy": {
+          "point_estimate": 0.6179921773142112,
+          "boot_mean": 0.6180361799217732,
+          "ci_lower": 0.6003911342894394,
+          "ci_upper": 0.6349413298565841
+        },
+        "f1_macro": {
+          "point_estimate": 0.5459979495234152,
+          "boot_mean": 0.5461909447732837,
+          "ci_lower": 0.5273973097505427,
+          "ci_upper": 0.5637720789284189
+        },
+        "roc_auc_macro": {
+          "point_estimate": 0.9037153978919221,
+          "boot_mean": 0.9035592089709422,
+          "ci_lower": 0.891644218305898,
+          "ci_upper": 0.9137764701315441
+        }
+      },
+      "V2": {
+        "accuracy": {
+          "point_estimate": 0.7578226857887875,
+          "boot_mean": 0.7581098435462842,
+          "ci_lower": 0.7438070404172099,
+          "ci_upper": 0.772490221642764
+        },
+        "f1_macro": {
+          "point_estimate": 0.6734092620833917,
+          "boot_mean": 0.6736389047694846,
+          "ci_lower": 0.6494858694133724,
+          "ci_upper": 0.6961903871019082
+        },
+        "roc_auc_macro": {
+          "point_estimate": 0.9044956774813981,
+          "boot_mean": 0.9046980821594134,
+          "ci_lower": 0.8910435136424395,
+          "ci_upper": 0.9173277740330659
+        }
+      },
+      "Optuna2": {
+        "accuracy": {
+          "point_estimate": 0.6714471968709257,
+          "boot_mean": 0.6712806388526728,
+          "ci_lower": 0.6551499348109517,
+          "ci_upper": 0.6871007170795306
+        },
+        "f1_macro": {
+          "point_estimate": 0.5681569105902332,
+          "boot_mean": 0.5682375607408746,
+          "ci_lower": 0.5452738852162524,
+          "ci_upper": 0.5906288873156742
+        },
+        "roc_auc_macro": {
+          "point_estimate": 0.8919644400581631,
+          "boot_mean": 0.8920570343670188,
+          "ci_lower": 0.8809264588537451,
+          "ci_upper": 0.9020858686854744
+        }
+      }
+    },
+    "Test-FER": {
+      "V1": {
+        "accuracy": {
+          "point_estimate": 0.3629144608526052,
+          "boot_mean": 0.363164391195319,
+          "ci_lower": 0.35288381164669824,
+          "ci_upper": 0.3736486486486486
+        },
+        "f1_macro": {
+          "point_estimate": 0.32880221879817156,
+          "boot_mean": 0.3289951847008481,
+          "ci_lower": 0.3190773737574306,
+          "ci_upper": 0.33942224173356017
+        },
+        "roc_auc_macro": {
+          "point_estimate": 0.7442316732777086,
+          "boot_mean": 0.744470320979649,
+          "ci_lower": 0.7351797348702239,
+          "ci_upper": 0.7536943783336894
+        }
+      },
+      "V2": {
+        "accuracy": {
+          "point_estimate": 0.4235162998049596,
+          "boot_mean": 0.423555865143494,
+          "ci_lower": 0.414182223460574,
+          "ci_upper": 0.43396489272777933
+        },
+        "f1_macro": {
+          "point_estimate": 0.347226916763095,
+          "boot_mean": 0.3472673871990527,
+          "ci_lower": 0.3380277192629207,
+          "ci_upper": 0.3562743290965741
+        },
+        "roc_auc_macro": {
+          "point_estimate": 0.736245672059151,
+          "boot_mean": 0.7361813753018137,
+          "ci_lower": 0.7267676610898203,
+          "ci_upper": 0.745593428860991
+        }
+      },
+      "Optuna2": {
+        "accuracy": {
+          "point_estimate": 0.3886876567288938,
+          "boot_mean": 0.38865436054611313,
+          "ci_lower": 0.3793535803845082,
+          "ci_upper": 0.3985789913624965
+        },
+        "f1_macro": {
+          "point_estimate": 0.31049923527483136,
+          "boot_mean": 0.310523102130949,
+          "ci_lower": 0.3001651300577424,
+          "ci_upper": 0.3215195039496434
+        },
+        "roc_auc_macro": {
+          "point_estimate": 0.726019084119806,
+          "boot_mean": 0.7258759541309617,
+          "ci_lower": 0.716157313662144,
+          "ci_upper": 0.735171067558782
+        }
+      }
+    }
+  },
+  "gaps": {
+    "V1": {
+      "overfitting_val": {
+        "accuracy": 0.058611465117269446,
+        "f1_macro": 0.08183983746541967,
+        "roc_auc_macro": 0.041380250130115925,
+        "log_loss": -0.11256349086761475
+      },
+      "overfitting_test_raf": {
+        "accuracy": 0.05186623156833947,
+        "f1_macro": 0.07916470745127568,
+        "roc_auc_macro": 0.04356743697163468,
+        "log_loss": -0.10939133167266846
+      },
+      "brecha_dominio_train_fer": {
+        "accuracy": 0.30694394802994546,
+        "f1_macro": 0.2963604381765193,
+        "roc_auc_macro": 0.20305116158584824,
+        "log_loss": -0.7096264362335205
+      },
+      "pure_domain_shift_raf_fer": {
+        "accuracy": 0.255077716461606,
+        "f1_macro": 0.21719573072524362,
+        "roc_auc_macro": 0.15948372461421356,
+        "log_loss": -0.600235104560852
+      }
+    },
+    "V2": {
+      "overfitting_val": {
+        "accuracy": 0.13183636256617537,
+        "f1_macro": 0.17999470868904888,
+        "roc_auc_macro": 0.07359256518307544,
+        "log_loss": -0.3651813864707947
+      },
+      "overfitting_test_raf": {
+        "accuracy": 0.13644236463394854,
+        "f1_macro": 0.2018557224625399,
+        "roc_auc_macro": 0.0842118274719067,
+        "log_loss": -0.3768823742866516
+      },
+      "brecha_dominio_train_fer": {
+        "accuracy": 0.4707487506177765,
+        "f1_macro": 0.5280380677828367,
+        "roc_auc_macro": 0.2524618328941538,
+        "log_loss": -1.6632574796676636
+      },
+      "pure_domain_shift_raf_fer": {
+        "accuracy": 0.33430638598382795,
+        "f1_macro": 0.3261823453202967,
+        "roc_auc_macro": 0.1682500054222471,
+        "log_loss": -1.286375105381012
+      }
+    },
+    "Optuna2": {
+      "overfitting_val": {
+        "accuracy": 0.04353030465671759,
+        "f1_macro": 0.07161231096077136,
+        "roc_auc_macro": 0.03787308686799884,
+        "log_loss": -0.15061694383621216
+      },
+      "overfitting_test_raf": {
+        "accuracy": 0.035082292789866854,
+        "f1_macro": 0.056952717748497084,
+        "roc_auc_macro": 0.03100130151277458,
+        "log_loss": -0.12519973516464233
+      },
+      "brecha_dominio_train_fer": {
+        "accuracy": 0.3178418329318987,
+        "f1_macro": 0.31461039306389893,
+        "roc_auc_macro": 0.1969466574511317,
+        "log_loss": -1.1412655115127563
+      },
+      "pure_domain_shift_raf_fer": {
+        "accuracy": 0.28275954014203186,
+        "f1_macro": 0.25765767531540185,
+        "roc_auc_macro": 0.16594535593835713,
+        "log_loss": -1.016065776348114
+      }
+    }
+  },
+  "confusion_matrix_v2_test_fer": [
+    [
+      107,
+      257,
+      23,
+      36,
+      174,
+      174,
+      187
+    ],
+    [
+      2,
+      61,
+      2,
+      7,
+      7,
+      24,
+      8
+    ],
+    [
+      23,
+      135,
+      46,
+      67,
+      193,
+      279,
+      281
+    ],
+    [
+      41,
+      231,
+      20,
+      983,
+      151,
+      91,
+      257
+    ],
+    [
+      13,
+      169,
+      12,
+      66,
+      620,
+      189,
+      164
+    ],
+    [
+      17,
+      189,
+      18,
+      50,
+      333,
+      525,
+      115
+    ],
+    [
+      5,
+      18,
+      12,
+      29,
+      35,
+      34,
+      698
+    ]
+  ],
+  "generated_by": "scripts/reproduce_discrepancies.py",
+  "generated_at": "2026-10-15T21:31:12.760360+00:00",
+  "input_hashes": {}
+}

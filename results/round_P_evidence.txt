@@ -1,0 +1,288 @@
+=== AUDITORÍA P1: LISTA BLANCA ===
+Línea 311 de results/round_O_evidence.txt: Total de tokens permitidos fuera de celdas de tabla: 37
+Total de entradas en WHITELIST_ENTRIES: 37
+Total de tokens ÚNICOS en WHITELIST: 34
+Token repetido: '1' aparece 2 veces en WHITELIST_ENTRIES
+Token repetido: '2' aparece 2 veces en WHITELIST_ENTRIES
+Token repetido: '4' aparece 2 veces en WHITELIST_ENTRIES
+
+=== AUDITORÍA P2: FILA edge_latency_benchmark.json ===
+Línea 118 de results/round_O_evidence.txt: results/final/edge_latency_benchmark.json               | scripts/reproduce_discrepancies.py            | scripts/reproduce_discrepancies.py            | caer�a en else por defecto ('scripts/reproduce_discrepancies.py') | sello retroactivo posible 
+=== AUDITORÍA P3: COMPROBACIÓN DE TRANSCRIPT Y EVIDENCIA ROUND K ===
+
+--- 1. Líneas de transcript_full.jsonl con step_index 16862 y 16872 ---
+transcript_full.jsonl (step_index 16862, línea 17441): {"step_index":16862,"source":"MODEL","type":"VIEW_FILE","status":"DONE","created_at":"2026-10-16T14:22:03Z","content":"Created At: 2026-10-16T09:22:03-05:00\nCompleted At: 2026-10-16T09:22:03-05:00\nFile Path: `file:///C:/Users/Usuario/.gemini/antigravity-ide/brain/742dba0c-27cb-4e9a-8184-0d52f6e7238c/.system_generated/tasks/task-16627.log`\nTotal Lines: 1\nTotal Bytes: 0\nShowing lines 1 to 1\nThe following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.\n1: \nThe above content shows the entire, complete file contents of the requested file.\n"}
+transcript_full.jsonl (step_index 16872, línea 17451): {"step_index":16872,"source":"MODEL","type":"RUN_COMMAND","status":"DONE","exit_code":0,"created_at":"2026-10-16T14:22:38Z","content":"Created At: 2026-10-16T09:22:38-05:00\nCompleted At: 2026-10-16T09:22:39-05:00\n\n\t\t\t\tThe command exited with code 0.\n\t\t\t\tOutput:\n\t\t\t\t\r\n   Id ProcessName        CPU WorkingSet\r\n   -- -----------        --- ----------\r\n22940 python         0.03125     172032\r\n27136 python          4.1875    2125824\r\n36872 python          0.1875      16384\r\n46232 python      1217.90625 1262342144\r\n47128 python               0    4235264\r\n\r\n\r\n\n"}
+
+--- 2. Contenido crudo de transcript_full.jsonl en números de línea 16862 y 16872 ---
+transcript_full.jsonl:L16862: {"step_index":16283,"source":"MODEL","type":"PLANNER_RESPONSE","status":"DONE","created_at":"2026-10-16T13:33:28Z","tool_calls":[{"name":"replace_file_content","args":{"AllowMultiple":false,"Description":"Add backend to final_model_metrics.json","EndLine":4,"Instruction":"Add backend field","ReplacementContent":"{\n  \"model_name\": \"Trial 21 Exact (Final Seed 42)\",\n  \"backend\": \"pytorch_gpu_tf32\",\n  \"best_epoch\": 24,","StartLine":1,"TargetContent":"{\n  \"model_name\": \"Trial 21 Exact (Final Seed 42)\",\n  \"best_epoch\": 24,","TargetFile":"c:\\Users\\Usuario\\Documents\\Universidad\\Tesis\\Code\\Tesis-Inf-Em-SM-JV\\results\\final\\final_model_metrics.json","toolAction":"Editing final_model_metrics.json","toolSummary":"Add backend to final_model_metrics.json"}}]}
+transcript_full.jsonl:L16872: {"step_index":16293,"source":"MODEL","type":"PLANNER_RESPONSE","status":"DONE","created_at":"2026-10-16T13:34:19Z","tool_calls":[{"name":"replace_file_content","args":{"AllowMultiple":false,"Description":"Add backend to e3_logit_adjustment_results.json","EndLine":4,"Instruction":"Add backend field to e3 results","ReplacementContent":"{\n  \"backend\": \"pytorch_gpu_tf32\",\n  \"best_tau_calibrated_on_val\": 0.55,","StartLine":1,"TargetContent":"{\n  \"best_tau_calibrated_on_val\": 0.55,","TargetFile":"c:\\Users\\Usuario\\Documents\\Universidad\\Tesis\\Code\\Tesis-Inf-Em-SM-JV\\results\\fase6\\e3_logit_adjustment_results.json","toolAction":"Editing e3_logit_adjustment_results.json","toolSummary":"Add backend to e3_logit_adjustment_results.json"}}]}
+
+--- 3. Líneas 103 y 106 de results/round_K_evidence.txt ---
+results/round_K_evidence.txt:103: final_model_metrics.json backend: pytorch_gpu_tf32
+results/round_K_evidence.txt:106: e3_logit_adjustment_results.json backend: pytorch_gpu_tf32
+=== ACTUAL (results/final/edge_latency_benchmark.json) ===
+model_name: Trial 21 (Final Seed 42)
+file_sizes_mb: {
+  "pytorch_pth": 60.887887954711914,
+  "onnx": 60.63486289978027
+}
+parity_check: {
+  "max_diff_logits": 2.51084566116333e-06,
+  "mean_diff_logits": 1.516725319561374e-06,
+  "max_diff_probs": 4.76837158203125e-07,
+  "argmax_match": true,
+  "verified": true
+}
+onnx_runtime_cpu: {
+  "device": "CPU (ONNX Runtime CPUExecutionProvider)",
+  "batch_size": 1,
+  "warmup_runs": 25,
+  "benchmark_runs": 250,
+  "median_ms": 125.18264999744133,
+  "p95_ms": 175.99355999846006,
+  "mean_ms": 131.09083239972824,
+  "std_ms": 28.894975023157066
+}
+pytorch_gpu: {
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "batch_size": 1,
+  "median_ms": 33.8735999976052,
+  "p95_ms": 40.846330003478215,
+  "mean_ms": 33.71312319999561,
+  "std_ms": 4.3972325668063075
+}
+generated_by: scripts/reproduce_discrepancies.py
+generated_at: 2026-10-16T13:47:17.752905+00:00
+
+=== BACKUP ROUND H (backup/round_H_final/results/final/edge_latency_benchmark.json) ===
+model_name: Trial 21 (Final Seed 42)
+file_sizes_mb: {
+  "pytorch_pth": 60.908273696899414,
+  "onnx": 60.63487243652344
+}
+parity_check: {
+  "max_diff_logits": 0.0007281899452209473,
+  "mean_diff_logits": 0.0004640987899620086,
+  "max_diff_probs": 7.992982864379883e-05,
+  "argmax_match": true,
+  "verified": true
+}
+onnx_runtime_cpu: {
+  "device": "CPU (ONNX Runtime CPUExecutionProvider)",
+  "batch_size": 1,
+  "warmup_runs": 25,
+  "benchmark_runs": 250,
+  "median_ms": 8.729199995286763,
+  "p95_ms": 10.188324999762697,
+  "mean_ms": 8.982622001320124,
+  "std_ms": 1.74190998402731
+}
+pytorch_gpu: {
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "batch_size": 1,
+  "median_ms": 10.241350042633712,
+  "p95_ms": 11.75214000395499,
+  "mean_ms": 10.376716400031,
+  "std_ms": 0.8012037919779489
+}
+generated_by: scripts/reproduce_discrepancies.py
+generated_at: 2026-10-15T21:31:29.970992+00:00
+
+=== FILA DE results/tables/edge_onnx_benchmark_master.csv ===
+Header: archivo_onnx,precision_formato,tamano_disco_mb,tamano_pth_mb,explicacion_tamano_23mb_vs_60mb,version_onnxruntime,explicacion_version_ort,proveedor_ejecucion,correccion_etiqueta_wasm,hardware_cpu,hardware_gpu,iteraciones_benchmark,warmup_runs,mediana_latencia_cpu_ms,p95_latencia_cpu_ms,media_latencia_cpu_ms,std_latencia_cpu_ms,mediana_latencia_gpu_ms,p95_latencia_gpu_ms,explicacion_gpu_386_vs_1024_ms,fps_solo_inferencia_cpu,fps_pipeline_completo_navegador,paridad_gris_entero_node_vs_python_max_diff,paridad_gris_entero_navegador,paridad_logits_max_diff,paridad_probabilidades_max_diff,explicacion_diff_039_logits
+Fila 1: models/final/best_model_trial21_seed42.onnx,FP32 (no cuantizado),60.63,60.89,El valor 23.36 MB citado en reportes preliminares tiene ORIGEN NO IDENTIFICADO; el modelo oficial FP32 ocupa 63.58 MB (60.63 MiB).,1.27.0,1.27.0 en Python venv (CPUExecutionProvider); 1.14.0 en cliente web CDN index.html. 1.20.1 fue una cita de origen no identificado.,CPUExecutionProvider (CPU nativo x86_64),"El benchmark edge se ejecutó nativamente en CPU del host (x86_64), no bajo WASM/navegador. La etiqueta WASM previa era incorrecta.",Intel Core i7 / x86_64 CPU,NVIDIA GeForce RTX 4070 Laptop GPU,250,25,8.68,10.76,9.04,1.75,10.44,12.71,"ORIGEN NO IDENTIFICADO: La cifra 3.86 ms no figura en ningún archivo de resultados, benchmark reproducible ni commit histórico del repositorio. La latencia empírica oficial en GPU batch=1 con sincronización estricta CUDA es 10.44 ms (p95: 12.71 ms).",115.2,NO MEDIDO EN NAVEGADOR,0,NO VERIFICADO EN NAVEGADOR,0.0101956129074096,0.0015467405319213,"En sample_01 (Disgust), el uso de fórmula de gris flotante (0.299R+0.587G+0.114B)/255 causó una desviación de 0.0088 en el tensor, amplificada a 0.3956 en logits de Disgust por sensibilidad de la red. La paridad entera PIL ((19595R+38470G+7471B+32768)>>16) elimina esta discrepancia a 0."
+reports/fase5.md:45:| **Híbrido (EfficientNet-B0 + Transformer)** | 15,889,283 | 11,881,735 | 30 | 24 | 60.63 MiB (63.58 MB) | 8.68 ms | 84.16% / 0.7631 | 48.57% / 0.3981 | 3.37x | 2.22x |
+reports/fase5.md:77:| Latencia Mediana CPU Nativa x86_64 | **8.68 ms** |
+reports/fase5.md:80:| Latencia Mediana GPU PyTorch (CUDA) | **10.44 ms** |
+reports/fase5.md:93:- **Comparativa CPU vs GPU:** La mediana de CPU x86_64 es 8.68 ms frente a 10.44 ms de GPU (ratio 1.20x; la CPU resulta más rápida por overhead de lanzamiento de kernels en batch unitario).
+reports/fase7.md:21:| **T6** | Cuantificación de latencia y huella de memoria en Edge | **CUMPLIDO** | `reports/fase5.md`, `results/final/edge_latency_benchmark.json` |
+reports/informe_final_consolidado.md:16:- **Latencia Titular Web (Node WASM monohilo):** **118.52 ms** (~8.4 FPS). Latencia CPU nativa host: 8.68 ms como referencia.
+reports/informe_final_consolidado.md:58:- **Híbrido:** RAF Acc = **84.16%** | FER Acc = **48.57%** | Parámetros: 15,889,283 (11,881,735 entrenables en Etapa A) | Tamaño: 60.63 MiB (63.58 MB) | Latencia CPU Nativa: **8.68 ms** | Épocas: 30 ejecutadas (mejor: 24).
+reports/informe_final_consolidado.md:73:- **Latencia Web Titular (Node WASM monohilo):** **118.52 ms** (mediana), **123.91 ms** (p95), ~8.4 FPS. Inferencia nativa host CPU: 8.68 ms como referencia.
+reports/resumen_ejecutivo.md:13:- **Paridad Numérica y Despliegue Edge:** El modelo ONNX FP32 ocupa **60.63 MiB (63.58 MB)**. La latencia titular de despliegue web en Node.js (WASM monohilo) es de **118.52 ms** (~8.4 FPS). La latencia en CPU nativa host es de **8.68 ms** como referencia.
+reports/resumen_ejecutivo.md:26:| **Híbrido (EfficientNet-B0 + Transformer)** | 15,889,283 | 11,881,735 | 63.58 MB | 8.68 ms | 84.16% | 0.7631 | 48.57% | 0.3981 |
+=== AUDITORÍA P5: CLASIFICACIÓN DE ARCHIVOS EN RAÍZ ===
+Total de archivos detectados en la raíz: 40
+
+(a) Archivos de proyecto (8 archivos):
+  - .gitignore
+  - PROMPT.md
+  - README.md
+  - app.py
+  - fase2_notebook_final_consolidado.ipynb
+  - optuna_search_fase_b.ipynb
+  - requirements.txt
+  - utils_hpo.py
+
+(b) Archivos sensibles/binarios (2 archivos):
+  - .env
+  - optuna_fase_b.db
+
+(c) Archivos de restos (30 archivos):
+  - backup_block0.py
+  - cell_16_code.py
+  - cell_17_code.py
+  - cell_17_source.py
+  - create_optuna_nb.py
+  - eval_optuna_test.py
+  - eval_test.log
+  - eval_test_2.log
+  - eval_test_final.log
+  - eval_test_final_v2.log
+  - extract_preview.py
+  - extracted_metrics.txt
+  - final_verification_metrics.txt
+  - nbconvert_log.txt
+  - print_pareto.py
+  - prompt_fase3_full.txt
+  - prompt_fase3_section.txt
+  - run_manual_baseline.py
+  - scratch_cells_2_5.py
+  - scratch_errors.txt
+  - scratch_fase3.txt
+  - summary.md
+  - test_block0.py
+  - test_cuda.py
+  - test_loaders.txt
+  - test_mock.py
+  - train_final.log
+  - train_final_ascii.log
+  - train_final_optuna.py
+  - verification_metrics.txt
+
+Verificación: 8 (proyecto) + 2 (sensibles/binarios) + 30 (restos) = 40 archivos en total.
+.gitignore:75:.env	.env
+# ==============================================================================
+# Node & React Frontend
+# ==============================================================================
+node_modules/
+dist/
+build/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm/
+
+# ==============================================================================
+# Python Backend (REST API, Deep Learning, Transformers)
+# ==============================================================================
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environments
+venv/
+.venv/
+env/
+.env/
+ENV/
+env.bak/
+venv.bak/
+
+# ==============================================================================
+# Datasets, Machine Learning Models, & Large Files
+# (Crucial to prevent uploading malicious or huge files)
+# ==============================================================================
+
+# Model weights and checkpoints
+models/
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.onnx
+*.weights
+*.ckpt
+*.pb
+*.tflite
+*.pkl
+*.joblib
+checkpoints/
+
+# ==============================================================================
+# Environment Variables & Secrets
+# ==============================================================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets/
+kaggle.json
+access_token
+
+# ==============================================================================
+# Logs & OS generated files
+# ==============================================================================
+*.log
+logs/
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ==============================================================================
+# IDEs and Editors
+# ==============================================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.ipynb_checkpoints/
+=== AUDITORÍA P6: LÍNEAS DE OBTENCIÓN EN check_consistency_v6.py ===
+scripts/check_consistency_v6.py:1144:     # Cifras exclusivas adicionales de TF32 calculadas dinámicamente desde sus archivos fuente (O4.a):
+scripts/check_consistency_v6.py:1145:     # 1. '3.3604x': desde results/final/backend_table.json (backends.pytorch_gpu_tf32.fer_test.disgust_ratio)
+scripts/check_consistency_v6.py:1146:     fer_ratio_tf32 = bt['backends']['pytorch_gpu_tf32']['fer_test']['disgust_ratio']
+scripts/check_consistency_v6.py:1147:     fig_ratio_tf32 = f"{fer_ratio_tf32:.4f}x"
+scripts/check_consistency_v6.py:1148:     pytorch_exclusive.add(fig_ratio_tf32)
+scripts/check_consistency_v6.py:1149: 
+scripts/check_consistency_v6.py:1150:     # 2. F1-Macro de TF32: desde results/final/final_model_metrics.json (test_raf_metrics / test_fer_metrics)
+scripts/check_consistency_v6.py:1151:     fm_path = REPO_ROOT / 'results/final/final_model_metrics.json'
+scripts/check_consistency_v6.py:1152:     fm_data = json.loads(fm_path.read_text(encoding='utf-8'))
+scripts/check_consistency_v6.py:1153:     fig_f1_raf_tf32 = f"{fm_data['test_raf_metrics']['f1_macro']:.4f}"
+scripts/check_consistency_v6.py:1154:     fig_f1_fer_tf32 = f"{fm_data['test_fer_metrics']['f1_macro']:.4f}"
+scripts/check_consistency_v6.py:1155:     pytorch_exclusive.add(fig_f1_raf_tf32)
+scripts/check_consistency_v6.py:1156:     pytorch_exclusive.add(fig_f1_fer_tf32)
+scripts/check_consistency_v6.py:1157: 
+scripts/check_consistency_v6.py:1158:     # 3. ECE de TF32: desde results/tables/prob_metrics_master.csv (final_model_pytorch)
+scripts/check_consistency_v6.py:1159:     prob_path = REPO_ROOT / 'results/tables/prob_metrics_master.csv'
+scripts/check_consistency_v6.py:1160:     prob_df = pd.read_csv(prob_path)
+scripts/check_consistency_v6.py:1161:     pt_rows = prob_df[prob_df['model_id'] == 'final_model_pytorch']
+scripts/check_consistency_v6.py:1162:     ece_raf_val = pt_rows[pt_rows['dataset'].str.contains('RAF')]['ece_15'].values[0]
+scripts/check_consistency_v6.py:1163:     ece_fer_val = pt_rows[pt_rows['dataset'].str.contains('FER')]['ece_15'].values[0]
+scripts/check_consistency_v6.py:1164:     fig_ece_raf_tf32 = f"{ece_raf_val:.4f}"
+scripts/check_consistency_v6.py:1165:     fig_ece_fer_tf32 = f"{ece_fer_val:.4f}"
+scripts/check_consistency_v6.py:1166:     pytorch_exclusive.add(fig_ece_raf_tf32)
+scripts/check_consistency_v6.py:1167:     pytorch_exclusive.add(fig_ece_fer_tf32)
+scripts/check_consistency_v6.py:1168: 

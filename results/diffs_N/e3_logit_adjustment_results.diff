@@ -1,0 +1,10 @@
+diff --git "a/C:\\Users\\Usuario\\Documents\\Universidad\\Tesis\\Code\\Tesis-Inf-Em-SM-JV\\backup\\round_H_final\\results\\fase6\\e3_logit_adjustment_results.json" "b/C:\\Users\\Usuario\\Documents\\Universidad\\Tesis\\Code\\Tesis-Inf-Em-SM-JV\\results\\fase6\\e3_logit_adjustment_results.json"
+index 63cd92de0..062f1bcdb 100644
+--- "a/C:\\Users\\Usuario\\Documents\\Universidad\\Tesis\\Code\\Tesis-Inf-Em-SM-JV\\backup\\round_H_final\\results\\fase6\\e3_logit_adjustment_results.json"
++++ "b/C:\\Users\\Usuario\\Documents\\Universidad\\Tesis\\Code\\Tesis-Inf-Em-SM-JV\\results\\fase6\\e3_logit_adjustment_results.json"
+@@ -1,4 +1,5 @@
+ {
++  "backend": "pytorch_gpu_tf32",
+   "best_tau_calibrated_on_val": 0.55,
+   "raf_test": {
+     "baseline": {

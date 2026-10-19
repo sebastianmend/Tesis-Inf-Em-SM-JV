@@ -1,0 +1,30 @@
+diff --git "a/C:\\Users\\Usuario\\Documents\\Universidad\\Tesis\\Code\\Tesis-Inf-Em-SM-JV\\backup\\round_H_final\\results\\cv\\test_metrics\\cv_test_statistical_report.json" "b/C:\\Users\\Usuario\\Documents\\Universidad\\Tesis\\Code\\Tesis-Inf-Em-SM-JV\\results\\cv\\test_metrics\\cv_test_statistical_report.json"
+index 024f53336..10f8fedc6 100644
+--- "a/C:\\Users\\Usuario\\Documents\\Universidad\\Tesis\\Code\\Tesis-Inf-Em-SM-JV\\backup\\round_H_final\\results\\cv\\test_metrics\\cv_test_statistical_report.json"
++++ "b/C:\\Users\\Usuario\\Documents\\Universidad\\Tesis\\Code\\Tesis-Inf-Em-SM-JV\\results\\cv\\test_metrics\\cv_test_statistical_report.json"
+@@ -691,7 +691,8 @@
+           "nb_p_holm": 1.0,
+           "family_size_m": 16
+         }
+-      }
++      },
++      "backend": "pytorch_gpu_tf32"
+     },
+     "fer_test": {
+       "title": "FER-2013 Test (Cross-Domain, N=7178)",
+@@ -1384,11 +1385,13 @@
+           "nb_p_holm": 1.0,
+           "family_size_m": 16
+         }
+-      }
++      },
++      "backend": "pytorch_gpu_tf32"
+     }
+   },
++  "backend": "pytorch_gpu_tf32",
+   "generated_by": "scripts/compute_cv_test_statistics.py",
+-  "generated_at": "2026-10-15T21:31:41.205820+00:00",
++  "generated_at": "2026-10-16T13:47:23.869493+00:00",
+   "input_hashes": {
+     "results/cv/metrics/trial_21_fold0.json": "d2f1fdf1609036fb61b8708ffec5c32da3f183f69c06004a40711fdcb0d29afe",
+     "results/cv/metrics/campeon_fold0.json": "f1684ef167bc69c675044c24b6ea1650ebe1bd3f5141650776fd562c13213bd1"

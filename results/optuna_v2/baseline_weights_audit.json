@@ -1,0 +1,152 @@
+{
+  "generated_by": "scripts/generate_baseline_weights_audit.py",
+  "generated_at": "2026-10-16T04:57:11.684525+00:00",
+  "input_hashes": {
+    "notebooks/fase2_modelado_evaluacion_v2.ipynb": "47265e15c02e0590ad05ae77b604c4e6e5ac76b91db165bd31dacb5f625d0da7"
+  },
+  "split_train80": {
+    "total_samples": 9817,
+    "val_samples": 2454,
+    "sum_check": 9817,
+    "classes": [
+      "Angry",
+      "Disgust",
+      "Fear",
+      "Happy",
+      "Neutral",
+      "Sad",
+      "Surprise"
+    ],
+    "train_counts": [
+      558,
+      576,
+      224,
+      3866,
+      2010,
+      1579,
+      1004
+    ],
+    "val_counts": [
+      147,
+      141,
+      57,
+      906,
+      514,
+      403,
+      286
+    ],
+    "happy_count": 3866
+  },
+  "notebook_evidence": {
+    "notebook_file": "notebooks/fase2_modelado_evaluacion_v2.ipynb",
+    "cell_16": {
+      "lines_literal": [
+        "counts = [5741, 230, 831, 3816, 2244, 577, 1007]",
+        "naive_weights = torch.tensor([1.0/c for c in counts], dtype=torch.float32)",
+        "naive_weights = (naive_weights / naive_weights.sum() * 7).to(device)"
+      ],
+      "output_printed_weights": "Naive Weights: [0.13312268 3.3228574  0.9196838  0.20027706 0.34057808 1.324536   0.75894463]",
+      "ablation_winner": "GANADOR: Weighted CE Ingenua (+0.0755 Disgust F1)"
+    },
+    "cell_17": {
+      "line_61": "criterion_ft = torch.nn.CrossEntropyLoss(weight=naive_weights, label_smoothing=0.1) # Ganador de ablacion + Label Smoothing",
+      "line_64_65": "best_model_path = 'models/best_ft_hibrido_v2.pth'; best_val_acc = train_with_val_checkpointing(model_ft, train_loader, val_loader, opt_ft, criterion_ft, max_epochs=35, patience=6, best_model_path=best_model_path)",
+      "output_checkpoint": "Restaurando el mejor modelo (Val Acc: 0.7624)...",
+      "execution_confirmed": true
+    }
+  },
+  "baselines_comparison_table": [
+    {
+      "modelo": "Campe\u00f3n Hist\u00f3rico",
+      "counts_vector": [
+        5741,
+        230,
+        831,
+        3816,
+        2244,
+        577,
+        1007
+      ],
+      "counts_source": "Literal hardcodeado en celda 16 L35",
+      "effective_weights": [
+        0.1331,
+        3.3229,
+        0.9197,
+        0.2003,
+        0.3406,
+        1.3245,
+        0.7589
+      ],
+      "label_smoothing": 0.1,
+      "weight_scheme": "Inverse Frequency Fuerte (rango [0.13, 3.32])",
+      "source": "notebooks/fase2_modelado_evaluacion_v2.ipynb (C16 L35-37, C17 L61)"
+    },
+    {
+      "modelo": "Campe\u00f3n Re-entrenado CV",
+      "counts_vector": [
+        558,
+        576,
+        224,
+        3866,
+        2010,
+        1579,
+        1004
+      ],
+      "counts_source": "Conteos reales de cada fold de entrenamiento",
+      "effective_weights": [
+        1.2088,
+        1.171,
+        3.0112,
+        0.1745,
+        0.3356,
+        0.4272,
+        0.6718
+      ],
+      "label_smoothing": 0.1,
+      "weight_scheme": "Inverse Frequency Fuerte sobre split real (rango [0.17, 3.01])",
+      "source": "scripts/run_cross_validation.py:128"
+    },
+    {
+      "modelo": "Anclas de Optuna",
+      "counts_vector": [
+        558,
+        576,
+        224,
+        3866,
+        2010,
+        1579,
+        1004
+      ],
+      "counts_source": "Conteos reales split train 80%",
+      "effective_weights": "Variables seg\u00fan trial de exploraci\u00f3n",
+      "label_smoothing": "Explorado en [0.0, 0.15]",
+      "weight_scheme": "Class-Balanced o Weighted CE seg\u00fan trial",
+      "source": "scripts/run_optuna_v2.py"
+    },
+    {
+      "modelo": "Trial 21 Exacto",
+      "counts_vector": [
+        558,
+        576,
+        224,
+        3866,
+        2010,
+        1579,
+        1004
+      ],
+      "counts_source": "Conteos reales split train 80%",
+      "effective_weights": [
+        0.9996,
+        0.9996,
+        1.0027,
+        0.9996,
+        0.9996,
+        0.9996,
+        1.5793
+      ],
+      "label_smoothing": 0.1007,
+      "weight_scheme": "Class-Balanced beta=0.9745 casi uniforme + Surprise x1.58 (rango [0.92, 1.46])",
+      "source": "results/optuna_v2/trials.csv (trial 21)"
+    }
+  ]
+}

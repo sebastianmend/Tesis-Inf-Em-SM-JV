@@ -1,0 +1,42 @@
+{
+  "html_audit": {
+    "file": "templates/index.html",
+    "line_number": 466,
+    "code_literal": "const gray = (0.299*imgData[i*4] + 0.587*imgData[i*4+1] + 0.114*imgData[i*4+2]) / 255.0;",
+    "extracted_expression": "(0.299*imgData[i*4] + 0.587*imgData[i*4+1] + 0.114*imgData[i*4+2]) / 255.0",
+    "formula_type": "Flotante continua est\u00e1ndar ITU-R BT.601",
+    "is_floating": true,
+    "pil_canonical_formula": "((19595 * R + 38470 * G + 7471 * B + 32768) >> 16) / 255.0"
+  },
+  "parity_on_100_images": {
+    "num_images": 100,
+    "max_tensor_diff": 0.001961,
+    "identical_pixels_fraction": 0.0
+  },
+  "effect_on_300_test_images": {
+    "total_images_tested": 300,
+    "raf_test_count": 150,
+    "fer_test_count": 150,
+    "max_logit_difference": 0.289966,
+    "max_prob_difference": 0.064098,
+    "num_class_changes": 1,
+    "class_change_rate_percentage": 0.33,
+    "class_changes_details": [
+      {
+        "dataset": "RAF",
+        "image_path": "data\\RAF-DB\\DATASET\\test\\Happy\\test_0565_aligned.jpg",
+        "pred_pil_integer": "Surprise",
+        "pred_html_float": "Happy",
+        "logit_diff": 0.1189,
+        "prob_diff": 0.0457
+      }
+    ]
+  },
+  "conclusion": "templates/index.html en la l\u00ednea 466 implementa la f\u00f3rmula de escala de grises flotante: 'const gray = (0.299*imgData[i*4] + 0.587*imgData[i*4+1] + 0.114*imgData[i*4+2]) / 255.0;'. En 100 im\u00e1genes la desviaci\u00f3n de normalizaci\u00f3n alcanza un m\u00e1ximo de 0.001961. En 300 im\u00e1genes evaluadas (150 RAF, 150 FER), la divergencia m\u00e1xima de logits fue 0.2900 y se registraron exactamente 1 cambios de clase (0.33%). Conforme a la regla F8, el HTML NO se modifica y se documenta formalmente este efecto.",
+  "generated_by": "scripts/evaluate_web_grayscale.py",
+  "generated_at": "2026-10-15T21:31:40.103819+00:00",
+  "input_hashes": {
+    "templates/index.html": "49786458eeb4338e3fb10530c74affd90b04a4875ed15e696518e869890ab860",
+    "models/final/best_model_trial21_seed42.onnx": "2156308f864e2d065f4baa7ccfff0cd3d765543a125cd1f4e15beaeddefb6677"
+  }
+}

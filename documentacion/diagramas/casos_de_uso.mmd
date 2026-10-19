@@ -1,0 +1,37 @@
+```mermaid
+graph TD
+    subgraph Actores
+        C[Candidato / Usuario]
+        R[Reclutador Virtual LLM - Gemini]
+    end
+
+    subgraph Sistema AVI Edge Computing
+        UC1["Iniciar Sesión de Entrevista"]
+        UC2["Capturar Video Local por Cámara Web"]
+        UC3["Detectar Rostro y Puntos Faciales (MediaPipe)"]
+        UC4["Evaluar Atención Visual / Gaze Tracking"]
+        UC5["Preprocesar Frame Facial (224x224 Grises)"]
+        UC6["Inferir Emoción Facial en Local (ONNX Runtime Web)"]
+        UC7["Registrar Respuestas de Voz (Web Speech STT)"]
+        UC8["Generar Preguntas Adaptadas al Estado Emocional"]
+        UC9["Reproducir Voz del Reclutador (Web Speech TTS)"]
+        UC10["Finalizar Entrevista y Generar Informe Biométrico"]
+    end
+
+    C --> UC1
+    C --> UC2
+    UC2 --> UC3
+    UC3 --> UC4
+    UC3 --> UC5
+    UC5 --> UC6
+    C --> UC7
+    UC7 --> UC8
+    UC6 -.->|Contexto Emocional| UC8
+    UC4 -.->|Contexto Atención| UC8
+    UC8 --> R
+    R --> UC9
+    UC9 --> C
+    C --> UC10
+    UC6 -.->|Historial Emociones| UC10
+    UC4 -.->|Historial Atención| UC10
+```

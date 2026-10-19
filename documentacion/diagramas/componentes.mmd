@@ -1,0 +1,46 @@
+```mermaid
+graph TD
+    subgraph Frontend ["Capa de Presentación e Inferencia (Navegador Web)"]
+        UI_VIEW["Vista SPA: index.html"]
+        CAM_FEED["Webcam Stream (HTMLVideoElement)"]
+        MP_LAND["MediaPipe FaceLandmarker Task"]
+        CANVAS_PROC["Pipeline Canvas 2D (224x224 Grayscale Normalizer)"]
+        ORT_SESSION["ONNX Runtime Web InferenceSession (WASM)"]
+        AUDIO_MODULE["Módulo de Voz: STT & TTS"]
+        STATE_LOG["Logger Biométrico en Memoria (biometricLog)"]
+    end
+
+    subgraph Backend_Gateway ["Capa de Servicios y Proxy (FastAPI)"]
+        FASTAPI_APP["FastAPI Application (app.py)"]
+        STATIC_ROUTER["Static Files Router (/static)"]
+        CHAT_ROUTER["API Router (/api/chat)"]
+        EVAL_ROUTER["API Router (/api/evaluate)"]
+    end
+
+    subgraph External_Services ["Servicios Externos"]
+        GEMINI_SERVICE["Google Gemini 3.5 Flash LLM"]
+    end
+
+    subgraph Storage_Assets ["Artefactos y Modelos"]
+        ONNX_FILE["best_ft_hibrido_v2.onnx"]
+        FINAL_ONNX["best_model_trial21_seed42.onnx"]
+    end
+
+    CAM_FEED --> UI_VIEW
+    UI_VIEW --> MP_LAND
+    MP_LAND --> CANVAS_PROC
+    CANVAS_PROC --> ORT_SESSION
+    ONNX_FILE -.-> ORT_SESSION
+    ORT_SESSION --> STATE_LOG
+    STATE_LOG --> UI_VIEW
+
+    UI_VIEW --> AUDIO_MODULE
+    AUDIO_MODULE --> CHAT_ROUTER
+    UI_VIEW --> EVAL_ROUTER
+
+    STATIC_ROUTER --> ONNX_FILE
+    STATIC_ROUTER --> FINAL_ONNX
+
+    CHAT_ROUTER --> GEMINI_SERVICE
+    EVAL_ROUTER --> GEMINI_SERVICE
+```

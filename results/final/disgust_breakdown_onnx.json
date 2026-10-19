@@ -1,0 +1,186 @@
+{
+  "generated_by": "scripts/generate_disgust_breakdown_onnx.py",
+  "generated_at": "2026-10-17T23:39:18.498309+00:00",
+  "input_hashes": {
+    "results/final/logits/hibrido_raf_logits.npy": "0624311f4d70159653756e8711f3fc587893022fab16281058fc811018e45db0",
+    "results/final/logits/hibrido_fer_logits.npy": "59a90e96d8d5955228f8aafe84a41a98f81032d13f39ffd5acf6466f609c5df4"
+  },
+  "backend": "onnx_cpu_fp32",
+  "model_id": "best_model_trial21_seed42.onnx",
+  "raf_test": {
+    "dataset_name": "RAF-DB Test (In-Domain)",
+    "total_samples": 3068,
+    "disgust": {
+      "emotion": "Disgust",
+      "class_index": 1,
+      "total_real": 160,
+      "total_pred": 171,
+      "sum_counts_check": 171,
+      "true_positives": 93,
+      "recall": 0.5813,
+      "recall_percentage": 58.13,
+      "pred_real_ratio": 1.0688,
+      "pred_real_ratio_formatted": "1.07x",
+      "breakdown_by_real_class": {
+        "Angry": {
+          "count": 11,
+          "percentage_of_predicted": 6.432748538011696
+        },
+        "Disgust": {
+          "count": 93,
+          "percentage_of_predicted": 54.385964912280706
+        },
+        "Fear": {
+          "count": 4,
+          "percentage_of_predicted": 2.3391812865497075
+        },
+        "Happy": {
+          "count": 21,
+          "percentage_of_predicted": 12.280701754385964
+        },
+        "Neutral": {
+          "count": 23,
+          "percentage_of_predicted": 13.450292397660817
+        },
+        "Sad": {
+          "count": 12,
+          "percentage_of_predicted": 7.017543859649122
+        },
+        "Surprise": {
+          "count": 7,
+          "percentage_of_predicted": 4.093567251461988
+        }
+      }
+    },
+    "surprise": {
+      "emotion": "Surprise",
+      "class_index": 6,
+      "total_real": 329,
+      "total_pred": 330,
+      "sum_counts_check": 330,
+      "true_positives": 278,
+      "recall": 0.845,
+      "recall_percentage": 84.5,
+      "pred_real_ratio": 1.003,
+      "pred_real_ratio_formatted": "1.00x",
+      "breakdown_by_real_class": {
+        "Angry": {
+          "count": 3,
+          "percentage_of_predicted": 0.9090909090909091
+        },
+        "Disgust": {
+          "count": 5,
+          "percentage_of_predicted": 1.5151515151515151
+        },
+        "Fear": {
+          "count": 11,
+          "percentage_of_predicted": 3.3333333333333335
+        },
+        "Happy": {
+          "count": 15,
+          "percentage_of_predicted": 4.545454545454546
+        },
+        "Neutral": {
+          "count": 16,
+          "percentage_of_predicted": 4.848484848484849
+        },
+        "Sad": {
+          "count": 2,
+          "percentage_of_predicted": 0.6060606060606061
+        },
+        "Surprise": {
+          "count": 278,
+          "percentage_of_predicted": 84.24242424242424
+        }
+      }
+    }
+  },
+  "fer_test": {
+    "dataset_name": "FER-2013 Test (Cross-Domain)",
+    "total_samples": 7178,
+    "disgust": {
+      "emotion": "Disgust",
+      "class_index": 1,
+      "total_real": 111,
+      "total_pred": 374,
+      "sum_counts_check": 374,
+      "true_positives": 49,
+      "recall": 0.4414,
+      "recall_percentage": 44.14,
+      "pred_real_ratio": 3.3694,
+      "pred_real_ratio_formatted": "3.37x",
+      "breakdown_by_real_class": {
+        "Angry": {
+          "count": 109,
+          "percentage_of_predicted": 29.144385026737968
+        },
+        "Disgust": {
+          "count": 49,
+          "percentage_of_predicted": 13.101604278074866
+        },
+        "Fear": {
+          "count": 72,
+          "percentage_of_predicted": 19.25133689839572
+        },
+        "Happy": {
+          "count": 26,
+          "percentage_of_predicted": 6.951871657754011
+        },
+        "Neutral": {
+          "count": 51,
+          "percentage_of_predicted": 13.636363636363635
+        },
+        "Sad": {
+          "count": 63,
+          "percentage_of_predicted": 16.844919786096256
+        },
+        "Surprise": {
+          "count": 4,
+          "percentage_of_predicted": 1.06951871657754
+        }
+      }
+    },
+    "surprise": {
+      "emotion": "Surprise",
+      "class_index": 6,
+      "total_real": 831,
+      "total_pred": 1847,
+      "sum_counts_check": 1847,
+      "true_positives": 709,
+      "recall": 0.8532,
+      "recall_percentage": 85.32,
+      "pred_real_ratio": 2.2226,
+      "pred_real_ratio_formatted": "2.22x",
+      "breakdown_by_real_class": {
+        "Angry": {
+          "count": 213,
+          "percentage_of_predicted": 11.532214401732539
+        },
+        "Disgust": {
+          "count": 10,
+          "percentage_of_predicted": 0.5414185165132648
+        },
+        "Fear": {
+          "count": 319,
+          "percentage_of_predicted": 17.271250676773146
+        },
+        "Happy": {
+          "count": 213,
+          "percentage_of_predicted": 11.532214401732539
+        },
+        "Neutral": {
+          "count": 198,
+          "percentage_of_predicted": 10.720086626962642
+        },
+        "Sad": {
+          "count": 185,
+          "percentage_of_predicted": 10.016242555495399
+        },
+        "Surprise": {
+          "count": 709,
+          "percentage_of_predicted": 38.38657282079047
+        }
+      }
+    }
+  }
+}

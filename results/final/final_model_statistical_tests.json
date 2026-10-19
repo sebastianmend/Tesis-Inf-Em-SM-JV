@@ -1,0 +1,110 @@
+{
+  "raf_test": {
+    "backend": "pytorch_gpu_tf32",
+    "bootstrap_ic95": {
+      "n_resamples": 1000,
+      "seed": 42,
+      "accuracy": {
+        "point": 0.8422425032594524,
+        "ci_low": 0.8295224902216428,
+        "ci_high": 0.8552803129074316
+      },
+      "f1_macro": {
+        "point": 0.7638643393450714,
+        "ci_low": 0.7410904757714744,
+        "ci_high": 0.7849561987433683
+      }
+    },
+    "mcnemar_vs_campeon_historico": {
+      "b_final_only": 402,
+      "c_hist_only": 143,
+      "both_correct": 2182,
+      "both_wrong": 341,
+      "chi2_stat": 122.13577981651376,
+      "p_value": 0.0
+    }
+  },
+  "fer_test": {
+    "backend": "pytorch_gpu_tf32",
+    "bootstrap_ic95": {
+      "n_resamples": 1000,
+      "seed": 42,
+      "accuracy": {
+        "point": 0.48578991362496515,
+        "ci_low": 0.4738053775424909,
+        "ci_high": 0.497353023126219
+      },
+      "f1_macro": {
+        "point": 0.3983238552073206,
+        "ci_low": 0.3859580821778288,
+        "ci_high": 0.4103868911343869
+      }
+    },
+    "mcnemar_vs_campeon_historico": {
+      "b_final_only": 1002,
+      "c_hist_only": 555,
+      "both_correct": 2485,
+      "both_wrong": 3136,
+      "chi2_stat": 127.75594091201027,
+      "p_value": 0.0
+    }
+  },
+  "onnx_raf_test": {
+    "backend": "onnx_cpu_fp32",
+    "bootstrap_ic95": {
+      "n_resamples": 1000,
+      "seed": 42,
+      "accuracy": {
+        "point": 0.8415906127770535,
+        "ci_low": 0.8288787483702738,
+        "ci_high": 0.8546284224250326
+      },
+      "f1_macro": {
+        "point": 0.7630787784331611,
+        "ci_low": 0.7403056471284943,
+        "ci_high": 0.7843846981941354
+      }
+    },
+    "mcnemar_vs_campeon_historico": {
+      "b_final_only": 401,
+      "c_hist_only": 144,
+      "both_correct": 2181,
+      "both_wrong": 342,
+      "chi2_stat": 120.24954128440368,
+      "p_value": 0.0
+    }
+  },
+  "onnx_fer_test": {
+    "backend": "onnx_cpu_fp32",
+    "bootstrap_ic95": {
+      "n_resamples": 1000,
+      "seed": 42,
+      "accuracy": {
+        "point": 0.4856505990526609,
+        "ci_low": 0.47380189467818334,
+        "ci_high": 0.4972137085539147
+      },
+      "f1_macro": {
+        "point": 0.3980909038062845,
+        "ci_low": 0.3856173538587254,
+        "ci_high": 0.40990832278451406
+      }
+    },
+    "mcnemar_vs_campeon_historico": {
+      "b_final_only": 1001,
+      "c_hist_only": 555,
+      "both_correct": 2485,
+      "both_wrong": 3137,
+      "chi2_stat": 127.26542416452442,
+      "p_value": 0.0
+    }
+  },
+  "generated_by": "scripts/compute_final_model_stats.py",
+  "generated_at": "2026-10-16T13:33:20.159334+00:00",
+  "input_hashes": {
+    "results/final/final_model_preds_raf.npz": "edc205fa367baa3e5bee7906474deb2a25ae9a4b6ca8e748453dc185686a0392",
+    "results/final/final_model_preds_fer.npz": "4cc9a854ba0748ecdf1f36c296b06fcb54859d22aa1f48e48070af21b76f939b",
+    "results/final/logits/hibrido_raf_logits.npy": "0624311f4d70159653756e8711f3fc587893022fab16281058fc811018e45db0",
+    "results/final/logits/hibrido_fer_logits.npy": "59a90e96d8d5955228f8aafe84a41a98f81032d13f39ffd5acf6466f609c5df4"
+  }
+}

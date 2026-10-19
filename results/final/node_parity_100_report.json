@@ -1,0 +1,12 @@
+{
+  "num_images_tested": 100,
+  "formula_tested": "((19595 * R + 38470 * G + 7471 * B + 32768) >> 16)",
+  "node_vs_python_formula_max_diff": 0,
+  "node_vs_python_formula_identical_fraction": 1.0,
+  "formula_vs_pil_grayscale_max_diff": 0,
+  "formula_vs_pil_grayscale_identical_fraction": 1.0,
+  "browser_dom_webcam_status": "NO VERIFICADO EN NAVEGADOR",
+  "generated_by": "scripts/reproduce_discrepancies.py",
+  "generated_at": "2026-10-15T21:31:39.929838+00:00",
+  "input_hashes": {}
+}

@@ -1,0 +1,29 @@
+{
+  "logit_discrepancy_reproduction": {
+    "sample_tested": "preprocessing_parity_v2/sample_01.png",
+    "tensor_max_difference": 0.001961,
+    "historical_champion_model": {
+      "model_path": "models/best_ft_hibrido_v2.onnx",
+      "max_logit_diff": 0.3955,
+      "disgust_logit_diff": 0.3955,
+      "reproduced_target_03956": true,
+      "explanation": "En sample_01 (Disgust), el uso de la f\u00f3rmula flotante (0.299R+0.587G+0.114B)/255 caus\u00f3 una desviaci\u00f3n m\u00e1xima de 0.0018 en el tensor normalizado, amplificada a 0.3955 en el logit de Disgust por sensibilidad de la red en el clasificador hist\u00f3rico."
+    },
+    "final_model": {
+      "model_path": "models/final/best_model_trial21_seed42.onnx",
+      "max_logit_diff": 0.0809,
+      "disgust_logit_diff": 0.0618,
+      "reproduced": true
+    }
+  },
+  "latency_386_audit": {
+    "value_tested": "3.86 ms",
+    "status": "ORIGEN NO IDENTIFICADO",
+    "explanation": "La cifra de 3.86 ms no figura en ning\u00fan archivo de resultados, benchmark reproducible ni commit hist\u00f3rico del repositorio. Se elimina cualquier explicaci\u00f3n especulativa previa y se clasifica formalmente como ORIGEN NO IDENTIFICADO. La latencia emp\u00edrica oficial en GPU batch=1 con sincronizaci\u00f3n estricta CUDA es 10.44 ms (p95: 12.71 ms)."
+  },
+  "generated_by": "scripts/reproduce_discrepancies.py",
+  "generated_at": "2026-10-15T21:31:29.748890+00:00",
+  "input_hashes": {
+    "models/best_ft_hibrido_v2.onnx": "cdf7753f516db0952b620fefa66d387620702f7345b4a6485d15d4e8fa14fca0"
+  }
+}

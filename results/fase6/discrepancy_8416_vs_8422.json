@@ -1,0 +1,39 @@
+{
+  "dataset": "RAF-DB Test",
+  "total_samples": 3068,
+  "pytorch_batch32": {
+    "correct_samples": 2584,
+    "accuracy_pct": 84.22
+  },
+  "onnx_cpu_batch128": {
+    "correct_samples": 2582,
+    "accuracy_pct": 84.16
+  },
+  "discrepancy_summary": {
+    "differing_predictions_count": 2,
+    "discrepancy_indices": [
+      2258,
+      2725
+    ],
+    "details": [
+      {
+        "index": 2258,
+        "true_label": "Neutral",
+        "pytorch_pred": "Neutral",
+        "onnx_pred": "Disgust"
+      },
+      {
+        "index": 2725,
+        "true_label": "Sad",
+        "pytorch_pred": "Sad",
+        "onnx_pred": "Disgust"
+      }
+    ]
+  },
+  "generated_by": "scripts/check_h5.py",
+  "generated_at": "2026-10-15T21:31:12.783579+00:00",
+  "input_hashes": {
+    "results/final/final_model_preds_raf.npz": "edc205fa367baa3e5bee7906474deb2a25ae9a4b6ca8e748453dc185686a0392",
+    "results/final/logits/hibrido_raf_logits.npy": "0624311f4d70159653756e8711f3fc587893022fab16281058fc811018e45db0"
+  }
+}

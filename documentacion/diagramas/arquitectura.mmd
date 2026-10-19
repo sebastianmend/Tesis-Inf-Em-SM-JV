@@ -1,0 +1,56 @@
+```mermaid
+graph TB
+    subgraph CLIENTE_EDGE ["DISPOSITIVO DEL USUARIO (EDGE / NAVEGADOR WEB)"]
+        direction TB
+        CAM["Cámara Web / Micrófono"]
+        DOM["Frontend UI (Jinja2 HTML5 / CSS3 / ES6)"]
+        
+        subgraph PIPELINE_LOCAL ["Pipeline Biométrico Local (Estrictamente Privado)"]
+            MP["MediaPipe FaceLandmarker WASM/WebGL"]
+            CANVAS["Canvas 2D: Crop 224x224 & Normalización"]
+            ORT["ONNX Runtime Web (WASM Provider)"]
+            MODEL["best_ft_hibrido_v2.onnx (60.6 MB)"]
+            BIO_LOG["Memoria de Sesión: biometricLog"]
+        end
+
+        subgraph SPEECH_LOCAL ["Audio Local (Nativo Web API)"]
+            STT["SpeechRecognition API (Voz a Texto)"]
+            TTS["SpeechSynthesis API (Texto a Voz)"]
+        end
+
+        CAM --> DOM
+        DOM --> MP
+        MP --> CANVAS
+        CANVAS --> ORT
+        MODEL -.-> ORT
+        ORT --> BIO_LOG
+        DOM --> STT
+        TTS --> DOM
+    end
+
+    subgraph FRONTERA_PRIVACIDAD ["FRONTERA DE PRIVACIDAD CRÍTICA"]
+        direction LR
+        RESTRICTION["PROHIBIDO: Imágenes, Video y Audio crudo NUNCA salen del navegador.<br/>PERMITIDO: Únicamente cadenas de texto, etiquetas discretas y métricas agregadas."]
+    end
+
+    subgraph SERVIDOR_BACKEND ["SERVIDOR BACKEND (FASTAPI / LOCALHOST / CLOUD)"]
+        API["FastAPI App (app.py)"]
+        CHAT_EP["/api/chat (Proxy Seguro API Key)"]
+        EVAL_EP["/api/evaluate (Reporte Final)"]
+        API --- CHAT_EP
+        API --- EVAL_EP
+    end
+
+    subgraph SERVICIO_LLM ["SERVICIO EXTERNO LLM"]
+        GEMINI["Google Gemini 3.5 Flash API"]
+    end
+
+    DOM -->|POST: Mensaje Texto, Emoción Discreta, Gaze| CHAT_EP
+    DOM -->|POST: Transcripción Completa, Resumen % Emociones| EVAL_EP
+    CHAT_EP -->|Prompt de Reclutador Adaptativo| GEMINI
+    EVAL_EP -->|Prompt de Evaluación Psicolaboral| GEMINI
+    GEMINI -->|Respuesta Texto| CHAT_EP
+    GEMINI -->|Reporte HTML| EVAL_EP
+    CHAT_EP -->|JSON Respuesta| DOM
+    EVAL_EP -->|JSON Reporte| DOM
+```

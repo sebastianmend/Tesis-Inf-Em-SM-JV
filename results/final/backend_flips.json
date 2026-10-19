@@ -1,0 +1,125 @@
+{
+  "generated_by": "scripts/generate_backend_flips.py",
+  "generated_at": "2026-10-18T01:51:57.283138+00:00",
+  "input_hashes": {
+    "results/final/final_model_preds_raf.npz": "edc205fa367baa3e5bee7906474deb2a25ae9a4b6ca8e748453dc185686a0392",
+    "results/final/final_model_preds_fer.npz": "4cc9a854ba0748ecdf1f36c296b06fcb54859d22aa1f48e48070af21b76f939b",
+    "results/final/logits/hibrido_raf_logits.npy": "0624311f4d70159653756e8711f3fc587893022fab16281058fc811018e45db0",
+    "results/final/logits/hibrido_fer_logits.npy": "59a90e96d8d5955228f8aafe84a41a98f81032d13f39ffd5acf6466f609c5df4"
+  },
+  "backends": {
+    "pytorch": "PyTorch GPU TF32",
+    "onnx": "ONNX Runtime CPU FP32"
+  },
+  "raf_test": {
+    "total_samples": 3068,
+    "pytorch_hits": 2584,
+    "pytorch_accuracy_pct": 84.2243,
+    "onnx_hits": 2582,
+    "onnx_accuracy_pct": 84.1591,
+    "total_discrepancies": 2,
+    "flips": [
+      {
+        "index": 2258,
+        "true_class_id": 4,
+        "true_class_name": "Neutral",
+        "pred_pytorch_id": 4,
+        "pred_pytorch_name": "Neutral",
+        "pred_onnx_id": 1,
+        "pred_onnx_name": "Disgust",
+        "onnx_top2_margin": 0.002728,
+        "pt_correct": true,
+        "onnx_correct": false,
+        "flip_type": "accuracy_flip_pt_correct_onnx_wrong"
+      },
+      {
+        "index": 2725,
+        "true_class_id": 5,
+        "true_class_name": "Sad",
+        "pred_pytorch_id": 5,
+        "pred_pytorch_name": "Sad",
+        "pred_onnx_id": 1,
+        "pred_onnx_name": "Disgust",
+        "onnx_top2_margin": 0.000803,
+        "pt_correct": true,
+        "onnx_correct": false,
+        "flip_type": "accuracy_flip_pt_correct_onnx_wrong"
+      }
+    ]
+  },
+  "fer_test": {
+    "total_samples": 7178,
+    "pytorch_hits": 3487,
+    "pytorch_accuracy_pct": 48.579,
+    "onnx_hits": 3486,
+    "onnx_accuracy_pct": 48.5651,
+    "total_discrepancies": 5,
+    "flips": [
+      {
+        "index": 219,
+        "true_class_id": 0,
+        "true_class_name": "Angry",
+        "pred_pytorch_id": 0,
+        "pred_pytorch_name": "Angry",
+        "pred_onnx_id": 4,
+        "pred_onnx_name": "Neutral",
+        "onnx_top2_margin": 0.000127,
+        "pt_correct": true,
+        "onnx_correct": false,
+        "flip_type": "accuracy_flip_pt_correct_onnx_wrong"
+      },
+      {
+        "index": 355,
+        "true_class_id": 0,
+        "true_class_name": "Angry",
+        "pred_pytorch_id": 5,
+        "pred_pytorch_name": "Sad",
+        "pred_onnx_id": 4,
+        "pred_onnx_name": "Neutral",
+        "onnx_top2_margin": 0.00552,
+        "pt_correct": false,
+        "onnx_correct": false,
+        "flip_type": "joint_error_divergent_prediction"
+      },
+      {
+        "index": 1650,
+        "true_class_id": 2,
+        "true_class_name": "Fear",
+        "pred_pytorch_id": 6,
+        "pred_pytorch_name": "Surprise",
+        "pred_onnx_id": 3,
+        "pred_onnx_name": "Happy",
+        "onnx_top2_margin": 0.008309,
+        "pt_correct": false,
+        "onnx_correct": false,
+        "flip_type": "joint_error_divergent_prediction"
+      },
+      {
+        "index": 2452,
+        "true_class_id": 3,
+        "true_class_name": "Happy",
+        "pred_pytorch_id": 5,
+        "pred_pytorch_name": "Sad",
+        "pred_onnx_id": 1,
+        "pred_onnx_name": "Disgust",
+        "onnx_top2_margin": 0.000693,
+        "pt_correct": false,
+        "onnx_correct": false,
+        "flip_type": "joint_error_divergent_prediction"
+      },
+      {
+        "index": 7110,
+        "true_class_id": 6,
+        "true_class_name": "Surprise",
+        "pred_pytorch_id": 5,
+        "pred_pytorch_name": "Sad",
+        "pred_onnx_id": 0,
+        "pred_onnx_name": "Angry",
+        "onnx_top2_margin": 0.007674,
+        "pt_correct": false,
+        "onnx_correct": false,
+        "flip_type": "joint_error_divergent_prediction"
+      }
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "Hibrido": {
+    "name": "H\u00edbrido (EfficientNet-B0 + Transformer)",
+    "params": 15868275,
+    "epochs_executed": 24,
+    "onnx_size_mb": 60.63,
+    "onnx_latency_cpu_ms": 8.68,
+    "raf_test": {
+      "accuracy": 0.8422425032594524,
+      "f1_macro": 0.7638643393450714,
+      "log_loss": 0.5260481591675792,
+      "ece_15": 0.0362640414686219
+    },
+    "fer_test": {
+      "accuracy": 0.48578991362496515,
+      "f1_macro": 0.3983238552073206,
+      "log_loss": 1.9208912389765136,
+      "ece_15": 0.3099024303055622,
+      "disgust_ratio": 3.3603603603603602,
+      "surprise_ratio": 2.223826714801444
+    }
+  },
+  "PureCNN": {
+    "name": "CNN Pura (EfficientNet-B0)",
+    "params": 4016515,
+    "epochs_executed": 26,
+    "onnx_size_mb": 15.31,
+    "onnx_latency_cpu_ms": 5.298500007484108,
+    "raf_test": {
+      "accuracy": 0.8591916558018253,
+      "f1_macro": 0.7790115960640488,
+      "log_loss": 0.5059609685016181,
+      "ece_15": 0.05539224183725378
+    },
+    "fer_test": {
+      "accuracy": 0.49122318194483144,
+      "f1_macro": 0.3942934313084009,
+      "log_loss": 1.8532931383829334,
+      "ece_15": 0.285995166678626,
+      "disgust_ratio": 4.576576576576577,
+      "surprise_ratio": 2.2551143200962698
+    }
+  },
+  "MobileViT": {
+    "name": "ViT (MobileViT-small)",
+    "params": 4942119,
+    "epochs_executed": 15,
+    "onnx_size_mb": 19.13,
+    "onnx_latency_cpu_ms": 19.209299993235618,
+    "raf_test": {
+      "accuracy": 0.8468057366362451,
+      "f1_macro": 0.7571360170132008,
+      "log_loss": 0.5400720728928218,
+      "ece_15": 0.041336026091004355
+    },
+    "fer_test": {
+      "accuracy": 0.4717191418222346,
+      "f1_macro": 0.38239481585049584,
+      "log_loss": 2.0205059862356096,
+      "ece_15": 0.3354250491010723,
+      "disgust_ratio": 3.828828828828829,
+      "surprise_ratio": 2.269554753309266
+    }
+  },
+  "generated_by": "scripts/reproduce_discrepancies.py",
+  "generated_at": "2026-10-15T21:31:40.100200+00:00",
+  "input_hashes": {}
+}

@@ -1,0 +1,541 @@
+{
+  "backend": "onnx_cpu_fp32",
+  "generated_by": "scripts/generate_confusion_matrices_three_families.py",
+  "generated_at": "2026-10-16T13:49:08.320932+00:00",
+  "input_hashes": {
+    "results/final/final_model_preds_raf.npz": "edc205fa367baa3e5bee7906474deb2a25ae9a4b6ca8e748453dc185686a0392",
+    "results/final/final_model_preds_fer.npz": "4cc9a854ba0748ecdf1f36c296b06fcb54859d22aa1f48e48070af21b76f939b",
+    "results/final/three_families_statistical_comparison.json": "bd8657a28cc5b8224eab80a69e81330231ec273e9240c9fa401e254d74d17fc2"
+  },
+  "metadata": {
+    "description": "Matrices de confusi\u00f3n 7x7 auditadas para las tres familias en RAF y FER",
+    "classes": [
+      "Angry",
+      "Disgust",
+      "Fear",
+      "Happy",
+      "Neutral",
+      "Sad",
+      "Surprise"
+    ],
+    "neutral_class_index": 4,
+    "disgust_class_index": 1,
+    "surprise_class_index": 6,
+    "error_analysis": "En el borrador previo, las tasas de confusi\u00f3n en FER (7.50%, 10.44%, 9.12%) se originaron por un error de c\u00e1lculo donde las cuentas reales de FER (51, 71/63, 58) se dividieron err\u00f3neamente por el soporte de Neutral en RAF (N=680) en lugar de FER (N=1233). Al dividir por 1233, las tasas reales de Neutral->Disgust en FER son: H\u00edbrido: 51/1233 (4.14%); CNN Pura: 63/1233 (5.11%); MobileViT: 58/1233 (4.70%)."
+  },
+  "families": {
+    "Hibrido": {
+      "family_name": "H\u00edbrido (EfficientNet-B0 + Transformer)",
+      "raf_test": {
+        "total_samples": 3068,
+        "neutral_total": 680,
+        "neutral_to_disgust": {
+          "k": 23,
+          "N": 680,
+          "fraction_str": "23/680",
+          "percentage": 3.38,
+          "formatted": "23/680 (3.38%)"
+        },
+        "neutral_to_surprise": {
+          "k": 16,
+          "N": 680,
+          "fraction_str": "16/680",
+          "percentage": 2.35,
+          "formatted": "16/680 (2.35%)"
+        },
+        "confusion_matrix_7x7": [
+          [
+            130,
+            11,
+            2,
+            6,
+            6,
+            4,
+            3
+          ],
+          [
+            11,
+            93,
+            4,
+            9,
+            21,
+            17,
+            5
+          ],
+          [
+            4,
+            4,
+            41,
+            2,
+            4,
+            8,
+            11
+          ],
+          [
+            8,
+            21,
+            3,
+            1083,
+            41,
+            14,
+            15
+          ],
+          [
+            1,
+            23,
+            2,
+            27,
+            564,
+            47,
+            16
+          ],
+          [
+            6,
+            12,
+            7,
+            18,
+            40,
+            393,
+            2
+          ],
+          [
+            7,
+            7,
+            7,
+            3,
+            19,
+            8,
+            278
+          ]
+        ]
+      },
+      "fer_test": {
+        "total_samples": 7178,
+        "neutral_total": 1233,
+        "neutral_to_disgust": {
+          "k": 51,
+          "N": 1233,
+          "fraction_str": "51/1233",
+          "percentage": 4.14,
+          "formatted": "51/1233 (4.14%)",
+          "spurious_previous_rate_div_680": 7.5
+        },
+        "neutral_to_surprise": {
+          "k": 198,
+          "N": 1233,
+          "fraction_str": "198/1233",
+          "percentage": 16.06,
+          "formatted": "198/1233 (16.06%)",
+          "spurious_previous_rate_div_680": 29.12
+        },
+        "confusion_matrix_7x7": [
+          [
+            260,
+            109,
+            22,
+            63,
+            169,
+            122,
+            213
+          ],
+          [
+            16,
+            49,
+            1,
+            11,
+            2,
+            22,
+            10
+          ],
+          [
+            63,
+            72,
+            63,
+            106,
+            197,
+            204,
+            319
+          ],
+          [
+            48,
+            26,
+            15,
+            1352,
+            65,
+            55,
+            213
+          ],
+          [
+            31,
+            51,
+            10,
+            205,
+            622,
+            116,
+            198
+          ],
+          [
+            45,
+            63,
+            20,
+            131,
+            372,
+            431,
+            185
+          ],
+          [
+            10,
+            4,
+            7,
+            60,
+            28,
+            13,
+            709
+          ]
+        ]
+      }
+    },
+    "PureCNN": {
+      "family_name": "CNN Pura (EfficientNet-B0)",
+      "raf_test": {
+        "total_samples": 3068,
+        "neutral_total": 680,
+        "neutral_to_disgust": {
+          "k": 13,
+          "N": 680,
+          "fraction_str": "13/680",
+          "percentage": 1.91,
+          "formatted": "13/680 (1.91%)"
+        },
+        "neutral_to_surprise": {
+          "k": 21,
+          "N": 680,
+          "fraction_str": "21/680",
+          "percentage": 3.09,
+          "formatted": "21/680 (3.09%)"
+        },
+        "confusion_matrix_7x7": [
+          [
+            123,
+            10,
+            4,
+            9,
+            8,
+            3,
+            5
+          ],
+          [
+            13,
+            92,
+            1,
+            11,
+            17,
+            20,
+            6
+          ],
+          [
+            5,
+            1,
+            38,
+            3,
+            3,
+            12,
+            12
+          ],
+          [
+            4,
+            6,
+            0,
+            1111,
+            46,
+            9,
+            9
+          ],
+          [
+            3,
+            13,
+            1,
+            12,
+            593,
+            37,
+            21
+          ],
+          [
+            3,
+            10,
+            2,
+            17,
+            44,
+            396,
+            6
+          ],
+          [
+            7,
+            6,
+            4,
+            5,
+            19,
+            5,
+            283
+          ]
+        ]
+      },
+      "fer_test": {
+        "total_samples": 7178,
+        "neutral_total": 1233,
+        "neutral_to_disgust": {
+          "k": 63,
+          "N": 1233,
+          "fraction_str": "63/1233",
+          "percentage": 5.11,
+          "formatted": "63/1233 (5.11%)",
+          "spurious_previous_rate_div_680": 9.26
+        },
+        "neutral_to_surprise": {
+          "k": 210,
+          "N": 1233,
+          "fraction_str": "210/1233",
+          "percentage": 17.03,
+          "formatted": "210/1233 (17.03%)",
+          "spurious_previous_rate_div_680": 30.88
+        },
+        "confusion_matrix_7x7": [
+          [
+            224,
+            173,
+            28,
+            54,
+            153,
+            105,
+            221
+          ],
+          [
+            11,
+            48,
+            2,
+            13,
+            5,
+            19,
+            13
+          ],
+          [
+            46,
+            74,
+            53,
+            96,
+            205,
+            213,
+            337
+          ],
+          [
+            27,
+            50,
+            11,
+            1398,
+            63,
+            38,
+            187
+          ],
+          [
+            11,
+            63,
+            10,
+            186,
+            622,
+            131,
+            210
+          ],
+          [
+            27,
+            96,
+            16,
+            108,
+            367,
+            454,
+            179
+          ],
+          [
+            5,
+            4,
+            6,
+            53,
+            19,
+            17,
+            727
+          ]
+        ]
+      }
+    },
+    "MobileViT": {
+      "family_name": "ViT (MobileViT-small)",
+      "raf_test": {
+        "total_samples": 3068,
+        "neutral_total": 680,
+        "neutral_to_disgust": {
+          "k": 15,
+          "N": 680,
+          "fraction_str": "15/680",
+          "percentage": 2.21,
+          "formatted": "15/680 (2.21%)"
+        },
+        "neutral_to_surprise": {
+          "k": 23,
+          "N": 680,
+          "fraction_str": "23/680",
+          "percentage": 3.38,
+          "formatted": "23/680 (3.38%)"
+        },
+        "confusion_matrix_7x7": [
+          [
+            114,
+            10,
+            5,
+            14,
+            12,
+            2,
+            5
+          ],
+          [
+            9,
+            75,
+            3,
+            12,
+            30,
+            22,
+            9
+          ],
+          [
+            3,
+            0,
+            44,
+            5,
+            2,
+            7,
+            13
+          ],
+          [
+            2,
+            6,
+            5,
+            1126,
+            28,
+            8,
+            10
+          ],
+          [
+            3,
+            15,
+            1,
+            28,
+            582,
+            28,
+            23
+          ],
+          [
+            1,
+            14,
+            6,
+            22,
+            52,
+            373,
+            10
+          ],
+          [
+            6,
+            1,
+            9,
+            5,
+            21,
+            4,
+            283
+          ]
+        ]
+      },
+      "fer_test": {
+        "total_samples": 7178,
+        "neutral_total": 1233,
+        "neutral_to_disgust": {
+          "k": 58,
+          "N": 1233,
+          "fraction_str": "58/1233",
+          "percentage": 4.7,
+          "formatted": "58/1233 (4.70%)",
+          "spurious_previous_rate_div_680": 8.53
+        },
+        "neutral_to_surprise": {
+          "k": 187,
+          "N": 1233,
+          "fraction_str": "187/1233",
+          "percentage": 15.17,
+          "formatted": "187/1233 (15.17%)",
+          "spurious_previous_rate_div_680": 27.5
+        },
+        "confusion_matrix_7x7": [
+          [
+            207,
+            129,
+            44,
+            79,
+            169,
+            96,
+            234
+          ],
+          [
+            12,
+            48,
+            5,
+            13,
+            7,
+            16,
+            10
+          ],
+          [
+            46,
+            61,
+            90,
+            131,
+            212,
+            163,
+            321
+          ],
+          [
+            37,
+            42,
+            31,
+            1368,
+            58,
+            24,
+            214
+          ],
+          [
+            16,
+            58,
+            17,
+            239,
+            624,
+            92,
+            187
+          ],
+          [
+            24,
+            85,
+            35,
+            148,
+            407,
+            339,
+            209
+          ],
+          [
+            5,
+            2,
+            18,
+            53,
+            26,
+            17,
+            710
+          ]
+        ]
+      }
+    }
+  }
+}

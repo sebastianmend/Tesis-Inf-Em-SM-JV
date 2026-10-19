@@ -1,0 +1,395 @@
+
+
+================================================================================
+EVIDENCIA OFICIAL COMPLETA — RONDA K (PURGAR, ROTULAR, VERIFICAR)
+Generado automáticamente por scripts/generate_round_k_evidence.py
+================================================================================
+
+### K1: Purga Global y Reconciliación de Datos
+--- Comando: Grep de los 20 Tokens de Purga (Excluyendo venv, .git, backup/) ---
+Token '74.22': 2 ocurrencia(s)
+  results/round_J0_answers.txt:217: rc['empirical_range_29_str'] = "[64.21%, 74.22%]"
+  results/round_J1_evidence.txt:10: Grep de verificaci�n: CERO ocurrencias de los tokens [0.6854, 0.0245, 0.7422, 74.22, 3.65]
+Token '68.54': 2 ocurrencia(s)
+  results/fase6/occlusion_raw.json:485: "accuracy_pct": 68.5463,
+  results/fase6/occlusion_raw.json:1485: "accuracy_pct": 68.5463,
+Token '2.45%': 0 ocurrencia(s)
+Token '0.7422': 4 ocurrencia(s)
+  results/round_J0_answers.txt:216: rc['accuracy_max_29'] = 0.7422
+  results/round_J0_answers.txt:229: - Las cifras para n=29 (media=0.6854, std=0.0245, max=0.7422, z=3.65) NO se extrajeron de 
+  results/round_J1_evidence.txt:10: Grep de verificaci�n: CERO ocurrencias de los tokens [0.6854, 0.0245, 0.7422, 74.22, 3.65]
+  results/cv/test_metrics/cv_test_summary.json:2134: "precision": 0.7422077922077922,
+Token '0.6854': 5 ocurrencia(s)
+  results/round_J0_answers.txt:214: rc['accuracy_mean_29'] = 0.6854
+  results/round_J0_answers.txt:229: - Las cifras para n=29 (media=0.6854, std=0.0245, max=0.7422, z=3.65) NO se extrajeron de 
+  results/round_J1_evidence.txt:10: Grep de verificaci�n: CERO ocurrencias de los tokens [0.6854, 0.0245, 0.7422, 74.22, 3.65]
+  results/fase6/occlusion_raw.json:484: "accuracy": 0.6854628422425033,
+  results/fase6/occlusion_raw.json:1484: "accuracy": 0.6854628422425033,
+Token '0.0245': 3 ocurrencia(s)
+  results/round_J0_answers.txt:215: rc['accuracy_std_29'] = 0.0245
+  results/round_J0_answers.txt:229: - Las cifras para n=29 (media=0.6854, std=0.0245, max=0.7422, z=3.65) NO se extrajeron de 
+  results/round_J1_evidence.txt:10: Grep de verificaci�n: CERO ocurrencias de los tokens [0.6854, 0.0245, 0.7422, 74.22, 3.65]
+Token 'y=0': 8 ocurrencia(s)
+  reports/fase6.md:29: - **Barrido Exhaustivo de 150 Posiciones ($y=0..149$):** Exactitud Media = **69.48% � 2.57
+  results/round_I_evidence.txt:1840: +    b.add(f"- **Barrido Exhaustivo de {swp_n} Posiciones ($y=0..{swp_max_y}$):** Exactitu
+  results/round_J1_evidence.txt:92: La menci�n informal previa de 'y=0' se debi� a interpretar dicho empate como coincidencia 
+  results/final/archive_v0_variant/README.md:3: Este directorio contiene los artefactos de la corrida preliminar del Modelo Final (dropout
+  results/final/archive_v0_variant/README.md:6: El modelo oficial definitivo es el reentrenado bajo la receta exacta de Trial 21 (dropout=
+Token '74.67': 1 ocurrencia(s)
+  results/round_J1_evidence.txt:98: 2. En Ronda H, se formaliz� el protocolo can�nico con bandas horizontales de ancho complet
+Token '68.79': 2 ocurrencia(s)
+  results/round_J1_evidence.txt:97: Dicho experimento preliminar arroj� una exactitud promedio de 65.77% � 2.18% (y 68.79% � 5
+  scratch/last_user_prompt.txt:32: e) H6: �se regener� occlusion_controlled_audit.json en H? Da hash y mtime antes y despu�s 
+Token '27.62%': 0 ocurrencia(s)
+Token '90.74': 1 ocurrencia(s)
+  scratch/last_user_prompt.txt:32: e) H6: �se regener� occlusion_controlled_audit.json en H? Da hash y mtime antes y despu�s 
+Token 'e8eb190d': 1 ocurrencia(s)
+  scratch/last_user_prompt.txt:34: f) H8: `Get-Content results/tables/edge_onnx_benchmark_master.csv -TotalCount 3`; explica 
+Token '622ff445': 1 ocurrencia(s)
+  results/round_J1_evidence.txt:354: | Ronda E/F | 63,576,013 | 622ff445fa8a25c345ebaf2ebbc69f52f36f6d0f666f8531061aa013142fe9e
+Token '0.0637': 8 ocurrencia(s)
+  reports/fase4.md:40: | ROC-AUC Macro | 0.7379 | 0.7830 | +0.0451 | [+0.0265, +0.0637] | 10.104 | 6.736 | 0.0025
+  results/reports_manifest.json:3108: "target_str": "+0.0637",
+  results/round_I_evidence.txt:203: --- Comando: git grep -n 0.0637 ---
+  scratch/last_user_prompt.txt:24: a) H1: repr() de la fila T21 de trials.csv; hyperparameters de final_model_metrics.json; l
+  scratch/test_number_coverage.py:58: '+0.0265', '+0.0637', '-0.0844', '+0.2135', '-0.0110', '+0.0723', '-0.0067', '+0.0560',
+Token 'n=20': 3 ocurrencia(s)
+  scratch/analyze_e1.py:9: # What if n=20?
+  scratch/analyze_e1.py:30: # What if n=20? In earlier round (e.g. Round E/F or early G), how many trials were there?
+  scratch/last_user_prompt.txt:32: e) H6: �se regener� occlusion_controlled_audit.json en H? Da hash y mtime antes y despu�s 
+Token '79.99': 3 ocurrencia(s)
+  reports/fase3.md:57: | 19 | 0.7189 | 79.99% | 80.73% | 1.79e-04 | 2.22e-04 | 0.0097 | 0.3201 | class_balanced |
+  results/reports_manifest.json:963: "target_str": "79.99%",
+  scratch/last_user_prompt.txt:14: I1 Top-5 de la Fase 3. En la ronda G, pandas imprimi� desde trials.csv: T22 lr_backbone 0.
+Token '44.97': 0 ocurrencia(s)
+Token 'ResNet': 0 ocurrencia(s)
+Token '11,234,439': 0 ocurrencia(s)
+Token '72.2': 6 ocurrencia(s)
+  extracted_metrics.txt:25: [RAM CHECKPOINT � Fase 0.5] CPU: 2636.63 MB / 2048 MB  | VRAM: 16.25 MB (Max: 372.26 MB) �
+  extracted_metrics.txt:26: [RAM CHECKPOINT � Fase 1 - Data Augmentation] CPU: 2637.39 MB / 2048 MB  | VRAM: 16.25 MB 
+  final_verification_metrics.txt:5: [RAM CHECKPOINT � Fase 0.5] CPU: 739.72 MB / 2048 MB  | VRAM: 16.25 MB (Max: 372.26 MB) � 
+  final_verification_metrics.txt:6: [RAM CHECKPOINT � Fase 1 - Data Augmentation] CPU: 741.21 MB / 2048 MB  | VRAM: 16.25 MB (
+  verification_metrics.txt:5: [RAM CHECKPOINT � Fase 0.5] CPU: 1583.73 MB / 2048 MB  | VRAM: 16.25 MB (Max: 372.26 MB) �
+
+--- Comando: K1.b - balanced_accuracy RAF y greps de 0.7645 y 0.0637 ---
+final_model_metrics.json test_raf_metrics.balanced_accuracy: 0.7645474540412858
+
+
+
+--- Comando: K1.c - Spearman w_surprise vs F1 y vs Val Acc (n=18 COMPLETE) ---
+Total trials COMPLETE: 18
+Spearman F1 vs w_surprise:     r_s = 0.307629, p = 2.142930e-01
+Spearman Val Acc vs w_surprise: r_s = 0.336827, p = 1.716934e-01
+
+--- Comando: K1.d - Landmarks detection_rate y % en tercio medio ---
+Rostros detectados: 216 / 782 (27.6215%)
+Landmarks oculares en tercio medio: 76.25%
+
+--- Comando: K1.e - Instanciación de las 3 Familias con Congelamiento Etapa A ---
+PureCNN:   Total = 4,016,515 | Entrenables Etapa A = 8,967 | Entrada = 224x224
+Hibrido:   Total = 15,889,283 | Entrenables Etapa A = 11,881,735 | Entrada = 224x224
+MobileViT: Total = 4,942,119 | Entrenables Etapa A = 4,942,119 | Entrada = 256x256
+
+--- Comando: K1.f - Verificación de CHANGELOG §10, §6 y Status de MobileViT_RoundG_RGB ---
+MobileViT_RoundG_RGB status: descartada
+CHANGELOG L59:   * **MobileViT Can�nico (Grayscale 256x256):** RAF-DB Test 84.65% (F1 0.7569) | FER-2013 Test 47.17% (F1 0.3824).
+CHANGELOG L60:   * **MobileViT Ronda G (RGB directo sin Grayscale):** RAF-DB Test 80.90% (F1 0.6987).
+CHANGELOG L62:   En Ronda G se evalu� accidentalmente MobileViT sin aplicar la conversi�n a escala de grises de 3 canales con la que fue entrenado, provocando una ca�da de exactitud de 84.65% a 80.90%. La evaluaci�n can�nica restituye la transformaci�n id�ntica al entrenamiento.
+CHANGELOG L148: - **Discrepancia Previa en Ronda G:** La evaluaci�n preliminar de MobileViT arroj� una exactitud de **80.90%** en RAF-DB Test y F1-Macro de **0.6987**.
+CHANGELOG L150: - **Resoluci�n Oficial:** Se marca formalmente la entrada `MobileViT_RoundG_RGB` como **descartada** en `results/final/three_families_statistical_comparison.json`. Las cifras oficiales de MobileViT bajo preprocesado can�nico con escala de grises son: RAF Acc = **84.65%**, FER Acc = **47.17%**, F1-Macro RAF = **0.7712**, F1-Macro FER = **0.3831**.
+
+### K2: Backend Grounding desde Datos y Verificación de Consistencia
+--- Comando: Lectura del campo backend en JSON/CSV generadores ---
+final_model_metrics.json backend: pytorch_gpu_tf32
+statistical_tests raf_test backend: pytorch_gpu_tf32
+statistical_tests onnx_raf_test backend: onnx_cpu_fp32
+e3_logit_adjustment_results.json backend: pytorch_gpu_tf32
+three_families Hibrido backend: onnx_cpu_fp32
+occlusion_raw.json backend: pytorch_gpu_fp32
+prob_metrics_master backends �nicos: ['pytorch_gpu_tf32', 'onnx_cpu_fp32']
+
+--- Comando: Prueba de Sabotaje 11 (Incompatibilidad de Backend en Cabecera) ---
+================================================================================
+VERIFICADOR DE CONSISTENCIA NUM�RICA Y COBERTURA EN DISCO v6
+Modo: SABOTAJE 11
+================================================================================
+
+================================================================================
+LISTA BLANCA COMPLETA DE TOKENS NUM�RICOS (v6 - AUDITOR�A ESTRICTA)
+Total de tokens permitidos fuera de celdas de tabla: 44
+================================================================================
+Token        | Motivo / Justificaci�n T�cnica
+--------------------------------------------------------------------------------
+1            | Numeraci�n de secci�n de primer nivel �1
+2            | Numeraci�n de secci�n de primer nivel �2
+3            | Numeraci�n de secci�n de primer nivel �3
+4            | Numeraci�n de secci�n de primer nivel �4
+5            | Numeraci�n de secci�n de primer nivel �5
+6            | Numeraci�n de secci�n de primer nivel �6
+7            | Numeraci�n de secci�n de primer nivel �7
+1.1          | Subsecci�n jer�rquica �1.1
+1.2          | Subsecci�n jer�rquica �1.2
+1.3          | Subsecci�n jer�rquica �1.3
+2.1          | Subsecci�n jer�rquica �2.1
+2.2          | Subsecci�n jer�rquica �2.2
+2.3          | Subsecci�n jer�rquica �2.3
+3.1          | Subsecci�n jer�rquica �3.1
+3.2          | Subsecci�n jer�rquica �3.2
+3.3          | Subsecci�n jer�rquica �3.3
+5.1          | Subsecci�n jer�rquica �5.1
+5.2          | Subsecci�n jer�rquica �5.2
+5.3          | Subsecci�n jer�rquica �5.3
+2013         | Identificador oficial del conjunto de datos FER-2013
+2026         | A�o oficial de titulaci�n y auditor�a experimental
+0.05         | Nivel de significancia alfa global declarado (alpha=0.05)
+1000         | N�mero de remuestreos bootstrap declarado (B=1000)
+16           | N�mero de hip�tesis en familia por dataset para correcci�n de Holm (m=16)
+32           | N�mero de contrastes en familia global combinada de Holm (m=32)
+95%          | Nivel de confianza declarado para intervalos bootstrap y Nadeau-Bengio (IC 95%)
+95           | Nivel de confianza entero declarado para intervalos bootstrap
+2.776445     | Valor cr�tico t de Student con 4 grados de libertad para IC 95% Nadeau-Bengio
+4            | Grados de libertad (K-1=4) de validaci�n cruzada de 5 folds
+0            | Valor nulo de referencia para contraste de hip�tesis (z > 0 y cruce de cero en IC)
+0.075        | P-valor corregido Holm de referencia en familia global m=32 (p_Holm ~ 0.075)
+80           | Proporci�n de entrenamiento en partici�n can�nica (split 80/20)
+20           | Proporci�n de validaci�n en partici�n can�nica (split 80/20)
+42           | Semilla determinista can�nica para particiones, entrenamiento y reproducibilidad
+1            | Semilla determinista secundaria para r�plica de ruido del campe�n
+2            | Semilla determinista terciaria para r�plica de ruido del campe�n
+466          | N�mero de l�nea de c�digo de templates/index.html analizada
+255.0        | Divisor de normalizaci�n en escala flotante de templates/index.html
+0.299        | Coeficiente ITU-R BT.601 canal R para escala de grises
+0.587        | Coeficiente ITU-R BT.601 canal G para escala de grises
+0.114        | Coeficiente ITU-R BT.601 canal B para escala de grises
+21           | Identificador num�rico del ensayo �ptimo Trial 21 seleccionado en Optuna
+15           | N�mero de bins est�ndar para c�lculo de Expected Calibration Error (ECE-15)
+601          | Recomendaci�n UIT-R BT.601 para coeficientes de luminancia de escala de grises
+================================================================================
+
+Manifiesto cargado: 996 interpolaciones registradas.
+[PROCEDENCIA NO VERIFICADA] 3 advertencia(s) de inputs no coincidentes:
+  * archivo results/final/three_families_statistical_comparison.json referencia input inexistente: model_Hibrido_sha256 (procedencia no verificada)
+  * archivo results/final/three_families_statistical_comparison.json referencia input inexistente: model_PureCNN_sha256 (procedencia no verificada)
+  * archivo results/final/three_families_statistical_comparison.json referencia input inexistente: model_MobileViT_sha256 (procedencia no verificada)
+[VERIFICACI�N R13] Todos los archivos JSON referenciados contienen campos R13 generados por scripts.
+  [SABOTAJE MODO 11] Sustituciones realizadas: 1 ocurrencia(s) de 'Inferencia ONNX CPU FP32' reemplazadas en reports/fase4.md.
+
+REPORTE DE COBERTURA NUM�RICA POR .MD (VERIFICADOR v6):
+Archivo                              | Total  | Manifiesto (%)  | Lista Blanca (%)   | SIN VERIFICAR 
+------------------------------------------------------------------------------------------------
+reports/fase3.md                     | 163    | 149   ( 91.4%) | 14    (  8.6%)   | 0             
+reports/fase4.md                     | 406    | 369   ( 90.9%) | 37    (  9.1%)   | 0             
+reports/fase5.md                     | 197    | 176   ( 89.3%) | 21    ( 10.7%)   | 0             
+reports/fase6.md                     | 131    | 122   ( 93.1%) | 9     (  6.9%)   | 0             
+reports/resumen_ejecutivo.md         | 116    | 100   ( 86.2%) | 16    ( 13.8%)   | 0             
+reports/informe_final_consolidado.md | 226    | 197   ( 87.2%) | 29    ( 12.8%)   | 0             
+------------------------------------------------------------------------------------------------
+TOTAL                                | 1239   | 1113  ( 89.8%) | 126   ( 10.2%)   | 0             
+
+RESULTADO FINAL:
+[FALLO] Se detectaron 14 discrepancias o anomal�as:
+  - cabecera '## 2. Comparaci�n Inferencial del Modelo Final vs Campe�n Hist�rico (Inferencia PyTorch CPU FP32)' indica backend 'PyTorch CPU FP32' que contradice el backend de origen 'ONNX CPU FP32' (results/final/final_model_statistical_tests.json:onnx_raf_test.accuracy.point) para l�nea 57 de reports/fase4.md
+  - cabecera '## 2. Comparaci�n Inferencial del Modelo Final vs Campe�n Hist�rico (Inferencia PyTorch CPU FP32)' indica backend 'PyTorch CPU FP32' que contradice el backend de origen 'ONNX CPU FP32' (results/final/final_model_statistical_tests.json:onnx_raf_test.accuracy.ci_low) para l�nea 57 de reports/fase4.md
+  - cabecera '## 2. Comparaci�n Inferencial del Modelo Final vs Campe�n Hist�rico (Inferencia PyTorch CPU FP32)' indica backend 'PyTorch CPU FP32' que contradice el backend de origen 'ONNX CPU FP32' (results/final/final_model_statistical_tests.json:onnx_raf_test.accuracy.ci_high) para l�nea 57 de reports/fase4.md
+  - cabecera '## 2. Comparaci�n Inferencial del Modelo Final vs Campe�n Hist�rico (Inferencia PyTorch CPU FP32)' indica backend 'PyTorch CPU FP32' que contradice el backend de origen 'ONNX CPU FP32' (results/final/final_model_statistical_tests.json:onnx_raf_test.mcnemar.b) para l�nea 57 de reports/fase4.md
+  - cabecera '## 2. Comparaci�n Inferencial del Modelo Final vs Campe�n Hist�rico (Inferencia PyTorch CPU FP32)' indica backend 'PyTorch CPU FP32' que contradice el backend de origen 'ONNX CPU FP32' (results/final/final_model_statistical_tests.json:onnx_raf_test.mcnemar.c) para l�nea 57 de reports/fase4.md
+  - cabecera '## 2. Comparaci�n Inferencial del Modelo Final vs Campe�n Hist�rico (Inferencia PyTorch CPU FP32)' indica backend 'PyTorch CPU FP32' que contradice el backend de origen 'ONNX CPU FP32' (results/final/final_model_statistical_tests.json:onnx_raf_test.mcnemar.chi2) para l�nea 57 de reports/fase4.md
+  - cabecera '## 2. Comparaci�n Inferencial del Modelo Final vs Campe�n Hist�rico (Inferencia PyTorch CPU FP32)' indica backend 'PyTorch CPU FP32' que contradice el backend de origen 'ONNX CPU FP32' (results/final/final_model_statistical_tests.json:onnx_raf_test.mcnemar.p_value_str) para l�nea 57 de reports/fase4.md
+  - cabecera '## 2. Comparaci�n Inferencial del Modelo Final vs Campe�n Hist�rico (Inferencia PyTorch CPU FP32)' indica backend 'PyTorch CPU FP32' que contradice el backend de origen 'ONNX CPU FP32' (results/final/final_model_statistical_tests.json:onnx_fer_test.accuracy.point) para l�nea 58 de reports/fase4.md
+  - cabecera '## 2. Comparaci�n Inferencial del Modelo Final vs Campe�n Hist�rico (Inferencia PyTorch CPU FP32)' indica backend 'PyTorch CPU FP32' que contradice el backend de origen 'ONNX CPU FP32' (results/final/final_model_statistical_tests.json:onnx_fer_test.accuracy.ci_low) para l�nea 58 de reports/fase4.md
+  - cabecera '## 2. Comparaci�n Inferencial del Modelo Final vs Campe�n Hist�rico (Inferencia PyTorch CPU FP32)' indica backend 'PyTorch CPU FP32' que contradice el backend de origen 'ONNX CPU FP32' (results/final/final_model_statistical_tests.json:onnx_fer_test.accuracy.ci_high) para l�nea 58 de reports/fase4.md
+  - cabecera '## 2. Comparaci�n Inferencial del Modelo Final vs Campe�n Hist�rico (Inferencia PyTorch CPU FP32)' indica backend 'PyTorch CPU FP32' que contradice el backend de origen 'ONNX CPU FP32' (results/final/final_model_statistical_tests.json:onnx_fer_test.mcnemar.b) para l�nea 58 de reports/fase4.md
+  - cabecera '## 2. Comparaci�n Inferencial del Modelo Final vs Campe�n Hist�rico (Inferencia PyTorch CPU FP32)' indica backend 'PyTorch CPU FP32' que contradice el backend de origen 'ONNX CPU FP32' (results/final/final_model_statistical_tests.json:onnx_fer_test.mcnemar.c) para l�nea 58 de reports/fase4.md
+  - cabecera '## 2. Comparaci�n Inferencial del Modelo Final vs Campe�n Hist�rico (Inferencia PyTorch CPU FP32)' indica backend 'PyTorch CPU FP32' que contradice el backend de origen 'ONNX CPU FP32' (results/final/final_model_statistical_tests.json:onnx_fer_test.mcnemar.chi2) para l�nea 58 de reports/fase4.md
+  - cabecera '## 2. Comparaci�n Inferencial del Modelo Final vs Campe�n Hist�rico (Inferencia PyTorch CPU FP32)' indica backend 'PyTorch CPU FP32' que contradice el backend de origen 'ONNX CPU FP32' (results/final/final_model_statistical_tests.json:onnx_fer_test.mcnemar.p_value_str) para l�nea 58 de reports/fase4.md
+
+[PASS PRUEBA DE SABOTAJE 11] Sabotaje detectado por la regla general exitosamente.
+
+--- Comando: Verificación Oficial de Consistencia Completa (Sin Sabotaje) ---
+================================================================================
+VERIFICADOR DE CONSISTENCIA NUM�RICA Y COBERTURA EN DISCO v6
+Modo: AUDITOR�A EST�NDAR
+================================================================================
+
+================================================================================
+LISTA BLANCA COMPLETA DE TOKENS NUM�RICOS (v6 - AUDITOR�A ESTRICTA)
+Total de tokens permitidos fuera de celdas de tabla: 44
+================================================================================
+Token        | Motivo / Justificaci�n T�cnica
+--------------------------------------------------------------------------------
+1            | Numeraci�n de secci�n de primer nivel �1
+2            | Numeraci�n de secci�n de primer nivel �2
+3            | Numeraci�n de secci�n de primer nivel �3
+4            | Numeraci�n de secci�n de primer nivel �4
+5            | Numeraci�n de secci�n de primer nivel �5
+6            | Numeraci�n de secci�n de primer nivel �6
+7            | Numeraci�n de secci�n de primer nivel �7
+1.1          | Subsecci�n jer�rquica �1.1
+1.2          | Subsecci�n jer�rquica �1.2
+1.3          | Subsecci�n jer�rquica �1.3
+2.1          | Subsecci�n jer�rquica �2.1
+2.2          | Subsecci�n jer�rquica �2.2
+2.3          | Subsecci�n jer�rquica �2.3
+3.1          | Subsecci�n jer�rquica �3.1
+3.2          | Subsecci�n jer�rquica �3.2
+3.3          | Subsecci�n jer�rquica �3.3
+5.1          | Subsecci�n jer�rquica �5.1
+5.2          | Subsecci�n jer�rquica �5.2
+5.3          | Subsecci�n jer�rquica �5.3
+2013         | Identificador oficial del conjunto de datos FER-2013
+2026         | A�o oficial de titulaci�n y auditor�a experimental
+0.05         | Nivel de significancia alfa global declarado (alpha=0.05)
+1000         | N�mero de remuestreos bootstrap declarado (B=1000)
+16           | N�mero de hip�tesis en familia por dataset para correcci�n de Holm (m=16)
+32           | N�mero de contrastes en familia global combinada de Holm (m=32)
+95%          | Nivel de confianza declarado para intervalos bootstrap y Nadeau-Bengio (IC 95%)
+95           | Nivel de confianza entero declarado para intervalos bootstrap
+2.776445     | Valor cr�tico t de Student con 4 grados de libertad para IC 95% Nadeau-Bengio
+4            | Grados de libertad (K-1=4) de validaci�n cruzada de 5 folds
+0            | Valor nulo de referencia para contraste de hip�tesis (z > 0 y cruce de cero en IC)
+0.075        | P-valor corregido Holm de referencia en familia global m=32 (p_Holm ~ 0.075)
+80           | Proporci�n de entrenamiento en partici�n can�nica (split 80/20)
+20           | Proporci�n de validaci�n en partici�n can�nica (split 80/20)
+42           | Semilla determinista can�nica para particiones, entrenamiento y reproducibilidad
+1            | Semilla determinista secundaria para r�plica de ruido del campe�n
+2            | Semilla determinista terciaria para r�plica de ruido del campe�n
+466          | N�mero de l�nea de c�digo de templates/index.html analizada
+255.0        | Divisor de normalizaci�n en escala flotante de templates/index.html
+0.299        | Coeficiente ITU-R BT.601 canal R para escala de grises
+0.587        | Coeficiente ITU-R BT.601 canal G para escala de grises
+0.114        | Coeficiente ITU-R BT.601 canal B para escala de grises
+21           | Identificador num�rico del ensayo �ptimo Trial 21 seleccionado en Optuna
+15           | N�mero de bins est�ndar para c�lculo de Expected Calibration Error (ECE-15)
+601          | Recomendaci�n UIT-R BT.601 para coeficientes de luminancia de escala de grises
+================================================================================
+
+Manifiesto cargado: 996 interpolaciones registradas.
+[PROCEDENCIA NO VERIFICADA] 3 advertencia(s) de inputs no coincidentes:
+  * archivo results/final/three_families_statistical_comparison.json referencia input inexistente: model_Hibrido_sha256 (procedencia no verificada)
+  * archivo results/final/three_families_statistical_comparison.json referencia input inexistente: model_PureCNN_sha256 (procedencia no verificada)
+  * archivo results/final/three_families_statistical_comparison.json referencia input inexistente: model_MobileViT_sha256 (procedencia no verificada)
+[VERIFICACI�N R13] Todos los archivos JSON referenciados contienen campos R13 generados por scripts.
+
+REPORTE DE COBERTURA NUM�RICA POR .MD (VERIFICADOR v6):
+Archivo                              | Total  | Manifiesto (%)  | Lista Blanca (%)   | SIN VERIFICAR 
+------------------------------------------------------------------------------------------------
+reports/fase3.md                     | 163    | 149   ( 91.4%) | 14    (  8.6%)   | 0             
+reports/fase4.md                     | 406    | 369   ( 90.9%) | 37    (  9.1%)   | 0             
+reports/fase5.md                     | 197    | 176   ( 89.3%) | 21    ( 10.7%)   | 0             
+reports/fase6.md                     | 131    | 122   ( 93.1%) | 9     (  6.9%)   | 0             
+reports/resumen_ejecutivo.md         | 116    | 100   ( 86.2%) | 16    ( 13.8%)   | 0             
+reports/informe_final_consolidado.md | 226    | 197   ( 87.2%) | 29    ( 12.8%)   | 0             
+------------------------------------------------------------------------------------------------
+TOTAL                                | 1239   | 1113  ( 89.8%) | 126   ( 10.2%)   | 0             
+
+RESULTADO FINAL:
+[�XITO] Verificaci�n completada sin discrepancias (0 errores, 0 valores sin verificar).
+
+### K3: Auditoría de Receta del Modelo Final y Paridad de Parámetros
+--- Comando: Metadatos y mtime de best_model_trial21_seed42.pth y train_log ---
+PTH:  models/final/best_model_trial21_seed42.pth | 63,845,578 bytes | mtime = 2026-10-14 18:02:30.134774
+LOG:  results/final/train_log_trial21_seed42.csv | 3,813 bytes | mtime = 2026-10-14 18:07:40.184146
+LOG Header: epoch,train_loss,val_loss,val_acc,val_f1_macro,lr,elapsed_sec,is_best,epochs_no_improve
+LOG Row 1: 1,1.2531195308682195,1.1848111914034531,0.6582484725050917,0.5008000491948622,0.0003313590602088,75.37466510001104,True,0
+
+--- Comando: Líneas Literales de Scheduler y Label Smoothing en Ambos Scripts ---
+=== scripts/train_final_model.py ===
+L171: 'label_smoothing': 0.1,
+L207: scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode='max', factor=0.5, patience=2, min_lr=1e-6)
+=== scripts/train_exact_trial21.py ===
+L101: 'label_smoothing': float(t21_row['label_smoothing']),
+L102: 'scheduler': str(t21_row['scheduler']),
+L158: optimizer = get_optimizer(model, hparams['lr_backbone'], hparams['lr_head'], hparams['weight_decay'])
+L159: scheduler = get_scheduler(optimizer, hparams['scheduler'])
+L160: criterion = get_loss_criterion(
+L161: hparams['loss_type'], hparams['beta'], hparams['label_smoothing'],
+
+--- Comando: Comparación Campo a Campo de Hiperparámetros con Estado Calculado ---
+| Campo                | train_final_model.py   | trials.csv (T21)         | Estado Calculado |
+| :---                 | :---                   | :---                     | :---             |
+| lr_backbone          | 0.000331359            | 0.0003313590602088       | DISTINTO         |
+| lr_head              | 0.000353557            | 0.0003535572020054       | DISTINTO         |
+| weight_decay         | 0.0229                 | 0.0228649762415388       | DISTINTO         |
+| dropout              | 0.3606                 | 0.3551320561728303       | DISTINTO         |
+| loss_type            | class_balanced         | class_balanced           | IGUAL            |
+| beta                 | 0.974525               | 0.974525470613818        | DISTINTO         |
+| w_surprise_mult      | 1.57997                | 1.579967108682617        | DISTINTO         |
+| label_smoothing      | 0.1                    | 0.1006955227239959       | DISTINTO         |
+| scheduler            | plateau                | plateau                  | IGUAL            |
+
+### K4: Oclusión Facial Controlada con Crudos Conectados
+--- Comando: Resumen Crudo desde results/fase6/occlusion_raw.json ---
+Backend: pytorch_gpu_fp32
+Device: cuda | Hardware: NVIDIA GeForce RTX 4070 Laptop GPU
+TF32 Allowed: None
+Baseline Sin Oclusion: {'n_correct': 2582, 'total': 3068, 'accuracy': 0.8415906127770535, 'accuracy_pct': 84.1591, 'disgust_recall': 0.5813, 'surprise_recall': 0.845, 'disgust_predicted_count': 171, 'surprise_predicted_count': 330, 'disgust_ratio': 1.0688, 'surprise_ratio': 1.003}
+Bandas Dirigidas:
+  top     : Acc = 77.48% | Disgust Recall = 25.62% | Surprise Recall = 81.76%
+  middle  : Acc = 70.66% | Disgust Recall = 26.25% | Surprise Recall = 76.60%
+  bottom  : Acc = 71.97% | Disgust Recall = 35.63% | Surprise Recall = 61.70%
+Estadisticas Resumen:
+  30 Replicas:  {'n': 30, 'unique_positions_count': 26, 'unique_positions': [1, 14, 20, 21, 37, 48, 50, 52, 54, 57, 58, 71, 74, 87, 88, 92, 99, 102, 103, 106, 107, 116, 121, 129, 130, 149], 'accuracy_mean': 0.689602, 'accuracy_std_ddof1': 0.027096, 'accuracy_min': 0.642112, 'accuracy_max': 0.774772, 'z_top_vs_control': 3.14, 'rank_percentile_top': 98.3, 'ties_count': 1, 'tie_replicas': [17], 'surprise_mean': 0.71337, 'surprise_std_ddof1': 0.07577, 'disgust_mean': 0.25833, 'disgust_std_ddof1': 0.042471, 'z_bottom_surprise': -1.27, 'z_bottom_disgust': 2.31}
+  29 Filtradas: {'n': 29, 'excluded_count': 1, 'excluded_replicas': [17], 'accuracy_mean': 0.686665, 'accuracy_std_ddof1': 0.02219, 'accuracy_min': 0.642112, 'accuracy_max': 0.719687, 'z_top_vs_control': 3.97, 'rank_percentile_top': 100.0}
+  150 Barrido:  {'n': 150, 'accuracy_mean': 0.694817, 'accuracy_std_ddof1': 0.0257, 'accuracy_min': 0.642112, 'accuracy_max': 0.774772}
+
+--- Comando: Estado de Archivos Legacy y Verificación R13 ---
+Legacy JSON existe: True
+Legacy README existe: True
+Contenido README:
+# Archivos Legacy sin Procedencia Establecida
+
+Este directorio contiene archivos de resultados experimentales preliminares cuya procedencia no est� establecida de manera can�nica ni reproducible en los scripts actuales del repositorio.
+
+- occlusion_controlled_results.json: Experimento preliminar de oclusi�n con m�scaras de �rea variable (cifra 65.77% � 2.18%). Procedencia no establecida.
+
+### K5: Auditoría ONNX vs Modelos Guardados
+--- Comando: K5.a - Comparación Estructural e Initializers de Variantes ONNX ---
+Archive IR version: 7 | Actual: 7
+Archive Producer:   pytorch 2.5.1 | Actual: pytorch 2.5.1
+Archive Docstring:  '' | Actual: ''
+Archive Opset:      [14] | Actual: [14]
+Archive Nodos:      446 | Actual: 446
+Initializers evaluados: 177 | Iguales: 0 | Distintos: 177 | Max Diff: 116.226349
+
+--- Comando: K5.b - Verificación de Inferencia ONNX contra Logits Guardados ---
+RAF Test: Max Diff = 0.000000e+00 | Argmax Distintos = 0 / 3068
+FER Test: Max Diff = 0.000000e+00 | Argmax Distintos = 0 / 7178
+
+--- Comando: K5.c - Timestamps de Modificación de Archivos Críticos ---
+models/final/best_model_trial21_seed42.pth                     | mtime = 2026-10-14 18:02:30.134774
+models/final/best_model_trial21_seed42.onnx                    | mtime = 2026-10-14 18:17:31.727896
+results/final/archive_v0_variant/best_model_trial21_seed42.onnx | mtime = 2026-10-13 01:27:08.081053
+results/final/train_log_trial21_seed42.csv                     | mtime = 2026-10-14 18:07:40.184146
+backup/round_H_final                                           | mtime = 2026-10-15 17:17:25.666051
+
+--- Comando: K5.d - Fila Exacta y Columnas de Cifras Utilizadas en fase5.md ---
+Archivo fuente: results/tables/edge_onnx_benchmark_master.csv
+Fila 0 completa:
+  archivo_onnx: models/final/best_model_trial21_seed42.onnx
+  precision_formato: FP32 (no cuantizado)
+  tamano_disco_mb: 60.63
+  tamano_pth_mb: 60.89
+  explicacion_tamano_23mb_vs_60mb: El valor 23.36 MB citado en reportes preliminares tiene ORIGEN NO IDENTIFICADO; el modelo oficial FP32 ocupa 63.58 MB (60.63 MiB).
+  version_onnxruntime: 1.27.0
+  explicacion_version_ort: 1.27.0 en Python venv (CPUExecutionProvider); 1.14.0 en cliente web CDN index.html. 1.20.1 fue una cita de origen no identificado.
+  proveedor_ejecucion: CPUExecutionProvider (CPU nativo x86_64)
+  correccion_etiqueta_wasm: El benchmark edge se ejecut� nativamente en CPU del host (x86_64), no bajo WASM/navegador. La etiqueta WASM previa era incorrecta.
+  hardware_cpu: Intel Core i7 / x86_64 CPU
+  hardware_gpu: NVIDIA GeForce RTX 4070 Laptop GPU
+  iteraciones_benchmark: 250
+  warmup_runs: 25
+  mediana_latencia_cpu_ms: 8.68
+  p95_latencia_cpu_ms: 10.76
+  media_latencia_cpu_ms: 9.04
+  std_latencia_cpu_ms: 1.75
+  mediana_latencia_gpu_ms: 10.44
+  p95_latencia_gpu_ms: 12.71
+  explicacion_gpu_386_vs_1024_ms: ORIGEN NO IDENTIFICADO: La cifra 3.86 ms no figura en ning�n archivo de resultados, benchmark reproducible ni commit hist�rico del repositorio. La latencia emp�rica oficial en GPU batch=1 con sincronizaci�n estricta CUDA es 10.44 ms (p95: 12.71 ms).
+  fps_solo_inferencia_cpu: 115.2
+  fps_pipeline_completo_navegador: NO MEDIDO EN NAVEGADOR
+  paridad_gris_entero_node_vs_python_max_diff: 0
+  paridad_gris_entero_navegador: NO VERIFICADO EN NAVEGADOR
+  paridad_logits_max_diff: 0.0101956129074096
+  paridad_probabilidades_max_diff: 0.0015467405319213
+  explicacion_diff_039_logits: En sample_01 (Disgust), el uso de f�rmula de gris flotante (0.299R+0.587G+0.114B)/255 caus� una desviaci�n de 0.0088 en el tensor, amplificada a 0.3956 en logits de Disgust por sensibilidad de la red. La paridad entera PIL ((19595R+38470G+7471B+32768)>>16) elimina esta discrepancia a 0.
+best_model_trial21_seed42.onnx bytes en disco: 63,580,262

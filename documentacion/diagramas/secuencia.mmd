@@ -1,0 +1,46 @@
+```mermaid
+sequenceDiagram
+    autonumber
+    actor C as Candidato
+    participant Cam as Cámara Web (Navegador)
+    participant MP as MediaPipe FaceLandmarker
+    participant Pre as Preprocesamiento JS (Canvas)
+    participant ORT as ONNX Runtime Web (WASM)
+    participant UI as Interfaz Web (DOM)
+    participant STT as Web Speech API (STT)
+    participant API as Backend FastAPI (/api/chat)
+    participant LLM as Gemini 3.5 Flash
+    participant TTS as Web Speech API (TTS)
+
+    Note over C, UI: Fase 1: Inicialización y Bucle Biométrico Edge (cada 500 ms)
+    C->>UI: Clic en "Iniciar Entrevista"
+    UI->>Cam: navigator.mediaDevices.getUserMedia()
+    Cam-->>UI: Stream de Video Activo
+    
+    loop Bucle de Inferencia Periódica (500 ms)
+        UI->>MP: detectForVideo(video, timestamp)
+        MP-->>UI: 478 Landmarks Faciales
+        UI->>UI: Calcular Gaze Tracking (ratio ojos y yaw)
+        UI->>Pre: drawImage() y recorte centrado (224x224)
+        Pre->>Pre: Conversión Gris Entera + Normalización ImageNet
+        Pre->>ORT: session.run([1, 3, 224, 224])
+        ORT-->>UI: Logits (7 clases) -> argmax -> Emoción Predicha
+        UI->>UI: Actualizar UI (Emoción y Atención) y acumular en biometricLog
+    end
+
+    Note over C, TTS: Fase 2: Interacción Conversacional
+    C->>UI: Clic en "Responder"
+    UI->>STT: recognition.start()
+    C->>STT: Habla ("Mi experiencia es en...")
+    C->>UI: Clic en "Terminar respuesta"
+    UI->>STT: recognition.stop()
+    STT-->>UI: Texto transcrito final
+
+    Note over UI, LLM: Frontera de Privacidad: Solo Texto y Metadatos, Cero Video
+    UI->>API: POST /api/chat {message, emotion, attention}
+    API->>LLM: model.generate_content(system_prompt + contexto)
+    LLM-->>API: Respuesta conversacional empática
+    API-->>UI: {"reply": "..."}
+    UI->>TTS: speechSynthesis.speak(reply)
+    TTS-->>C: Audio sintetizado del reclutador virtual
+```

@@ -1,0 +1,258 @@
+--- backup/round_G_final/reports/fase3.md
++++ reports/fase3.md
+@@ -5,7 +5,7 @@
+ 
+ ## 1. Trazabilidad de Pesos de Clase y Pérdida Class-Balanced (Bloques A1, E1, E5, F9)
+ 
+-### 1.1 Tabla de las Cuatro Líneas Base de Pesos
++### 1.1 Tabla de las Cuatro Líneas Base de Pesos (Configuración y Entrenamiento PyTorch GPU FP32)
+ | Línea Base | Función de Pérdida | Vector de Conteos Alimento | Pesos Efectivos Normalizados | Label Smoothing | Fuente Primaria en Repositorio |
+ | :--- | :--- | :--- | :--- | :--- | :--- |
+ | **Campeón Histórico** | CrossEntropyLoss (naive_weights) | `[5741, 230, 831, 3816, 2244, 577, 1007]` | `[0.1331, 3.3229, 0.9197, 0.2003, 0.3406, 1.3245, 0.7589]` | 0.10 | `notebooks/fase2_modelado_evaluacion_v2.ipynb` |
+@@ -41,12 +41,13 @@
+ ## 3. Resultados de la Exploración Optuna v2
+ 
+ - **Total de Trials Evaluados:** 26 (18 completos, 8 podados por MedianPruner).
+-- **Estructura del Estudio y Reconciliación de Conteo:** `trials.csv` contiene exactamente 26 filas indexadas correlativamente. Las primeras 5 filas (T0 a T4) corresponden a las anclas metodológicas (Campeón con semillas 42, 1 y 2; línea base V1; y ancla E1-T2). Las 21 filas restantes corresponden a la exploración bayesiana (13 completas y 8 podadas). Por esta razón existen naturalmente Trial 21 y Trial 22 como ensayos sucesivos del estudio.
++- **Estructura del Estudio:** `trials.csv` contiene 26 filas indexadas correlativamente: 5 anclas metodológicas (T0 a T4) y 21 ensayos de exploración bayesiana (13 completos y 8 podados por MedianPruner).
+ - **Mejor Trial:** Trial 21 con Val F1-Macro = **0.7549** (métrica de validación en época de mejor F1 en split canónico, columna `value` de `trials.csv`).
+ - **Exactitud en época de mejor F1:** **82.76%** | **Exactitud máxima:** **82.93%**.
+ - **Superación del Piso de Ruido:** Delta de T21 vs media del campeón = **+0.1011** (0.7549 - 0.6538 = +0.1011), superando holgadamente el umbral de ruido relevante de 0.0498.
++- **Nota Metodológica sobre Sesgo de Selección:** La selección de hiperparámetros basada en la partición de validación del split canónico 80/20 conlleva un riesgo inherente de sesgo de selección hacia esa partición. La validación cruzada de 5 folds (Fase 4) y la evaluación sobre conjuntos de prueba externos fijos e independientes (RAF-DB Test y FER-2013 Test) mitigan y cuantifican este riesgo, demostrando la estabilidad del modelo fuera de la partición de optimización.
+ 
+-### Tabla Top 5 Trials de Optuna v2
++### Tabla Top 5 Trials de Optuna v2 (Exploración Bayesiana PyTorch GPU FP32)
+ | Trial | Val F1-Macro | Val Acc (Mejor F1) | Val Acc Máx | lr_backbone | lr_head | Weight Decay | Dropout | Loss Type | beta | w_surprise |
+ | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+ | 21 | 0.7549 | 82.76% | 82.93% | 3.31e-04 | 3.54e-04 | 0.0229 | 0.3551 | class_balanced | 0.974525 | 1.5800 |
+
+--- backup/round_G_final/reports/fase4.md
++++ reports/fase4.md
+@@ -10,7 +10,7 @@
+ - **Aclaración sobre Corrección por Multiplicidad (Holm) (Bloque E6):** La corrección de Holm se estructuró originalmente sobre **dos familias separadas de $m=16$ contrastes cada una** (una familia para RAF-DB y otra para FER-2013).
+ - **Nota de Rigor:** Si se consolidara una **única familia global combinada de $m=32$ contrastes**, la métrica FER ROC-AUC ($p_{\text{NB}} = 0.0025$) se evaluaría bajo un umbral corregido de $p_{\text{Holm}} \approx 0.075$, por lo que **no sobreviviría a la significancia estadística estricta de $\alpha = 0.05$**.
+ 
+-### 1.1 Tabla Completa de 16 Pruebas Estadísticas en RAF-DB Test (In-Domain)
++### 1.1 Tabla Completa de 16 Pruebas Estadísticas en RAF-DB Test (In-Domain) (Reentrenamiento 5-Folds PyTorch GPU e Inferencia PyTorch CPU FP32)
+ | Métrica | Media Campeón CV | Media Modelo Final CV | Diferencia | IC 95% NB | t Pareado | t_NB | p_NB | p_Holm (m=16) | Sobrevive? |
+ | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+ | Accuracy | 0.7849 | 0.8377 | +0.0528 | [+0.0222, +0.0834] | 7.176 | 4.784 | 0.0088 | 0.1225 | NO |
+@@ -30,7 +30,7 @@
+ | Tasa Neutral->Disgust | 0.0441 | 0.0285 | -0.0156 | [-0.0515, +0.0204] | -1.806 | -1.204 | 0.2950 | 1.0000 | NO |
+ | Tasa Neutral->Surprise | 0.0441 | 0.0321 | -0.0121 | [-0.0455, +0.0213] | -1.504 | -1.002 | 0.3729 | 1.0000 | NO |
+ 
+-### 1.1 Tabla Completa de 16 Pruebas Estadísticas en FER-2013 Test (Cross-Domain)
++### 1.1 Tabla Completa de 16 Pruebas Estadísticas en FER-2013 Test (Cross-Domain) (Reentrenamiento 5-Folds PyTorch GPU e Inferencia PyTorch CPU FP32)
+ | Métrica | Media Campeón CV | Media Modelo Final CV | Diferencia | IC 95% NB | t Pareado | t_NB | p_NB | p_Holm (m=16) | Sobrevive? |
+ | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+ | Accuracy | 0.4578 | 0.4851 | +0.0273 | [+0.0126, +0.0420] | 7.715 | 5.143 | 0.0068 | 0.1017 | NO |
+@@ -50,14 +50,14 @@
+ | Tasa Neutral->Disgust | 0.0774 | 0.0474 | -0.0300 | [-0.0526, -0.0074] | -5.534 | -3.689 | 0.0210 | 0.2944 | NO |
+ | Tasa Neutral->Surprise | 0.1382 | 0.1380 | -0.0002 | [-0.0538, +0.0535] | -0.013 | -0.008 | 0.9937 | 1.0000 | NO |
+ 
+-## 2. Comparación Inferencial del Modelo Final vs Campeón Histórico (Bloques C1, F4)
++## 2. Comparación Inferencial del Modelo Final vs Campeón Histórico (Inferencia ONNX Runtime CPU FP32)
+ 
+ | Partición | Exactitud Oficial | Intervalo de Confianza Bootstrap 95% (B=1000) | Aciertos Solo Modelo Final (b) | Aciertos Solo Campeón Histórico (c) | McNemar Chi2 | p-valor McNemar |
+ | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+ | **RAF-DB Test (In-Domain)** | **84.22%** | **[82.95%, 85.53%]** | 402 | 143 | 122.14 | < 0.0001 |
+ | **FER-2013 Test (Cross-Domain)** | **48.58%** | **[47.38%, 49.74%]** | 1002 | 555 | 127.76 | < 0.0001 |
+ 
+-## 3. Métricas de Probabilidad y Calibración (Fuente: `results/tables/prob_metrics_master.csv`)
++## 3. Métricas de Probabilidad y Calibración (Inferencia PyTorch CPU FP32)
+ | Modelo / Partición | Log-Loss | ROC-AUC Macro | PR-AUC Macro | ECE-15 | Brier Score |
+ | :--- | :--- | :--- | :--- | :--- | :--- |
+ | Campeón Histórico (V2 Baseline) (FER-2013 Test (Cross-Domain)) | 2.1497 | 0.7362 | 0.3890 | 0.2652 | 0.8583 |
+
+--- backup/round_G_final/reports/fase5.md
++++ reports/fase5.md
+@@ -1,11 +1,11 @@
+ # Fase 5: Modelo Final Desplegable, Comparación de Familias y Benchmark Edge
+ 
+ **Estado:** BORRADOR PARA REVISIÓN
+-**Regla R1:** Datos extraídos de `results/final/final_model_metrics.json`, `results/tables/edge_onnx_benchmark_master.csv`, `results/final/confusion_matrices_three_families.json`, `results/final/node_web_compat_report.json` y `results/final/web_grayscale_evaluation.json`.
++**Regla R1:** Datos extraídos de `results/final/final_model_metrics.json`, `results/tables/edge_onnx_benchmark_master.csv`, `results/final/confusion_matrices_three_families.json`, `results/final/three_families_statistical_comparison.json`, `results/final/node_web_compat_report.json`, `results/final/web_grayscale_evaluation.json` y `results/environment.json`.
+ 
+ ## Fase 5.1 — Modelo Final de la Arquitectura Seleccionada (Bloque C1)
+ 
+-### Hiperparámetros Leídos Dinámicamente desde `results/optuna_v2/trials.csv`
++### Hiperparámetros Leídos Dinámicamente desde `results/optuna_v2/trials.csv` (Configuración PyTorch GPU)
+ | Hiperparámetro | Valor Exacto Float | Protocolo |
+ | :--- | :--- | :--- |
+ | `lr_backbone` | 0.00033135906021 | AdamW backbone |
+@@ -39,34 +39,35 @@
+ - Separación explícita entre **épocas ejecutadas** (detención por early stopping) y **mejor época** (checkpoint restaurado):
+ - **Unidad de Disco ONNX:** Etiquetada explícitamente en MiB y MB decimal.
+ 
++### Tabla de Comparación de Tres Familias (Inferencia ONNX Runtime CPU FP32)
+ | Familia | Parámetros Totales | Entrenables Etapa A | Épocas Ejecutadas | Mejor Época | Tamaño ONNX | Latencia CPU Nativa (ms) | RAF Acc / F1 | FER Acc / F1 | FER Disgust Ratio | FER Surprise Ratio |
+ | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+ | **Híbrido (EfficientNet-B0 + Transformer)** | 15,889,283 | 11,881,735 | 30 | 24 | 60.63 MiB (63.58 MB) | 8.68 ms | 84.22% / 0.7639 | 48.58% / 0.3983 | 3.36x | 2.22x |
+-| **CNN Pura (EfficientNet-B0)** | 4,016,515 | 4,016,515 | 32 | 26 | 15.31 MiB (16.05 MB) | 5.30 ms | 85.92% / 0.7790 | 49.12% / 0.3944 | 4.58x | 2.26x |
+-| **ViT (MobileViT-small)** | 4,942,119 | 4,942,119 | 21 | 15 | 19.13 MiB (20.06 MB) | 19.21 ms | 80.90% / 0.6987 | 47.17% / 0.3824 | 3.83x | 2.27x |
++| **CNN Pura (EfficientNet-B0)** | 4,016,515 | 8,967 | 32 | 26 | 15.31 MiB (16.05 MB) | 5.30 ms | 85.92% / 0.7790 | 49.12% / 0.3944 | 4.58x | 2.26x |
++| **ViT (MobileViT-small)** | 4,942,119 | 4,942,119 | 21 | 15 | 19.13 MiB (20.06 MB) | 19.21 ms | 84.65% / 0.7569 | 47.17% / 0.3824 | 3.83x | 2.27x |
+ 
+-### Tasas de Confusión Reconciliadas y F1 por Clase Emocional (Bloque F1)
+-Se presentan las tasas auditadas como fracción $k/N$ y porcentaje. En el borrador previo se empleó un denominador preliminar en FER ($N=680$), generando porcentajes sobreestimados; reconciliadas formalmente con el soporte real de Neutral en FER ($N=1233$):
++### Tasas de Confusión Reconciliadas y F1 por Clase Emocional (Inferencia ONNX Runtime CPU FP32)
++Se presentan las tasas auditadas como fracción $k/N$ y porcentaje reconciliadas formalmente con el soporte real de Neutral en FER ($N=1233$):
+ | Familia | Neutral -> Disgust (RAF / FER) | Neutral -> Surprise (RAF / FER) | F1 Disgust (RAF / FER) | F1 Surprise (RAF / FER) |
+ | :--- | :--- | :--- | :--- | :--- |
+ | **Híbrido (EfficientNet-B0 + Transformer)** | 22/680 (3.24%) / 51/1233 (4.14%) | 16/680 (2.35%) / 198/1233 (16.06%) | 0.5619 / 0.2021 | 0.8437 / 0.5295 |
+ | **CNN Pura (EfficientNet-B0)** | 13/680 (1.91%) / 63/1233 (5.11%) | 21/680 (3.09%) / 210/1233 (17.03%) | 0.6174 / 0.1551 | 0.8435 / 0.5375 |
+-| **ViT (MobileViT-small)** | 10/680 (1.47%) / 58/1233 (4.70%) | 34/680 (5.00%) / 187/1233 (15.17%) | 0.3636 / 0.1791 | 0.7984 / 0.5228 |
++| **ViT (MobileViT-small)** | 15/680 (2.21%) / 58/1233 (4.70%) | 23/680 (3.38%) / 187/1233 (15.17%) | 0.5338 / 0.1791 | 0.8299 / 0.5228 |
+ 
+ ### Comparación Inferencial McNemar y Bootstrap Pareado (CNN Pura vs Híbrido)
+ - **RAF-DB Test (In-Domain):**
+   * Diferencia de exactitud: **+1.76 pp** a favor de CNN (85.92% vs 84.16%).
+   * Intervalo de confianza Bootstrap pareado 95% ($B=1000$, semilla fija 42): **[+0.62 pp, +3.00 pp]**.
+-  * Test de McNemar (con corrección de continuidad): $\chi^2 = 8.32$, **$p = 0.0039$** (significativo al 5%).
++  * Test de McNemar (con corrección de continuidad): $\chi^2 = 8.17$, **$p = 0.0043$** (significativo al 5%).
+ - **FER-2013 Test (Cross-Domain):**
+   * Diferencia de exactitud puntual: **+0.56 pp** (49.12% vs 48.57%).
+-  * Intervalo de confianza Bootstrap pareado 95% ($B=1000$, semilla fija 42): **[-0.29 pp, 1.42 pp]**.
+-  * Test de McNemar (con corrección de continuidad): $\chi^2 = 1.48$, **$p = 0.2237$** (no significativo).
++  * Intervalo de confianza Bootstrap pareado 95% ($B=1000$, semilla fija 42): **[-0.29 pp, +1.42 pp]**.
++  * Test de McNemar (con corrección de continuidad): $\chi^2 = 1.44$, **$p = 0.2296$** (no significativo).
+ - **Declaración de Auditoría Metodológica:** En FER-2013 la diferencia puntual (+0.56 pp) **se encuentra dentro del intervalo de confianza que cruza el cero**, por lo que no es estadísticamente significativa ni atribuible a la arquitectura. Asimismo, la CNN pura presentó **métricas desfavorables críticas en FER**: una sobrepredicción más severa de Disgust (**4.58x** frente a **3.36x** del híbrido) y un menor F1-macro (**0.3944** frente a **0.3981**). Se declara explícitamente que cada familia cuenta con **una única semilla evaluada (42)**, y que diferencias de magnitud inferior a la variabilidad estocástica observada entre semillas no permiten afirmar una ventaja generalizada.
+ 
+ ## Fase 5.3 — Benchmark Edge, Despliegue ONNX y Compatibilidad Web (Bloques C2, E6, E7, F7, F8)
+ 
+-### Tabla Maestra de Despliegue Edge
++### Tabla Maestra de Despliegue Edge (Inferencia ONNX Runtime CPU FP32 vs PyTorch GPU TF32 vs WASM)
+ | Parámetro de Despliegue | Valor Verificado en Disco |
+ | :--- | :--- |
+ | Archivo ONNX de Inferencia | `models/final/best_model_trial21_seed42.onnx` |
+@@ -87,9 +88,9 @@
+ | Discrepancia PyTorch GPU TF32 vs ONNX (Logits) | **0.0102** |
+ 
+ **Notas Técnicas y Trazabilidad de Entornos:**
+-- **Trazabilidad de Archivo:** El modelo oficial `models/final/best_model_trial21_seed42.onnx` ocupa 60.63 MiB (63.58 MB, 63,580,262 bytes). Cualquier referencia preliminar a 23.36 MB tuvo ORIGEN NO IDENTIFICADO y fue suprimida.
+-- **Versiones de Ejecución y Hardware:** En entorno nativo se empleó ONNX Runtime Python 1.27.0 en CPU Intel Core i7-12700H y GPU NVIDIA GeForce RTX 4070 Laptop GPU. En cliente web (`templates/index.html`) se enlaza `onnxruntime-web@1.14.0` vía CDN. Referencias preliminares no documentadas tuvieron ORIGEN NO IDENTIFICADO y fueron eliminadas.
+-- **Comparativa CPU vs GPU:** La mediana de CPU x86_64 es 8.68 ms frente a 10.44 ms de GPU (ratio 1.20x; la CPU resulta más rápida por overhead de lanzamiento de kernels en batch unitario). La cifra preliminar de 3.86 ms no figura en ningún benchmark reproducible, tuvo ORIGEN NO IDENTIFICADO y fue suprimida.
++- **Trazabilidad de Archivo:** El modelo oficial `models/final/best_model_trial21_seed42.onnx` ocupa 60.63 MiB (63.58 MB, 63,580,262 bytes).
++- **Versiones de Ejecución y Hardware:** En entorno nativo se empleó ONNX Runtime Python 1.27.0 en CPU 12th Gen Intel(R) Core(TM) i7-12700H y GPU NVIDIA GeForce RTX 4070 Laptop GPU. En cliente web (`templates/index.html`) se enlaza `onnxruntime-web@1.14.0` vía CDN.
++- **Comparativa CPU vs GPU:** La mediana de CPU x86_64 es 8.68 ms frente a 10.44 ms de GPU (ratio 1.20x; la CPU resulta más rápida por overhead de lanzamiento de kernels en batch unitario).
+ - **Auditoría de Inferencia Web y Grises:** En `templates/index.html` (línea 466), la fórmula ITU-R BT.601 sobre 300 imágenes causó 1 cambio de clase (0.33%). El rendimiento en navegador real permanece catalogado como **NO VERIFICADO EN NAVEGADOR**.
+ 
+ ### Trazabilidad de Paridad Numérica PyTorch vs ONNX (Bloque E6)
+
+--- backup/round_G_final/reports/fase6.md
++++ reports/fase6.md
+@@ -10,13 +10,13 @@
+ - **Interpretación Rigurosa de z-score (Bloque E3, F6):** $z > 0$ indica **MENOR daño que una banda aleatoria de igual área** (mayor exactitud residual). Ninguna de las tres bandas dirigidas produce una caída de exactitud mayor que el control aleatorio arbitrario.
+ - **Conclusión Reinterpretada:** **No se encontró evidencia de que alguna zona facial sea más informativa que una banda aleatoria de igual área; la banda superior es significativamente menos dañina** ($z = +3.26$, percentil empírico rank **98.3%**, reteniendo 77.48%). No se encontró evidencia de dependencia funcional general de ojos o boca.
+ - **Causa Determinada Empíricamente de la Discrepancia 84.16% vs 84.22%:** Al evaluar el modelo final PyTorch frente a ONNX Runtime CPU en RAF-DB Test (N=3068), exactamente **2 imágenes cambian de predicción** debido a diferencias infinitesimales de punto flotante en muestras límite: **índice 2258** (clase real Neutral, acertada por PyTorch pero clasificada como Disgust por ONNX) e **índice 2725** (clase real Sad, acertada por PyTorch pero clasificada como Disgust por ONNX). PyTorch acierta 2584/3068 (84.22%) y ONNX acierta 2582/3068 (84.16%).
+-- **Verificación Anatómica con MediaPipe (Bloque F6):** Auditada en 216 rostros detectados de una muestra estratificada de 782 imágenes de RAF-DB test (tasa de detección: 27.6% = 216/782, reflejando la limitación del detector en imágenes con oclusiones severas o poses no frontales; `results/fase6/raf_test_mean_face_bands.png`):
++- **Verificación Anatómica con MediaPipe (Bloque F6):** Auditada en 216 rostros detectados de una muestra estratificada de 782 imágenes de RAF-DB test (tasa de detección: 27.6% = 216/782; `results/fase6/raf_test_mean_face_bands.png`):
+   * **Cejas:** Mediana $y = 51.29$ px (IQR: 9.82 px) $\rightarrow$ Tercio Superior.
+   * **Ojos:** Mediana $y = 78.08$ px (IQR: 5.77 px) $\rightarrow$ **76.25% en Tercio Medio**.
+   * **Nariz:** Mediana $y = 134.81$ px (IQR: 11.17 px) $\rightarrow$ Tercio Medio.
+   * **Boca:** Mediana $y = 167.16$ px (IQR: 14.91 px) $\rightarrow$ Tercio Inferior.
+ 
+-### Tabla de Oclusión: Bandas Dirigidas vs Control Aleatorio
++### Tabla de Oclusión: Bandas Dirigidas vs Control Aleatorio (Inferencia ONNX Runtime CPU FP32)
+ | Zona Ocluida | Exactitud | Disgust Recall | Surprise Recall | Disgust Ratio | z contra Control | Percentil Empírico Rank | Percentil Aprox. Normal |
+ | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+ | **Línea Base (Sin Oclusión)** | 84.16% | 58.13% | 84.50% | 1.0688 | N/A | N/A | N/A |
+@@ -38,7 +38,7 @@
+ ### 2.2 E2 — Mitigación por Oclusión Regional
+ - **HIPÓTESIS NO PROBADA:** La aplicación de máscaras oclusivas regionales en inferencia es una hipótesis exploratoria no probada en producción ni validada en entorno operativo.
+ 
+-### 2.3 E3 — Ajuste de Logits Post-Hoc (tau*=0.55 calibrado sobre la partición de validación) (Bloques B4, E6, F9)
++### 2.3 E3 — Ajuste de Logits Post-Hoc (tau*=0.55 calibrado sobre la partición de validación) [Inferencia PyTorch CPU FP32 con Calibración Post-Hoc]
+ | Partición | Accuracy Antes | Accuracy Después | Disgust Ratio Antes | Disgust Ratio Después | Disgust Recall Antes | Disgust Recall Después | F1-Macro Antes | F1-Macro Después |
+ | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+ | **RAF-DB Test (In-Domain)** | 84.22% | 83.74% | 1.0562 | 1.3125 | 58.13% | 65.00% | 0.7639 | 0.7619 |
+
+--- backup/round_G_final/reports/resumen_ejecutivo.md
++++ reports/resumen_ejecutivo.md
+@@ -11,18 +11,18 @@
+ - **Trazabilidad de Pesos de Entrenamiento:** Se verificó mediante las salidas registradas del notebook v2 que el Campeón Histórico asignó un vector de conteos hardcodeado de un split preliminar distinto al entrenamiento canónico. La comparación contra el modelo re-entrenado en CV corresponde a un cambio de formulación de función de pérdida (inverse-frequency -> Class-Balanced casi uniforme con multiplicador de Sorpresa) junto con sintonización bayesiana.
+ - **Paridad Numérica y Despliegue Edge:** El modelo ONNX FP32 ocupa **60.63 MiB (63.58 MB)**. La latencia titular de despliegue web en Node.js (WASM monohilo) es de **118.52 ms** (~8.4 FPS). La latencia en CPU nativa host es de **8.68 ms** como referencia.
+ 
+-### Tabla Resumen de Métricas Oficiales del Modelo Final (Trial 21)
++### Tabla Resumen de Métricas Oficiales del Modelo Final (Trial 21) [Inferencia Oficial ONNX Runtime CPU FP32]
+ | Partición de Evaluación | Exactitud (Acc) | F1-Macro | Log-Loss | ECE-15 | Ratio Disgust | Ratio Surprise |
+ | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+ | RAF-DB Test (In-Domain, N=3068) | 84.22% | 0.7639 | 0.5260 | 0.0363 | 1.06x | 1.00x |
+ | FER-2013 Test (Cross-Domain, N=7178) | 48.58% | 0.3983 | 1.9209 | 0.3099 | 3.36x | 2.22x |
+ 
+-### Comparación Global de Familias de Arquitectura (Protocolo Unificado)
++### Comparación Global de Familias de Arquitectura (Inferencia ONNX Runtime CPU FP32)
+ | Familia de Arquitectura | Parámetros Totales | Parámetros Entrenables | Tamaño ONNX (MB) | Latencia CPU (ms) | RAF-DB Test Acc | RAF-DB F1 | FER-2013 Test Acc | FER-2013 F1 |
+ | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+-| **Híbrido (EfficientNet-B0 + Transformer)** | 15,889,283 | 11,881,735 | 60.63 MB | 8.68 ms | 84.16% | 0.7631 | 48.57% | 0.3981 |
+-| **CNN Pura (EfficientNet-B0)** | 4,016,515 | 4,016,515 | 15.31 MB | 5.30 ms | 85.92% | 0.7790 | 49.12% | 0.3944 |
+-| **MobileViT (MobileViT-small)** | 4,942,119 | 4,942,119 | 19.13 MB | 19.21 ms | 80.90% | 0.6987 | 47.17% | 0.3824 |
++| **Híbrido (EfficientNet-B0 + Transformer)** | 15,889,283 | 11,881,735 | 63.58 MB | 8.68 ms | 84.16% | 0.7631 | 48.57% | 0.3981 |
++| **CNN Pura (EfficientNet-B0)** | 4,016,515 | 8,967 | 16.05 MB | 5.30 ms | 85.92% | 0.7790 | 49.12% | 0.3944 |
++| **MobileViT (MobileViT-small)** | 4,942,119 | 4,942,119 | 20.06 MB | 19.21 ms | 84.65% | 0.7569 | 47.17% | 0.3824 |
+ 
+ ## Sección Crítica: Resultados Desfavorables (Bloques B3, E1, E4, E6, F4)
+ 
+@@ -32,10 +32,9 @@
+ - **Sobrepredicción Extrema de Asco en FER (Ratio 3.36x):** El modelo predice 373 muestras como Asco (frente a 111 reales, 49 verdaderos positivos, recall 44.14%), confundiéndose predominantemente con Angry (109 casos), Fear (72), Sad (63) y Neutral (51).
+ - **Sobrepredicción de Sorpresa en FER (Ratio 2.22x):** Se sobrepredice en un factor de 2.22x en dominio cruzado.
+ - **E3 Aumentó la Sobrepredicción:** El ajuste post-hoc de logits aumentó el ratio de Disgust en FER de **3.36x a 3.94x**, sin mitigar el sesgo fuera de dominio.
+-- **Desempeño de la CNN Pura:** La CNN pura (EfficientNet-B0) alcanzó 85.92% en RAF-DB (+1.76 pp sobre el híbrido 84.16%, McNemar $p=0.0039$), mientras que en FER-2013 obtuvo 49.12% (+0.56 pp puntual sobre 48.57% del híbrido). No obstante, el intervalo de confianza bootstrap 95% [-0.29 pp, +1.42 pp] incluye el cero, y la CNN exhibió un ratio de Disgust aún más desbalanceado (4.58x vs 3.36x) y menor F1-macro (0.3944 vs 0.3981), evidenciando que bajo una sola semilla (42) no existe fundamento estadístico para sostener una ventaja generalizada de una arquitectura sobre otra.
++- **Desempeño de la CNN Pura:** La CNN pura (EfficientNet-B0) alcanzó 85.92% en RAF-DB (+1.76 pp sobre el híbrido 84.16%, McNemar $p=0.0043$), mientras que en FER-2013 obtuvo 49.12% (+0.56 pp puntual sobre 48.57% del híbrido). No obstante, el intervalo de confianza bootstrap 95% [-0.29 pp, +1.42 pp] incluye el cero, y la CNN exhibió un ratio de Disgust aún más desbalanceado (4.58x vs 3.36x) y menor F1-macro (0.3944 vs 0.3981), evidenciando que bajo una sola semilla (42) no existe fundamento estadístico para sostener una ventaja generalizada de una arquitectura sobre otra.
+ 
+ ## Estado de Despliegue y Limitaciones Pendientes
+ 
+ - La sobrepredicción de emociones minoritarias en imágenes fuera de dominio persiste como una limitación fundamental.
+ - El bug de clasificación errónea de rostros neutrales en cámara web **no cuenta con validación empírica en el navegador real**.
+-- La tesis concluye su fase experimental con la presente evaluación empírica.
+
+--- backup/round_G_final/reports/informe_final_consolidado.md
++++ reports/informe_final_consolidado.md
+@@ -3,7 +3,7 @@
+ **Proyecto de Titulación:** Reconocimiento de Expresiones Faciales (FER) en Edge Computing.
+ **Auditoría Metodológica:** Cierre de Fases 3 a 6 (Octubre 2026).
+ **Estado:** BORRADOR PARA REVISIÓN
+-**Regla R1:** Trazabilidad formal verificada por el Verificador de Consistencia v5 desde archivos primarios en `results/`.
++**Regla R1:** Trazabilidad formal verificada por el Verificador de Consistencia v6 desde archivos primarios en `results/`.
+ 
+ ## 1. Resumen Ejecutivo y Métricas Oficiales de Despliegue
+ 
+@@ -14,6 +14,7 @@
+ - **Tamaño en Disco:** **60.63 MiB (63.58 MB)**.
+ - **Latencia Titular Web (Node WASM monohilo):** **118.52 ms** (~8.4 FPS). Latencia CPU nativa host: 8.68 ms como referencia.
+ 
++### Tabla 1: Métricas Oficiales de Despliegue (Inferencia Oficial ONNX Runtime CPU FP32)
+ | Partición | Exactitud Oficial (IC 95%) | F1-Macro Oficial | Log-Loss | ECE (15 Bins) | Disgust Ratio | Surprise Ratio |
+ | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+ | **RAF-DB Test (In-Domain)** | **84.22% [82.95%, 85.53%]** | **0.7639** | 0.5260 | 0.0363 | 1.0562 | 1.0030 |
+@@ -21,14 +22,14 @@
+ 
+ ## 2. Auditoría de la Línea Base Histórica (Fase 1 y Bloques A6, E5)
+ 
+-- **Train Accuracy Línea Base:** **89.43%** (la cifra preliminar tenía ORIGEN NO IDENTIFICADO y fue suprimida).
+-- **Val Accuracy Línea Base:** **76.24%** (la cifra preliminar tenía ORIGEN NO IDENTIFICADO y fue suprimida).
+-- **RAF-DB Test Línea Base:** **75.78%** (la cifra preliminar tenía ORIGEN NO IDENTIFICADO y fue suprimida). F1 Disgust = 0.3760.
++- **Train Accuracy Línea Base:** **89.43%**.
++- **Val Accuracy Línea Base:** **76.24%**.
++- **RAF-DB Test Línea Base:** **75.78%** (F1 Disgust = 0.3760).
+ - **FER-2013 Test Línea Base:** **42.35%**.
+ 
+ ## 3. Desglose Exhaustivo de Falsos Positivos de Asco (Modelo Final Nuevo) (Bloques A7, E1)
+ 
+-En FER-2013 Test ($N=7178$), el modelo final predijo **373** muestras como Asco (frente a 111 reales, ratio **3.36x**), con **49 verdaderos positivos** (recall **44.14%**). La procedencia por clase real es:
++En FER-2013 Test ($N=7178$), el modelo final predijo **373** muestras como Asco (frente a 111 reales, ratio **3.36x**), con **49 verdaderos positivos** (recall **44.14%**). Las cuentas por clase real suman exactamente 373 muestras predichas:
+ - **Angry:** 109 imágenes (29.2%)
+ - **Disgust:** 49 imágenes (13.1%)
+ - **Fear:** 72 imágenes (19.3%)
+@@ -49,8 +50,8 @@
+ ## 4. Comparación de Tres Familias (Bloques C3, E4, F1, F7)
+ 
+ Bajo la misma receta de entrenamiento de T21 (hasta 35 épocas, paciencia 6, CB loss, semilla 42):
+-- **CNN Pura (EfficientNet-B0):** RAF Acc = **85.92%** | FER Acc = **49.12%** | Parámetros: 4,016,515 | Tamaño: 15.31 MiB (16.05 MB) | Latencia CPU Nativa: **5.30 ms** | Épocas: 32 ejecutadas (mejor: 26).
+-- **MobileViT-small:** RAF Acc = **80.90%** | FER Acc = **47.17%** | Parámetros: 4,942,119 | Tamaño: 19.13 MiB (20.06 MB) | Latencia CPU Nativa: **19.21 ms** | Épocas: 21 ejecutadas (mejor: 15).
++- **CNN Pura (EfficientNet-B0):** RAF Acc = **85.92%** | FER Acc = **49.12%** | Parámetros: 4,016,515 (8,967 entrenables en Etapa A) | Tamaño: 15.31 MiB (16.05 MB) | Latencia CPU Nativa: **5.30 ms** | Épocas: 32 ejecutadas (mejor: 26).
++- **MobileViT-small:** RAF Acc = **84.65%** | FER Acc = **47.17%** | Parámetros: 4,942,119 (4,942,119 entrenables en Etapa A) | Tamaño: 19.13 MiB (20.06 MB) | Latencia CPU Nativa: **19.21 ms** | Épocas: 21 ejecutadas (mejor: 15).
+ - **Híbrido:** RAF Acc = **84.16%** | FER Acc = **48.57%** | Parámetros: 15,889,283 (11,881,735 entrenables en Etapa A) | Tamaño: 60.63 MiB (63.58 MB) | Latencia CPU Nativa: **8.68 ms** | Épocas: 30 ejecutadas (mejor: 24).
+ - **Tasas de Confusión Neutral Reconciliadas:** Híbrido FER Neutral->Disgust **51/1233 (4.14%)**, Surprise **198/1233 (16.06%)**; CNN Pura FER Neutral->Disgust **63/1233 (5.11%)**, Surprise **210/1233 (17.03%)**; MobileViT FER Neutral->Disgust **58/1233 (4.70%)**, Surprise **187/1233 (15.17%)**.
+ - **Declaración Conforme a Reglas E4 y F9:** La diferencia puntual entre CNN e Híbrido en FER (+0.56 pp) cruza el cero en el IC bootstrap 95% [-0.29 pp, +1.42 pp], y la CNN presenta desventajas en FER (ratio Disgust 4.58x frente a 3.36x del híbrido). Al basarse en una sola corrida (semilla 42), las diferencias estocásticas no permiten afirmar una ventaja generalizada de una arquitectura sobre otra.
+

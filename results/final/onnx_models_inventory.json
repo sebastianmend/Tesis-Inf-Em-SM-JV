@@ -1,0 +1,74 @@
+[
+  {
+    "relative_path": "models/best_ft_hibrido_v2.onnx",
+    "size_bytes": 63580272,
+    "size_mb": 60.63,
+    "sha256": "cdf7753f516db0952b620fefa66d387620702f7345b4a6485d15d4e8fa14fca0",
+    "parameters": 15868275,
+    "opset_version": 14,
+    "ir_version": 7
+  },
+  {
+    "relative_path": "models/fer_model_final.onnx",
+    "size_bytes": 63328872,
+    "size_mb": 60.4,
+    "sha256": "c741e52506b5b9fca24698f3feaf6d7fd3c612ae362a6bbd64cc6209d8c37245",
+    "parameters": 15805555,
+    "opset_version": 14,
+    "ir_version": 7
+  },
+  {
+    "relative_path": "models/final/best_model_trial21_seed42.onnx",
+    "size_bytes": 63580262,
+    "size_mb": 60.63,
+    "sha256": "2156308f864e2d065f4baa7ccfff0cd3d765543a125cd1f4e15beaeddefb6677",
+    "parameters": 15868275,
+    "opset_version": 14,
+    "ir_version": 7
+  },
+  {
+    "relative_path": "models/final/mobilevit.onnx",
+    "size_bytes": 20054709,
+    "size_mb": 19.13,
+    "sha256": "da8fabe4760840fb2e92a8ee76062f12a8063106e88c3f7dc40d0a2ca8bd14f4",
+    "parameters": 4935991,
+    "opset_version": 14,
+    "ir_version": 7
+  },
+  {
+    "relative_path": "models/final/pure_cnn.onnx",
+    "size_bytes": 16056054,
+    "size_mb": 15.31,
+    "sha256": "baa7ca3a3139b16197e6e39b8d00de39010accf2c213d993cdcea0c4309f982f",
+    "parameters": 3995507,
+    "opset_version": 14,
+    "ir_version": 7
+  },
+  {
+    "relative_path": "models/final/test_cpu_export.onnx",
+    "size_bytes": 63565949,
+    "size_mb": 60.62,
+    "sha256": "830752a56b647928a451a760eae63293dba819b623280a023bc836cb8b0150a3",
+    "parameters": 15868275,
+    "opset_version": 14,
+    "ir_version": 7
+  },
+  {
+    "relative_path": "results/final/archive_v0_variant/best_model_trial21_seed42.onnx",
+    "size_bytes": 63580272,
+    "size_mb": 60.63,
+    "sha256": "bf87638ceaf5b030d954badd498ef90fa0c20d8638fad89797b6b8deb8456b5c",
+    "parameters": 15868275,
+    "opset_version": 14,
+    "ir_version": 7
+  },
+  {
+    "relative_path": "static/models/best_ft_hibrido_v2.onnx",
+    "size_bytes": 63580272,
+    "size_mb": 60.63,
+    "sha256": "cdf7753f516db0952b620fefa66d387620702f7345b4a6485d15d4e8fa14fca0",
+    "parameters": 15868275,
+    "opset_version": 14,
+    "ir_version": 7
+  }
+]

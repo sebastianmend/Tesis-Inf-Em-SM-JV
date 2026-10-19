@@ -1,0 +1,38 @@
+{
+  "backend": "pytorch_gpu_tf32",
+  "best_tau_calibrated_on_val": 0.55,
+  "raf_test": {
+    "baseline": {
+      "accuracy": 0.8422425032594524,
+      "f1_macro": 0.7638643393450714,
+      "disgust_ratio": 1.05625,
+      "disgust_recall": 0.58125
+    },
+    "adjusted": {
+      "accuracy": 0.8373533246414603,
+      "f1_macro": 0.7618811708831082,
+      "disgust_ratio": 1.3125,
+      "disgust_recall": 0.65
+    }
+  },
+  "fer_test": {
+    "baseline": {
+      "accuracy": 0.48578991362496515,
+      "f1_macro": 0.3983238552073206,
+      "disgust_ratio": 3.3603603603603602,
+      "disgust_recall": 0.44144144144144143
+    },
+    "adjusted": {
+      "accuracy": 0.48286430760657567,
+      "f1_macro": 0.4031822645967028,
+      "disgust_ratio": 3.936936936936937,
+      "disgust_recall": 0.4774774774774775
+    }
+  },
+  "generated_by": "scripts/run_fase6_experiments.py",
+  "generated_at": "2026-10-15T21:31:12.958318+00:00",
+  "input_hashes": {
+    "results/final/final_model_preds_raf.npz": "edc205fa367baa3e5bee7906474deb2a25ae9a4b6ca8e748453dc185686a0392",
+    "results/final/final_model_preds_fer.npz": "4cc9a854ba0748ecdf1f36c296b06fcb54859d22aa1f48e48070af21b76f939b"
+  }
+}

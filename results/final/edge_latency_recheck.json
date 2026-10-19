@@ -1,0 +1,40 @@
+{
+  "model_path": "models/final/best_model_trial21_seed42.onnx",
+  "provider": "CPUExecutionProvider",
+  "batch_size": 1,
+  "warmup_runs": 25,
+  "benchmark_runs": 250,
+  "onnxruntime_version": "1.27.0",
+  "cpu_count": 20,
+  "available_providers": [
+    "AzureExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "runs": [
+    {
+      "run_id": 1,
+      "median_ms": 8.352900003956165,
+      "p95_ms": 9.186370002134936,
+      "mean_ms": 8.422356400173157,
+      "std_ms": 0.4984391034700129
+    },
+    {
+      "run_id": 2,
+      "median_ms": 8.624250000139,
+      "p95_ms": 9.636760003195377,
+      "mean_ms": 8.713828799605835,
+      "std_ms": 0.6207762934518848
+    },
+    {
+      "run_id": 3,
+      "median_ms": 8.518499998899642,
+      "p95_ms": 9.63380000212055,
+      "mean_ms": 8.642683999962173,
+      "std_ms": 0.7793680375602079
+    }
+  ],
+  "summary": {
+    "overall_median_of_medians_ms": 8.518499998899642,
+    "overall_mean_of_medians_ms": 8.49855000099827
+  }
+}

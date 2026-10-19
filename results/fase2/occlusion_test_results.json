@@ -1,0 +1,117 @@
+{
+  "none": {
+    "accuracy": 0.757496740547588,
+    "surprise": {
+      "precision": 0.7708333333333334,
+      "recall": 0.7872340425531915,
+      "f1": 0.7789473684210526,
+      "pred_count": 336,
+      "real_count": 329,
+      "pred_real_ratio": 1.0212765957446808
+    },
+    "disgust": {
+      "precision": 0.3760330578512397,
+      "recall": 0.56875,
+      "f1": 0.4527363184079602,
+      "pred_count": 242,
+      "real_count": 160,
+      "pred_real_ratio": 1.5125
+    },
+    "pred_distribution": {
+      "Angry": 118,
+      "Disgust": 242,
+      "Fear": 59,
+      "Happy": 1021,
+      "Neutral": 707,
+      "Sad": 585,
+      "Surprise": 336
+    }
+  },
+  "bottom": {
+    "accuracy": 0.60625814863103,
+    "surprise": {
+      "precision": 0.6287625418060201,
+      "recall": 0.5714285714285714,
+      "f1": 0.5987261146496815,
+      "pred_count": 299,
+      "real_count": 329,
+      "pred_real_ratio": 0.9088145896656535
+    },
+    "disgust": {
+      "precision": 0.18285714285714286,
+      "recall": 0.6,
+      "f1": 0.28029197080291973,
+      "pred_count": 525,
+      "real_count": 160,
+      "pred_real_ratio": 3.28125
+    },
+    "pred_distribution": {
+      "Angry": 65,
+      "Disgust": 525,
+      "Fear": 57,
+      "Happy": 1004,
+      "Neutral": 567,
+      "Sad": 551,
+      "Surprise": 299
+    }
+  },
+  "middle": {
+    "accuracy": 0.6704693611473272,
+    "surprise": {
+      "precision": 0.6843971631205674,
+      "recall": 0.5866261398176292,
+      "f1": 0.6317512274959084,
+      "pred_count": 282,
+      "real_count": 329,
+      "pred_real_ratio": 0.8571428571428571
+    },
+    "disgust": {
+      "precision": 0.2572614107883817,
+      "recall": 0.3875,
+      "f1": 0.3092269326683292,
+      "pred_count": 241,
+      "real_count": 160,
+      "pred_real_ratio": 1.50625
+    },
+    "pred_distribution": {
+      "Angry": 46,
+      "Disgust": 241,
+      "Fear": 60,
+      "Happy": 1191,
+      "Neutral": 662,
+      "Sad": 586,
+      "Surprise": 282
+    }
+  },
+  "top": {
+    "accuracy": 0.64374185136897,
+    "surprise": {
+      "precision": 0.8191489361702128,
+      "recall": 0.46808510638297873,
+      "f1": 0.5957446808510638,
+      "pred_count": 188,
+      "real_count": 329,
+      "pred_real_ratio": 0.5714285714285714
+    },
+    "disgust": {
+      "precision": 0.23232323232323232,
+      "recall": 0.575,
+      "f1": 0.33093525179856115,
+      "pred_count": 396,
+      "real_count": 160,
+      "pred_real_ratio": 2.475
+    },
+    "pred_distribution": {
+      "Angry": 149,
+      "Disgust": 396,
+      "Fear": 41,
+      "Happy": 944,
+      "Neutral": 610,
+      "Sad": 740,
+      "Surprise": 188
+    }
+  },
+  "generated_by": "scripts/reproduce_discrepancies.py",
+  "generated_at": "2026-10-15T21:31:12.782575+00:00",
+  "input_hashes": {}
+}

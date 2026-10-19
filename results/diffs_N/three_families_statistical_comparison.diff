@@ -1,0 +1,51 @@
+diff --git "a/C:\\Users\\Usuario\\Documents\\Universidad\\Tesis\\Code\\Tesis-Inf-Em-SM-JV\\backup\\round_H_final\\results\\final\\three_families_statistical_comparison.json" "b/C:\\Users\\Usuario\\Documents\\Universidad\\Tesis\\Code\\Tesis-Inf-Em-SM-JV\\results\\final\\three_families_statistical_comparison.json"
+index 769a7962e..cf99c1b77 100644
+--- "a/C:\\Users\\Usuario\\Documents\\Universidad\\Tesis\\Code\\Tesis-Inf-Em-SM-JV\\backup\\round_H_final\\results\\final\\three_families_statistical_comparison.json"
++++ "b/C:\\Users\\Usuario\\Documents\\Universidad\\Tesis\\Code\\Tesis-Inf-Em-SM-JV\\results\\final\\three_families_statistical_comparison.json"
+@@ -1,11 +1,12 @@
+ {
+   "generated_by": "scripts/recompute_families_from_predictions.py",
+-  "generated_at": "2026-10-15T21:29:33.052452+00:00",
++  "generated_at": "2026-10-16T13:40:31.436720+00:00",
+   "input_hashes": {
+     "model_Hibrido_sha256": "2156308f864e2d065f4baa7ccfff0cd3d765543a125cd1f4e15beaeddefb6677",
+     "model_PureCNN_sha256": "baa7ca3a3139b16197e6e39b8d00de39010accf2c213d993cdcea0c4309f982f",
+     "model_MobileViT_sha256": "da8fabe4760840fb2e92a8ee76062f12a8063106e88c3f7dc40d0a2ca8bd14f4"
+   },
++  "backend": "onnx_cpu_fp32",
+   "protocol": "Auditor\u00eda estad\u00edstica de 3 familias evaluadas en ONNX Runtime CPU sobre RAF-DB Test (N=3068) y FER-2013 Test (N=7178)",
+   "parameter_counting_method": "sum(p.numel() for p in model.parameters()) unificado para todas las arquitecturas",
+   "epochs_distinction": "Separaci\u00f3n expl\u00edcita entre \u00e9pocas ejecutadas (detenci\u00f3n por early stopping) y mejor \u00e9poca (checkpoint restaurado de mejor val_f1_macro)",
+@@ -13,6 +14,7 @@
+   "families": {
+     "Hibrido": {
+       "name": "H\u00edbrido (EfficientNet-B0 + Transformer)",
++      "backend": "onnx_cpu_fp32",
+       "params": 15889283,
+       "params_trainable_stage_a": 11881735,
+       "epochs_executed": 30,
+@@ -328,6 +330,7 @@
+     },
+     "PureCNN": {
+       "name": "CNN Pura (EfficientNet-B0)",
++      "backend": "onnx_cpu_fp32",
+       "params": 4016515,
+       "params_trainable_stage_a": 8967,
+       "epochs_executed": 32,
+@@ -643,6 +646,7 @@
+     },
+     "MobileViT": {
+       "name": "ViT (MobileViT-small)",
++      "backend": "onnx_cpu_fp32",
+       "params": 4942119,
+       "params_trainable_stage_a": 4942119,
+       "epochs_executed": 21,
+@@ -958,6 +962,8 @@
+     },
+     "MobileViT_RoundG_RGB": {
+       "name": "ViT (MobileViT-small) [Evaluaci\u00f3n Round G sin Grayscale]",
++      "status": "descartada",
++      "backend": "onnx_cpu_fp32",
+       "raf_test": {
+         "accuracy": 0.8089960886571056,
+         "accuracy_percentage": 80.9,

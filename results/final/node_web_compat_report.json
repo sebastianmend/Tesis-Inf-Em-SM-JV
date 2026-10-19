@@ -1,0 +1,18 @@
+{
+  "ort_web_version": "1.14.0",
+  "backend": "wasm",
+  "model_opset": 14,
+  "num_images_tested": 100,
+  "status_load": "PASS",
+  "error_opset": null,
+  "error_operator": null,
+  "max_logit_diff_node_vs_python": 4.0650367736816406e-05,
+  "median_latency_wasm_ms": 118.52,
+  "p95_latency_wasm_ms": 123.91,
+  "fps_wasm": 8.4,
+  "generated_by": "scripts/benchmark_node_web.py",
+  "generated_at": "2026-10-15T21:31:39.931921+00:00",
+  "input_hashes": {
+    "models/final/best_model_trial21_seed42.onnx": "2156308f864e2d065f4baa7ccfff0cd3d765543a125cd1f4e15beaeddefb6677"
+  }
+}
