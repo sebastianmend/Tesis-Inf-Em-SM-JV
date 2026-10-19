@@ -194,6 +194,8 @@
         const reportContent = document.getElementById('report-content');
         
         const emotionDict = ["Enojo", "Asco", "Miedo", "Felicidad", "Neutral", "Tristeza", "Sorpresa"];
+        // Modelo de despliegue: CNN pura EfficientNet-B0 (results/final/three_families_statistical_comparison.json)
+        const FER_MODEL_URL = '/static/models/pure_cnn.onnx';
         
         // --- State Variables ---
         let faceLandmarker, onnxSession;
@@ -410,7 +412,7 @@
                 });
                 
                 startBtn.innerText = "Cargando Modelo ONNX...";
-                onnxSession = await ort.InferenceSession.create('/static/models/best_ft_hibrido_v2.onnx', { executionProviders: ['wasm'] });
+                onnxSession = await ort.InferenceSession.create(FER_MODEL_URL, { executionProviders: ['wasm'] });
                 
                 startBtn.innerText = "Iniciar Entrevista";
                 startBtn.disabled = false;
@@ -463,7 +465,8 @@
                     const mean = [0.485, 0.456, 0.406], std = [0.229, 0.224, 0.225];
                     
                     for (let i = 0; i < 224 * 224; i++) {
-                        const gray = (0.299*imgData[i*4] + 0.587*imgData[i*4+1] + 0.114*imgData[i*4+2]) / 255.0; 
+                        // Fórmula entera de PIL (ITU-R BT.601), idéntica a transforms.Grayscale del entrenamiento
+                        const gray = ((19595*imgData[i*4] + 38470*imgData[i*4+1] + 7471*imgData[i*4+2] + 32768) >> 16) / 255.0;
                         float32Data[i] = (gray - mean[0]) / std[0];                   
                         float32Data[i + 50176] = (gray - mean[1]) / std[1];         
                         float32Data[i + 100352] = (gray - mean[2]) / std[2];     
