@@ -1,5 +1,10 @@
 import os
 import json
+import glob
+from dotenv import load_dotenv
+
+# Cargar variables de entorno desde archivo .env si existe
+load_dotenv()
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
@@ -30,6 +35,42 @@ class ChatRequest(BaseModel):
 @app.get("/", response_class=HTMLResponse)
 async def read_root(request: Request):
     return templates.TemplateResponse(request=request, name="index.html")
+
+@app.get("/api/models")
+async def list_models():
+    """Lista los modelos ONNX disponibles en static/models/ para el selector de pruebas."""
+    models_dir = os.path.join(BASE_DIR, "static", "models")
+    onnx_files = glob.glob(os.path.join(models_dir, "*.onnx"))
+    models = []
+    # Descripciones corregidas según tesis (arquitectura EfficientNet-B0, métricas RAF-DB reales)
+    descriptions = {
+        "pure_cnn.onnx":
+            "#1 🏆 Pure CNN · EfficientNet-B0 — Modelo desplegado | RAF-DB 85.92% | F1 0.7790",
+        "mobilevit.onnx":
+            "#2 MobileViT-Small · EfficientNet-B0 — | RAF-DB 84.65% | F1 0.7569",
+        "best_model_trial21_seed42.onnx":
+            "#3 Híbrido Trial 21 · EfficientNet-B0 + Transformer 1 capa — Ganador Optuna v2 | RAF-DB 84.16% | F1 0.7631",
+        "best_ft_hibrido_v2.onnx":
+            "#4 Híbrido V2 · EfficientNet-B0 + Transformer 1 capa — Campeón manual | RAF-DB 75.78% | F1 0.6734",
+        "fer_model_final.onnx":
+            "#5 Híbrido V1 · Sin codificación posicional — Línea base original | RAF-DB 61.80% | F1 0.5460",
+    }
+    # Orden por ranking de tesis (#1 mejor → #5 peor)
+    ranking_order = list(descriptions.keys())
+    def sort_key(p):
+        fn = os.path.basename(p)
+        return ranking_order.index(fn) if fn in ranking_order else len(ranking_order)
+    for path in sorted(onnx_files, key=sort_key):
+        filename = os.path.basename(path)
+        # MB decimales (÷ 1 000 000) — igual que lo reportado en el Capítulo 4
+        size_mb = round(os.path.getsize(path) / (1_000_000), 2)
+        models.append({
+            "filename": filename,
+            "url": f"/static/models/{filename}",
+            "label": descriptions.get(filename, filename),
+            "size_mb": size_mb
+        })
+    return {"models": models}
 
 @app.post("/api/chat")
 async def chat_endpoint(data: ChatRequest):

@@ -93,6 +93,89 @@
         .report-box p, .report-box li { font-size: 1.1rem; }
         
         canvas { display: none; }
+
+        /* ── Model Selector Panel ── */
+        .model-selector-panel {
+            background: linear-gradient(135deg, #1e293b 0%, #0f2038 100%);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 14px;
+            width: 100%;
+        }
+        .model-selector-panel h4 {
+            margin: 0 0 10px 0;
+            font-size: 0.8rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #38bdf8;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .model-selector-panel h4 .badge-test {
+            background: #f59e0b;
+            color: #0f172a;
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 4px;
+            letter-spacing: 0.05em;
+        }
+        #model-select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: #0f172a;
+            color: #f8fafc;
+            border: 1px solid #475569;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: border-color 0.2s;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 36px;
+        }
+        #model-select:focus { outline: none; border-color: #38bdf8; }
+        #model-select:disabled { opacity: 0.5; cursor: not-allowed; }
+        .model-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            font-size: 0.78rem;
+            color: #94a3b8;
+            min-height: 20px;
+        }
+        .model-meta .size-badge {
+            background: #1e3a4f;
+            color: #38bdf8;
+            border-radius: 4px;
+            padding: 2px 7px;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+        .model-load-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 0.78rem;
+            font-weight: 500;
+        }
+        .status-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: #475569;
+            flex-shrink: 0;
+            transition: background 0.3s;
+        }
+        .status-dot.loading { background: #f59e0b; animation: blink 0.8s infinite alternate; }
+        .status-dot.ok { background: #10b981; }
+        .status-dot.error { background: #ef4444; }
+        @keyframes blink { from { opacity: 0.4; } to { opacity: 1; } }
     </style>
 </head>
 <body>
@@ -122,6 +205,23 @@
                 <!-- Controles Previos a la Entrevista -->
                 <div id="pre-interview-controls" style="width: 100%;">
                     <h3 style="color:#38bdf8; margin-top:0;">Configurar Sesión</h3>
+
+                    <!-- ── Selector de Modelo (Modo Prueba) ── -->
+                    <div class="model-selector-panel">
+                        <h4>🧠 Modelo FER <span class="badge-test">MODO PRUEBA</span></h4>
+                        <select id="model-select" disabled>
+                            <option value="">Cargando modelos disponibles...</option>
+                        </select>
+                        <div class="model-meta">
+                            <span id="model-size" class="size-badge" style="display:none;"></span>
+                            <span id="model-desc"></span>
+                        </div>
+                        <div class="model-load-status">
+                            <span class="status-dot" id="model-status-dot"></span>
+                            <span id="model-status-text" style="color:#94a3b8;">Esperando inicialización...</span>
+                        </div>
+                    </div>
+
                     <select id="duration-select" style="padding: 10px; width: 100%; margin-bottom:15px; border-radius: 8px; background: #334155; color: white; border: none;">
                         <option value="1200">20 Minutos</option>
                         <option value="1800">30 Minutos</option>
@@ -194,7 +294,87 @@
         const reportContent = document.getElementById('report-content');
         
         const emotionDict = ["Enojo", "Asco", "Miedo", "Felicidad", "Neutral", "Tristeza", "Sorpresa"];
-        
+
+        // --- Model Selector State ---
+        const modelSelect    = document.getElementById('model-select');
+        const modelSizeBadge = document.getElementById('model-size');
+        const modelDesc      = document.getElementById('model-desc');
+        const modelStatusDot = document.getElementById('model-status-dot');
+        const modelStatusTxt = document.getElementById('model-status-text');
+        let availableModels  = [];   // populated from /api/models
+        let selectedModelUrl = '';   // URL del modelo actualmente cargado
+
+        function setModelStatus(state, text) {
+            modelStatusDot.className = 'status-dot ' + state;  // '', 'loading', 'ok', 'error'
+            modelStatusTxt.style.color = state === 'error' ? '#ef4444' : state === 'ok' ? '#10b981' : '#f59e0b';
+            modelStatusTxt.innerText = text;
+        }
+
+        async function populateModelSelector() {
+            try {
+                const res  = await fetch('/api/models');
+                const data = await res.json();
+                availableModels = data.models;
+
+                modelSelect.innerHTML = '';
+                availableModels.forEach((m, i) => {
+                    const opt = document.createElement('option');
+                    opt.value = m.url;
+                    opt.dataset.size  = m.size_mb;
+                    opt.dataset.label = m.label;
+                    opt.textContent   = m.label;
+                    modelSelect.appendChild(opt);
+                });
+
+                // Seleccionar pure_cnn.onnx por defecto si existe
+                const defaultIdx = availableModels.findIndex(m => m.filename === 'pure_cnn.onnx');
+                if (defaultIdx >= 0) modelSelect.selectedIndex = defaultIdx;
+
+                modelSelect.disabled = false;
+                updateModelMeta();
+
+                modelSelect.addEventListener('change', async () => {
+                    await reloadOnnxModel(modelSelect.value);
+                });
+            } catch (err) {
+                console.error('Error cargando lista de modelos:', err);
+                modelSelect.innerHTML = '<option value="">Error al cargar modelos</option>';
+                setModelStatus('error', 'No se pudo obtener la lista de modelos');
+            }
+        }
+
+        function updateModelMeta() {
+            const opt = modelSelect.selectedOptions[0];
+            if (!opt) return;
+            const sizeMb = opt.dataset.size;
+            modelSizeBadge.style.display = sizeMb ? 'inline' : 'none';
+            modelSizeBadge.innerText = `${sizeMb} MB`;
+            modelDesc.innerText = opt.dataset.label || '';
+        }
+
+        async function reloadOnnxModel(url) {
+            if (!url || url === selectedModelUrl) return;
+            setModelStatus('loading', 'Cargando modelo...');
+            startBtn.disabled = true;
+            startBtn.innerText = 'Cargando modelo...';
+            modelSelect.disabled = true;
+            try {
+                onnxSession = await ort.InferenceSession.create(url, { executionProviders: ['wasm'] });
+                selectedModelUrl = url;
+                updateModelMeta();
+                setModelStatus('ok', `Modelo listo ✓`);
+                startBtn.innerText = 'Iniciar Entrevista';
+                startBtn.disabled = false;
+                startBtn.onclick = startInterview;
+            } catch (err) {
+                console.error('Error cargando ONNX:', err);
+                setModelStatus('error', 'Error al cargar: ' + err.message);
+                startBtn.innerText = 'Error al cargar modelo';
+            } finally {
+                modelSelect.disabled = false;
+            }
+        }
+
         // --- State Variables ---
         let faceLandmarker, onnxSession;
         let isInferring = false, isInterviewActive = false;
@@ -409,12 +589,13 @@
                     outputFaceBlendshapes: false, runningMode: "VIDEO", numFaces: 1
                 });
                 
+                startBtn.innerText = "Descargando lista de modelos...";
+                await populateModelSelector();
+
+                // Cargar el modelo seleccionado por defecto
                 startBtn.innerText = "Cargando Modelo ONNX...";
-                onnxSession = await ort.InferenceSession.create('/static/models/best_ft_hibrido_v2.onnx', { executionProviders: ['wasm'] });
-                
-                startBtn.innerText = "Iniciar Entrevista";
-                startBtn.disabled = false;
-                startBtn.onclick = startInterview;
+                await reloadOnnxModel(modelSelect.value);
+
                 endBtn.onclick = endInterview;
                 
                 initAudioSystem();
