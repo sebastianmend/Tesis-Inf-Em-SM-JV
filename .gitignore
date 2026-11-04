@@ -148,6 +148,7 @@ preprocessing_parity_v2/
 results/final/node_compat_100_inputs.json
 results/final/archive_v0_variant/*.onnx
 results/final/archive_v0_variant/*.pth
+# Nota: wasm_benchmark_all_models.json y wasm_benchmark_all_models.csv SÍ se versionan
 
 # Bases de datos de Optuna (pueden crecer mucho)
 *.db
@@ -157,9 +158,11 @@ eval_test*.log
 train_final*.log
 
 # Carpeta static/models (se versionan solo los indispensables para la app web)
+# M1 (pure_cnn.onnx) es el modelo desplegado por defecto; M4 el mejor híbrido.
+# Los demás (M2, M3) son grandes y se sincronizan en tiempo de ejecución con sync_static_models().
 static/models/*.onnx
 !static/models/pure_cnn.onnx
-!static/models/best_ft_hibrido_v2.onnx
+!static/models/best_model_trial21_seed42.onnx
 
 # Scripts de extracción temporales
 extract_preview.py

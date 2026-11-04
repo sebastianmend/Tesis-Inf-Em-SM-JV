@@ -1,0 +1,5 @@
+id,name,filename,file_size_mb,input_size,num_runs,median_ms,p95_ms,p99_ms,mean_ms,std_ms,fps_wasm,occupancy_500ms_pct
+M1,"Pure CNN (EfficientNet-B0)",pure_cnn.onnx,16.06,224,100,32.74,34.45,43.25,33.11,1.4,30.5,6.5
+M2,"MobileViT-Small",mobilevit.onnx,20.05,256,100,97,108.59,117.38,98.28,4.37,10.3,19.4
+M4,"Híbrido V2 Trial 21",best_model_trial21_seed42.onnx,63.58,224,100,56.31,60.17,80.95,57.04,3.24,17.8,11.3
+M3,"Híbrido V2 Campeón Manual",best_ft_hibrido_v2.onnx,63.58,224,100,57.29,59.41,72.46,57.7,2.47,17.5,11.5

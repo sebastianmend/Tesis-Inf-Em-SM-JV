@@ -25,7 +25,10 @@ os.makedirs(STATIC_MODELS_DIR, exist_ok=True)
 
 def sync_static_models():
     """Garantiza que los cuatro modelos de la tesis (M1-M4) estén disponibles
-    en static/models/ enlazándolos o copiándolos desde models/ o models/final/."""
+    en static/models/ copiándolos desde models/ o models/final/.
+    Se usa shutil.copy2 (copia real, nunca enlace simbólico) para que
+    StaticFiles de Starlette pueda servirlos sin necesitar follow_symlinks=True."""
+    import shutil
     sources = {
         "pure_cnn.onnx": [
             os.path.join(BASE_DIR, "models", "final", "pure_cnn.onnx"),
@@ -46,21 +49,20 @@ def sync_static_models():
     }
     for filename, candidates in sources.items():
         dst = os.path.join(STATIC_MODELS_DIR, filename)
+        # Si ya existe como enlace simbólico, eliminarlo y reemplazar con copia real
+        if os.path.islink(dst):
+            os.unlink(dst)
         if not os.path.exists(dst):
             for src in candidates:
-                if os.path.exists(src):
-                    try:
-                        rel_src = os.path.relpath(src, STATIC_MODELS_DIR)
-                        os.symlink(rel_src, dst)
-                    except (OSError, NotImplementedError):
-                        import shutil
-                        shutil.copy2(src, dst)
+                if os.path.exists(src) and not os.path.islink(src):
+                    shutil.copy2(src, dst)
                     break
 
 # Sincronización automática de modelos al arrancar
 sync_static_models()
 
 # Montar archivos estáticos para que el Frontend pueda descargar el ONNX y otros assets
+# follow_symlinks=True no es necesario porque sync_static_models() siempre copia (shutil.copy2)
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 templates = Jinja2Templates(directory="templates")
