@@ -195,6 +195,7 @@
                 <div class="metrics-bar">
                     <div class="metric">Emoción: <span id="emotion-lbl" style="color: #6ee7b7;">Cargando Modelos...</span></div>
                     <div class="metric">Atención: <span id="gaze-lbl" style="color: #fde047;">Cargando Modelos...</span></div>
+                    <div class="metric">Latencia WASM: <span id="camera-latency-lbl" style="color: #38bdf8;">-- ms</span></div>
                 </div>
             </div>
 
@@ -214,12 +215,21 @@
                         </select>
                         <div class="model-meta">
                             <span id="model-size" class="size-badge" style="display:none;"></span>
+                            <span id="model-input-meta" class="size-badge" style="background:#334155; color:#cbd5e1; display:none;"></span>
                             <span id="model-desc"></span>
+                        </div>
+                        <div class="model-meta" style="margin-top:6px; font-size:0.75rem; color:#94a3b8; display:flex; align-items:center; justify-content:space-between;">
+                            <span>⏱️ Latencia en vivo: <strong id="wasm-latency-badge" style="color:#38bdf8;">-- ms</strong></span>
+                            <span id="wasm-occupancy-badge" class="size-badge" style="background:#0f766e; color:#5eead4; display:none;"></span>
                         </div>
                         <div class="model-load-status">
                             <span class="status-dot" id="model-status-dot"></span>
                             <span id="model-status-text" style="color:#94a3b8;">Esperando inicialización...</span>
                         </div>
+                        <button id="wasm-benchmark-btn" type="button" style="margin-top:8px; width:100%; padding:7px 10px; background:#0284c7; color:white; border:none; border-radius:6px; font-weight:600; cursor:pointer; font-size:0.75rem; transition:background 0.2s;" disabled>
+                            ⚡ Medir Rendimiento WASM (Benchmark Navegador)
+                        </button>
+                        <div id="benchmark-output" style="display:none; margin-top:8px; background:#0f172a; border:1px solid #334155; border-radius:6px; padding:8px; font-size:0.74rem; color:#e2e8f0;"></div>
                     </div>
 
                     <select id="duration-select" style="padding: 10px; width: 100%; margin-bottom:15px; border-radius: 8px; background: #334155; color: white; border: none;">
@@ -282,6 +292,7 @@
         
         const emotionLbl = document.getElementById('emotion-lbl');
         const gazeLbl = document.getElementById('gaze-lbl');
+        const cameraLatencyLbl = document.getElementById('camera-latency-lbl');
         
         const avatar = document.getElementById('ai-avatar');
         const statusText = document.getElementById('status-text');
@@ -295,14 +306,30 @@
         
         const emotionDict = ["Enojo", "Asco", "Miedo", "Felicidad", "Neutral", "Tristeza", "Sorpresa"];
 
-        // --- Model Selector State ---
-        const modelSelect    = document.getElementById('model-select');
-        const modelSizeBadge = document.getElementById('model-size');
-        const modelDesc      = document.getElementById('model-desc');
-        const modelStatusDot = document.getElementById('model-status-dot');
-        const modelStatusTxt = document.getElementById('model-status-text');
-        let availableModels  = [];   // populated from /api/models
+        // --- Model Selector & Telemetry State ---
+        const modelSelect         = document.getElementById('model-select');
+        const modelSizeBadge      = document.getElementById('model-size');
+        const modelInputMetaBadge = document.getElementById('model-input-meta');
+        const modelDesc           = document.getElementById('model-desc');
+        const modelStatusDot      = document.getElementById('model-status-dot');
+        const modelStatusTxt      = document.getElementById('model-status-text');
+        const wasmLiveLatencyBadge = document.getElementById('wasm-latency-badge');
+        const wasmOccupancyBadge  = document.getElementById('wasm-occupancy-badge');
+        const benchmarkBtn        = document.getElementById('wasm-benchmark-btn');
+        const benchmarkOutput     = document.getElementById('benchmark-output');
+
+        let availableModels  = [];   // poblado desde /api/models
         let selectedModelUrl = '';   // URL del modelo actualmente cargado
+        
+        // Configuración activa de preprocesamiento del modelo seleccionado
+        let currentModelConfig = {
+            id: 'M1',
+            filename: 'pure_cnn.onnx',
+            input_name: 'input',
+            input_size: 224,
+            normalization: 'imagenet',
+            output_name: 'output'
+        };
 
         function setModelStatus(state, text) {
             modelStatusDot.className = 'status-dot ' + state;  // '', 'loading', 'ok', 'error'
@@ -317,18 +344,26 @@
                 availableModels = data.models;
 
                 modelSelect.innerHTML = '';
-                availableModels.forEach((m, i) => {
+                availableModels.forEach((m) => {
                     const opt = document.createElement('option');
                     opt.value = m.url;
-                    opt.dataset.size  = m.size_mb;
-                    opt.dataset.label = m.label;
-                    opt.textContent   = m.label;
+                    opt.dataset.size          = m.size_mb;
+                    opt.dataset.label         = m.label;
+                    opt.dataset.id            = m.id;
+                    opt.dataset.filename      = m.filename;
+                    opt.dataset.inputName     = m.input_name;
+                    opt.dataset.inputSize     = m.input_size;
+                    opt.dataset.normalization = m.normalization;
+                    opt.dataset.outputName    = m.output_name;
+                    opt.textContent           = m.label;
                     modelSelect.appendChild(opt);
                 });
 
-                // Seleccionar pure_cnn.onnx por defecto si existe
+                // Seleccionar prioritariamente pure_cnn.onnx (M1) por defecto
                 const defaultIdx = availableModels.findIndex(m => m.filename === 'pure_cnn.onnx');
-                if (defaultIdx >= 0) modelSelect.selectedIndex = defaultIdx;
+                if (defaultIdx >= 0) {
+                    modelSelect.selectedIndex = defaultIdx;
+                }
 
                 modelSelect.disabled = false;
                 updateModelMeta();
@@ -336,6 +371,10 @@
                 modelSelect.addEventListener('change', async () => {
                     await reloadOnnxModel(modelSelect.value);
                 });
+
+                if (benchmarkBtn) {
+                    benchmarkBtn.onclick = runBrowserBenchmark;
+                }
             } catch (err) {
                 console.error('Error cargando lista de modelos:', err);
                 modelSelect.innerHTML = '<option value="">Error al cargar modelos</option>';
@@ -349,6 +388,14 @@
             const sizeMb = opt.dataset.size;
             modelSizeBadge.style.display = sizeMb ? 'inline' : 'none';
             modelSizeBadge.innerText = `${sizeMb} MB`;
+
+            if (modelInputMetaBadge) {
+                const size = opt.dataset.inputSize || '224';
+                const norm = opt.dataset.normalization === 'standard' ? '[0, 1]' : 'ImageNet';
+                modelInputMetaBadge.style.display = 'inline';
+                modelInputMetaBadge.innerText = `${size}×${size} · ${norm}`;
+            }
+
             modelDesc.innerText = opt.dataset.label || '';
         }
 
@@ -358,20 +405,112 @@
             startBtn.disabled = true;
             startBtn.innerText = 'Cargando modelo...';
             modelSelect.disabled = true;
+            if (benchmarkBtn) benchmarkBtn.disabled = true;
+            if (benchmarkOutput) benchmarkOutput.style.display = 'none';
+
             try {
                 onnxSession = await ort.InferenceSession.create(url, { executionProviders: ['wasm'] });
                 selectedModelUrl = url;
+
+                // Sincronizar configuración activa de preprocesamiento
+                const found = availableModels.find(m => m.url === url);
+                if (found) {
+                    currentModelConfig = {
+                        id: found.id,
+                        filename: found.filename,
+                        input_name: found.input_name || onnxSession.inputNames[0] || 'input',
+                        input_size: parseInt(found.input_size, 10) || 224,
+                        normalization: found.normalization || 'imagenet',
+                        output_name: found.output_name || onnxSession.outputNames[0] || 'output'
+                    };
+                }
+
+                // Ajustar dinámicamente el lienzo de recorte (224x224 para M1/M3/M4, 256x256 para M2)
+                const targetSize = currentModelConfig.input_size || 224;
+                cropCanvas.width = targetSize;
+                cropCanvas.height = targetSize;
+
                 updateModelMeta();
-                setModelStatus('ok', `Modelo listo ✓`);
+                setModelStatus('ok', `Modelo listo ✓ (${targetSize}×${targetSize})`);
                 startBtn.innerText = 'Iniciar Entrevista';
                 startBtn.disabled = false;
                 startBtn.onclick = startInterview;
+                if (benchmarkBtn) benchmarkBtn.disabled = false;
             } catch (err) {
                 console.error('Error cargando ONNX:', err);
                 setModelStatus('error', 'Error al cargar: ' + err.message);
                 startBtn.innerText = 'Error al cargar modelo';
             } finally {
                 modelSelect.disabled = false;
+            }
+        }
+
+        // --- Herramienta de Medición / Benchmark WASM en el Navegador ---
+        async function runBrowserBenchmark() {
+            if (!onnxSession) return;
+            benchmarkBtn.disabled = true;
+            benchmarkBtn.innerText = '⏳ Midiendo latencia en navegador...';
+            benchmarkOutput.style.display = 'block';
+            benchmarkOutput.innerHTML = `<p style="margin:0; color:#38bdf8;">Ejecutando 5 pasadas de calentamiento + 30 inferencias WASM sobre <strong>${currentModelConfig.id}</strong> (${currentModelConfig.input_size}×${currentModelConfig.input_size})...</p>`;
+
+            try {
+                const targetSize = currentModelConfig.input_size || 224;
+                const inputTensorName = currentModelConfig.input_name || onnxSession.inputNames[0];
+                const numPixels = targetSize * targetSize;
+                const dummyData = new Float32Array(1 * 3 * numPixels);
+                for (let i = 0; i < dummyData.length; i++) dummyData[i] = (Math.random() * 2 - 1);
+                const testTensor = new ort.Tensor('float32', dummyData, [1, 3, targetSize, targetSize]);
+
+                // 5 corridas de calentamiento
+                for (let i = 0; i < 5; i++) {
+                    await onnxSession.run({ [inputTensorName]: testTensor });
+                }
+
+                // 30 mediciones
+                const runs = 30;
+                const times = [];
+                for (let i = 0; i < runs; i++) {
+                    const t0 = performance.now();
+                    await onnxSession.run({ [inputTensorName]: testTensor });
+                    const t1 = performance.now();
+                    times.push(t1 - t0);
+                }
+
+                times.sort((a, b) => a - b);
+                const median = times[Math.floor(times.length / 2)];
+                const p95 = times[Math.floor(times.length * 0.95)];
+                const min = times[0];
+                const max = times[times.length - 1];
+                const mean = times.reduce((a, b) => a + b, 0) / times.length;
+                const fps = 1000.0 / median;
+                const occ500 = (median / 500.0) * 100.0;
+
+                const summaryText = `Inferencia WASM en navegador (${currentModelConfig.id} · ${currentModelConfig.filename}): Mediana = ${median.toFixed(2)} ms (p95: ${p95.toFixed(2)} ms), throughput ≈ ${fps.toFixed(1)} FPS, ocupación del ciclo de 500 ms = ${occ500.toFixed(1)}%.`;
+
+                benchmarkOutput.innerHTML = `
+                    <div style="font-weight:600; color:#38bdf8; margin-bottom:6px;">📊 Benchmark WASM en Navegador (${currentModelConfig.id}):</div>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:4px; margin-bottom:8px;">
+                        <div>• Mediana: <strong>${median.toFixed(2)} ms</strong></div>
+                        <div>• Percentil 95: <strong>${p95.toFixed(2)} ms</strong></div>
+                        <div>• Media: <strong>${mean.toFixed(2)} ms</strong></div>
+                        <div>• Rango: <strong>${min.toFixed(1)}–${max.toFixed(1)} ms</strong></div>
+                        <div>• Throughput: <strong>${fps.toFixed(1)} FPS</strong></div>
+                        <div>• Ocupación 500ms: <strong style="color:#5eead4;">${occ500.toFixed(1)}%</strong></div>
+                    </div>
+                    <button id="copy-summary-btn" type="button" style="padding:4px 8px; background:#1e293b; color:#cbd5e1; border:1px solid #475569; border-radius:4px; font-size:0.7rem; cursor:pointer;">📋 Copiar Resumen para la Tesis</button>
+                `;
+
+                document.getElementById('copy-summary-btn').onclick = () => {
+                    navigator.clipboard.writeText(summaryText);
+                    document.getElementById('copy-summary-btn').innerText = '✓ Copiado al portapapeles';
+                };
+
+            } catch (err) {
+                console.error('Error en benchmark:', err);
+                benchmarkOutput.innerHTML = `<span style="color:#ef4444;">Error ejecutando benchmark: ${err.message}</span>`;
+            } finally {
+                benchmarkBtn.disabled = false;
+                benchmarkBtn.innerText = '⚡ Medir Rendimiento WASM (Benchmark Navegador)';
             }
         }
 
@@ -628,30 +767,67 @@
                     }
                     gazeLbl.innerText = currentAttention;
 
-                    // FER Model
+                    // FER Model con Preprocesamiento Dinámico por Arquitectura (M1, M2, M3, M4)
                     const w = hiddenCanvas.width; const h = hiddenCanvas.height;
                     const xMin = l[234].x * w; const xMax = l[454].x * w;
                     const yMin = l[10].y * h; const yMax = l[152].y * h;
                     const cx = (xMin + xMax) / 2; const cy = (yMin + yMax) / 2;
                     const size = Math.max(xMax - xMin, yMax - yMin) * 1.0; 
                     
+                    const targetSize = currentModelConfig.input_size || 224;
+                    if (cropCanvas.width !== targetSize) {
+                        cropCanvas.width = targetSize;
+                        cropCanvas.height = targetSize;
+                    }
+
                     hiddenCtx.drawImage(video, 0, 0, w, h);
-                    cropCtx.fillStyle = "black"; cropCtx.fillRect(0, 0, 224, 224);
-                    cropCtx.drawImage(hiddenCanvas, cx - size/2, cy - size/2, size, size, 0, 0, 224, 224);
+                    cropCtx.fillStyle = "black"; cropCtx.fillRect(0, 0, targetSize, targetSize);
+                    cropCtx.drawImage(hiddenCanvas, cx - size/2, cy - size/2, size, size, 0, 0, targetSize, targetSize);
                     
-                    const imgData = cropCtx.getImageData(0, 0, 224, 224).data;
-                    const float32Data = new Float32Array(3 * 224 * 224);
-                    const mean = [0.485, 0.456, 0.406], std = [0.229, 0.224, 0.225];
+                    const imgData = cropCtx.getImageData(0, 0, targetSize, targetSize).data;
+                    const numPixels = targetSize * targetSize;
+                    const float32Data = new Float32Array(3 * numPixels);
                     
-                    for (let i = 0; i < 224 * 224; i++) {
-                        const gray = (0.299*imgData[i*4] + 0.587*imgData[i*4+1] + 0.114*imgData[i*4+2]) / 255.0; 
-                        float32Data[i] = (gray - mean[0]) / std[0];                   
-                        float32Data[i + 50176] = (gray - mean[1]) / std[1];         
-                        float32Data[i + 100352] = (gray - mean[2]) / std[2];     
+                    if (currentModelConfig.normalization === 'standard') {
+                        // Normalización para M2 (MobileViT): escala [0, 1] sin mean/std ImageNet
+                        for (let i = 0; i < numPixels; i++) {
+                            const gray = (0.299 * imgData[i*4] + 0.587 * imgData[i*4+1] + 0.114 * imgData[i*4+2]) / 255.0; 
+                            float32Data[i] = gray;                   
+                            float32Data[i + numPixels] = gray;         
+                            float32Data[i + 2 * numPixels] = gray;     
+                        }
+                    } else {
+                        // Normalización ImageNet estándar para M1, M3, M4
+                        const mean = [0.485, 0.456, 0.406], std = [0.229, 0.224, 0.225];
+                        for (let i = 0; i < numPixels; i++) {
+                            const gray = (0.299 * imgData[i*4] + 0.587 * imgData[i*4+1] + 0.114 * imgData[i*4+2]) / 255.0; 
+                            float32Data[i] = (gray - mean[0]) / std[0];                   
+                            float32Data[i + numPixels] = (gray - mean[1]) / std[1];         
+                            float32Data[i + 2 * numPixels] = (gray - mean[2]) / std[2];     
+                        }
                     }
                     
-                    const out = await onnxSession.run({ [onnxSession.inputNames[0]]: new ort.Tensor('float32', float32Data, [1, 3, 224, 224]) });
-                    const logits = out[onnxSession.outputNames[0]].data;
+                    const inputTensorName = currentModelConfig.input_name || onnxSession.inputNames[0] || 'input';
+                    const outputTensorName = currentModelConfig.output_name || onnxSession.outputNames[0] || 'output';
+
+                    const t0 = performance.now();
+                    const out = await onnxSession.run({
+                        [inputTensorName]: new ort.Tensor('float32', float32Data, [1, 3, targetSize, targetSize])
+                    });
+                    const t1 = performance.now();
+                    const latencyMs = t1 - t0;
+
+                    // Telemetría de latencia en vivo (ciclo de 500 ms)
+                    const occupancyPct = ((latencyMs / 500.0) * 100).toFixed(1);
+                    const fpsWasm = (1000.0 / latencyMs).toFixed(1);
+                    if (cameraLatencyLbl) cameraLatencyLbl.innerText = `${latencyMs.toFixed(1)} ms`;
+                    if (wasmLiveLatencyBadge) wasmLiveLatencyBadge.innerText = `${latencyMs.toFixed(1)} ms (${fpsWasm} FPS)`;
+                    if (wasmOccupancyBadge) {
+                        wasmOccupancyBadge.style.display = 'inline';
+                        wasmOccupancyBadge.innerText = `${occupancyPct}% ventana 500ms`;
+                    }
+
+                    const logits = out[outputTensorName].data;
                     currentEmotion = emotionDict[logits.indexOf(Math.max(...logits))];
                     emotionLbl.innerText = currentEmotion;
                     

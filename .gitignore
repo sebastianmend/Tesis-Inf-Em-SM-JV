@@ -156,8 +156,10 @@ results/final/archive_v0_variant/*.pth
 eval_test*.log
 train_final*.log
 
-# Carpeta static/models (contiene modelos .onnx grandes)
-static/models/
+# Carpeta static/models (se versionan solo los indispensables para la app web)
+static/models/*.onnx
+!static/models/pure_cnn.onnx
+!static/models/best_ft_hibrido_v2.onnx
 
 # Scripts de extracción temporales
 extract_preview.py

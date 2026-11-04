@@ -17,10 +17,48 @@ app = FastAPI()
 # Configuración de rutas
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 STATIC_DIR = os.path.join(BASE_DIR, "static")
+STATIC_MODELS_DIR = os.path.join(STATIC_DIR, "models")
 
-# Asegurar que el directorio estático existe
+# Asegurar que los directorios estáticos existan
 os.makedirs(STATIC_DIR, exist_ok=True)
-os.makedirs(os.path.join(STATIC_DIR, "models"), exist_ok=True)
+os.makedirs(STATIC_MODELS_DIR, exist_ok=True)
+
+def sync_static_models():
+    """Garantiza que los cuatro modelos de la tesis (M1-M4) estén disponibles
+    en static/models/ enlazándolos o copiándolos desde models/ o models/final/."""
+    sources = {
+        "pure_cnn.onnx": [
+            os.path.join(BASE_DIR, "models", "final", "pure_cnn.onnx"),
+            os.path.join(BASE_DIR, "models", "pure_cnn.onnx"),
+        ],
+        "mobilevit.onnx": [
+            os.path.join(BASE_DIR, "models", "final", "mobilevit.onnx"),
+            os.path.join(BASE_DIR, "models", "mobilevit.onnx"),
+        ],
+        "best_model_trial21_seed42.onnx": [
+            os.path.join(BASE_DIR, "models", "final", "best_model_trial21_seed42.onnx"),
+            os.path.join(BASE_DIR, "models", "best_model_trial21_seed42.onnx"),
+        ],
+        "best_ft_hibrido_v2.onnx": [
+            os.path.join(BASE_DIR, "models", "best_ft_hibrido_v2.onnx"),
+            os.path.join(BASE_DIR, "models", "final", "best_ft_hibrido_v2.onnx"),
+        ],
+    }
+    for filename, candidates in sources.items():
+        dst = os.path.join(STATIC_MODELS_DIR, filename)
+        if not os.path.exists(dst):
+            for src in candidates:
+                if os.path.exists(src):
+                    try:
+                        rel_src = os.path.relpath(src, STATIC_MODELS_DIR)
+                        os.symlink(rel_src, dst)
+                    except (OSError, NotImplementedError):
+                        import shutil
+                        shutil.copy2(src, dst)
+                    break
+
+# Sincronización automática de modelos al arrancar
+sync_static_models()
 
 # Montar archivos estáticos para que el Frontend pueda descargar el ONNX y otros assets
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
@@ -36,40 +74,73 @@ class ChatRequest(BaseModel):
 async def read_root(request: Request):
     return templates.TemplateResponse(request=request, name="index.html")
 
+MODELS_CATALOG = {
+    "pure_cnn.onnx": {
+        "id": "M1",
+        "label": "#1 🏆 M1 Pure CNN · EfficientNet-B0 (Modelo desplegado) | RAF-DB 85.92% | F1 0.7790",
+        "input_name": "input",
+        "input_size": 224,
+        "normalization": "imagenet",
+        "output_name": "output",
+        "canonical_cpu_ms": 5.30,
+        "order": 1,
+    },
+    "mobilevit.onnx": {
+        "id": "M2",
+        "label": "#2 M2 MobileViT-Small (Transformer ligero) | RAF-DB 84.65% | F1 0.7569",
+        "input_name": "pixel_values",
+        "input_size": 256,
+        "normalization": "standard",  # Rango [0, 1] sin normalización ImageNet
+        "output_name": "logits",
+        "canonical_cpu_ms": 19.21,
+        "order": 2,
+    },
+    "best_model_trial21_seed42.onnx": {
+        "id": "M4",
+        "label": "#3 M4 Híbrido V2 Trial 21 · EfficientNet-B0 + Transformer 1 capa (Optuna v2) | RAF-DB 84.16% | F1 0.7631",
+        "input_name": "input",
+        "input_size": 224,
+        "normalization": "imagenet",
+        "output_name": "output",
+        "canonical_cpu_ms": 8.68,
+        "order": 3,
+    },
+    "best_ft_hibrido_v2.onnx": {
+        "id": "M3",
+        "label": "#4 M3 Híbrido V2 · EfficientNet-B0 + Transformer 1 capa (Campeón manual) | RAF-DB 75.78% | F1 0.6734",
+        "input_name": "input",
+        "input_size": 224,
+        "normalization": "imagenet",
+        "output_name": "output",
+        "canonical_cpu_ms": None,
+        "order": 4,
+    },
+}
+
 @app.get("/api/models")
 async def list_models():
-    """Lista los modelos ONNX disponibles en static/models/ para el selector de pruebas."""
-    models_dir = os.path.join(BASE_DIR, "static", "models")
-    onnx_files = glob.glob(os.path.join(models_dir, "*.onnx"))
+    """Lista los 4 modelos ONNX consolidados de la tesis disponibles en static/models/
+    con sus metadatos de preprocesamiento, ranking y dimensiones."""
+    sync_static_models()
     models = []
-    # Descripciones corregidas según tesis (arquitectura EfficientNet-B0, métricas RAF-DB reales)
-    descriptions = {
-        "pure_cnn.onnx":
-            "#1 🏆 Pure CNN · EfficientNet-B0 — Modelo desplegado | RAF-DB 85.92% | F1 0.7790",
-        "mobilevit.onnx":
-            "#2 MobileViT-Small · EfficientNet-B0 — | RAF-DB 84.65% | F1 0.7569",
-        "best_model_trial21_seed42.onnx":
-            "#3 Híbrido Trial 21 · EfficientNet-B0 + Transformer 1 capa — Ganador Optuna v2 | RAF-DB 84.16% | F1 0.7631",
-        "best_ft_hibrido_v2.onnx":
-            "#4 Híbrido V2 · EfficientNet-B0 + Transformer 1 capa — Campeón manual | RAF-DB 75.78% | F1 0.6734",
-        "fer_model_final.onnx":
-            "#5 Híbrido V1 · Sin codificación posicional — Línea base original | RAF-DB 61.80% | F1 0.5460",
-    }
-    # Orden por ranking de tesis (#1 mejor → #5 peor)
-    ranking_order = list(descriptions.keys())
-    def sort_key(p):
-        fn = os.path.basename(p)
-        return ranking_order.index(fn) if fn in ranking_order else len(ranking_order)
-    for path in sorted(onnx_files, key=sort_key):
-        filename = os.path.basename(path)
-        # MB decimales (÷ 1 000 000) — igual que lo reportado en el Capítulo 4
-        size_mb = round(os.path.getsize(path) / (1_000_000), 2)
-        models.append({
-            "filename": filename,
-            "url": f"/static/models/{filename}",
-            "label": descriptions.get(filename, filename),
-            "size_mb": size_mb
-        })
+    
+    for filename, meta in sorted(MODELS_CATALOG.items(), key=lambda item: item[1]["order"]):
+        filepath = os.path.join(STATIC_MODELS_DIR, filename)
+        if os.path.exists(filepath):
+            size_mb = round(os.path.getsize(filepath) / 1_000_000, 2)
+            models.append({
+                "id": meta["id"],
+                "filename": filename,
+                "url": f"/static/models/{filename}",
+                "label": meta["label"],
+                "size_mb": size_mb,
+                "input_name": meta["input_name"],
+                "input_size": meta["input_size"],
+                "normalization": meta["normalization"],
+                "output_name": meta["output_name"],
+                "canonical_cpu_ms": meta["canonical_cpu_ms"]
+            })
+            
     return {"models": models}
 
 @app.post("/api/chat")
