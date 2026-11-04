@@ -1,0 +1,1466 @@
+{
+  "generado_por": "notebooks/Tesis_4_modelos_consolidado.ipynb (Sección 1.2)",
+  "commit": "b3cc977c50cc47eb57ab8ef0d13f79d176f495f2",
+  "artefactos": [
+    {
+      "rol": "pesos ONNX",
+      "modelo": "M1",
+      "ruta": "models/final/pure_cnn.onnx",
+      "estado": "presente",
+      "bytes": 16056054,
+      "sha256": "baa7ca3a3139b16197e6e39b8d00de39010accf2c213d993cdcea0c4309f982f",
+      "consecuencia": ""
+    },
+    {
+      "rol": "pesos PyTorch",
+      "modelo": "M1",
+      "ruta": "models/final/pure_cnn.pth",
+      "estado": "AUSENTE",
+      "bytes": null,
+      "sha256": null,
+      "consecuencia": "Sin columna PyTorch, sin paridad PyTorch-ONNX y sin Grad-CAM para M1 (el script solo exportó ONNX)"
+    },
+    {
+      "rol": "pesos ONNX",
+      "modelo": "M2",
+      "ruta": "models/final/mobilevit.onnx",
+      "estado": "presente",
+      "bytes": 20054709,
+      "sha256": "da8fabe4760840fb2e92a8ee76062f12a8063106e88c3f7dc40d0a2ca8bd14f4",
+      "consecuencia": ""
+    },
+    {
+      "rol": "pesos PyTorch",
+      "modelo": "M2",
+      "ruta": "models/final/mobilevit.pth",
+      "estado": "AUSENTE",
+      "bytes": null,
+      "sha256": null,
+      "consecuencia": "Sin columna PyTorch y sin paridad PyTorch-ONNX para M2 (el script solo exportó ONNX)"
+    },
+    {
+      "rol": "pesos PyTorch",
+      "modelo": "M3",
+      "ruta": "models/best_ft_hibrido_v2.pth",
+      "estado": "presente",
+      "bytes": 63864059,
+      "sha256": "fd0d152eee3def470d2c16c4dcdc18341c373b670e030f49c23d6e1b6a1ea0d1",
+      "consecuencia": ""
+    },
+    {
+      "rol": "pesos ONNX",
+      "modelo": "M3",
+      "ruta": "models/best_ft_hibrido_v2.onnx",
+      "estado": "presente",
+      "bytes": 63580272,
+      "sha256": "cdf7753f516db0952b620fefa66d387620702f7345b4a6485d15d4e8fa14fca0",
+      "consecuencia": ""
+    },
+    {
+      "rol": "init. Etapa A",
+      "modelo": "M3/M4",
+      "ruta": "models/temp_hibrido_v2.pth",
+      "estado": "presente",
+      "bytes": 63862928,
+      "sha256": "5f2f80352c5edd98dc9aeeb1eaf26d04e01ea301e94ec2cf0c36c21315f8afda",
+      "consecuencia": ""
+    },
+    {
+      "rol": "pesos PyTorch",
+      "modelo": "M4",
+      "ruta": "models/final/best_model_trial21_seed42.pth",
+      "estado": "presente",
+      "bytes": 63845578,
+      "sha256": "9d161b3ba13c1404e0d859297a572e04af84b89c67ca14bb1905fad0c25d046b",
+      "consecuencia": ""
+    },
+    {
+      "rol": "pesos ONNX",
+      "modelo": "M4",
+      "ruta": "models/final/best_model_trial21_seed42.onnx",
+      "estado": "presente",
+      "bytes": 63580262,
+      "sha256": "2156308f864e2d065f4baa7ccfff0cd3d765543a125cd1f4e15beaeddefb6677",
+      "consecuencia": ""
+    },
+    {
+      "rol": "pesos CV",
+      "modelo": "M3/M4",
+      "ruta": "models/cv/campeon_fold0_best.pth",
+      "estado": "presente",
+      "bytes": 63842683,
+      "sha256": "28dc7c6c79f92dd2bd73f20f85eac5813b63bdeb03518058266586b4773c9929",
+      "consecuencia": ""
+    },
+    {
+      "rol": "pesos CV",
+      "modelo": "M3/M4",
+      "ruta": "models/cv/campeon_fold1_best.pth",
+      "estado": "presente",
+      "bytes": 63842683,
+      "sha256": "7b2788ab6367313744e809dce011c87d28dcf38933f89335cef6b186088e416d",
+      "consecuencia": ""
+    },
+    {
+      "rol": "pesos CV",
+      "modelo": "M3/M4",
+      "ruta": "models/cv/campeon_fold2_best.pth",
+      "estado": "presente",
+      "bytes": 63842683,
+      "sha256": "23d2536046ece9044bfdf2ed9d7274112b6cdc0684d290f8284b79e3eaf68649",
+      "consecuencia": ""
+    },
+    {
+      "rol": "pesos CV",
+      "modelo": "M3/M4",
+      "ruta": "models/cv/campeon_fold3_best.pth",
+      "estado": "presente",
+      "bytes": 63842683,
+      "sha256": "b3dd7a41179c236a4495d1925df5e34396abf82e08d7d7728e0b970ad933c36e",
+      "consecuencia": ""
+    },
+    {
+      "rol": "pesos CV",
+      "modelo": "M3/M4",
+      "ruta": "models/cv/campeon_fold4_best.pth",
+      "estado": "presente",
+      "bytes": 63842683,
+      "sha256": "defa445cea498133b138975da7b80ff4352b16308b1cd39f199b1b9dceccc072",
+      "consecuencia": ""
+    },
+    {
+      "rol": "pesos CV",
+      "modelo": "M3/M4",
+      "ruta": "models/cv/trial_16_fold0_best.pth",
+      "estado": "presente",
+      "bytes": 63843060,
+      "sha256": "a0a6856cd08332bb02a7b5182ff1a2cba6538387070c45c6ec3ef87cd483011f",
+      "consecuencia": ""
+    },
+    {
+      "rol": "pesos CV",
+      "modelo": "M3/M4",
+      "ruta": "models/cv/trial_16_fold1_best.pth",
+      "estado": "presente",
+      "bytes": 63843060,
+      "sha256": "6b10374f16de6f02311ebe1a44e38999eb42a46e5e3754f3e96279e66237640f",
+      "consecuencia": ""
+    },
+    {
+      "rol": "pesos CV",
+      "modelo": "M3/M4",
+      "ruta": "models/cv/trial_16_fold2_best.pth",
+      "estado": "presente",
+      "bytes": 63843060,
+      "sha256": "5fe11bf539017eeeee7238eefaacfe8c10ee7aee621fef0cd3904ec24b02abac",
+      "consecuencia": ""
+    },
+    {
+      "rol": "pesos CV",
+      "modelo": "M3/M4",
+      "ruta": "models/cv/trial_16_fold3_best.pth",
+      "estado": "presente",
+      "bytes": 63843060,
+      "sha256": "c98315b964b06b487b54ae82a36afefaf70c87f643c3330a6ba6cbbe70c00206",
+      "consecuencia": ""
+    },
+    {
+      "rol": "pesos CV",
+      "modelo": "M3/M4",
+      "ruta": "models/cv/trial_16_fold4_best.pth",
+      "estado": "presente",
+      "bytes": 63843060,
+      "sha256": "0c380360f458d26c5ef0637500af1d4e929aec6f60e4d34f5e1ad0f81a147c2b",
+      "consecuencia": ""
+    },
+    {
+      "rol": "pesos CV",
+      "modelo": "M3/M4",
+      "ruta": "models/cv/trial_21_fold0_best.pth",
+      "estado": "presente",
+      "bytes": 63843060,
+      "sha256": "4afcd08513b1da2443fd5eef8b1023bcb12a2d3f4ab6432d5ec4c4e54ee7a5b4",
+      "consecuencia": ""
+    },
+    {
+      "rol": "pesos CV",
+      "modelo": "M3/M4",
+      "ruta": "models/cv/trial_21_fold1_best.pth",
+      "estado": "presente",
+      "bytes": 63843060,
+      "sha256": "a46ce2f615574882b68c04403a5785c60a3e4818fac605bce21d9465958c470d",
+      "consecuencia": ""
+    },
+    {
+      "rol": "pesos CV",
+      "modelo": "M3/M4",
+      "ruta": "models/cv/trial_21_fold2_best.pth",
+      "estado": "presente",
+      "bytes": 63843060,
+      "sha256": "40369e61c39aac3e0e1e80c890eb67f4796398eb8a0d92b1d806827033544ad6",
+      "consecuencia": ""
+    },
+    {
+      "rol": "pesos CV",
+      "modelo": "M3/M4",
+      "ruta": "models/cv/trial_21_fold3_best.pth",
+      "estado": "presente",
+      "bytes": 63843060,
+      "sha256": "b4498400527c1a99c8538ae9c0191edd477904db05ef84e2422133e852ac27ab",
+      "consecuencia": ""
+    },
+    {
+      "rol": "pesos CV",
+      "modelo": "M3/M4",
+      "ruta": "models/cv/trial_21_fold4_best.pth",
+      "estado": "presente",
+      "bytes": 63843060,
+      "sha256": "f74031f448cfa850aa1dba526320c28bee5c0a0a29d2548f8c14f7b3fe23b59f",
+      "consecuencia": ""
+    },
+    {
+      "rol": "logits ONNX",
+      "modelo": "M1/M2/M4",
+      "ruta": "results/final/logits/hibrido_fer_logits.npy",
+      "estado": "presente",
+      "bytes": 201112,
+      "sha256": "59a90e96d8d5955228f8aafe84a41a98f81032d13f39ffd5acf6466f609c5df4",
+      "consecuencia": ""
+    },
+    {
+      "rol": "logits ONNX",
+      "modelo": "M1/M2/M4",
+      "ruta": "results/final/logits/hibrido_raf_logits.npy",
+      "estado": "presente",
+      "bytes": 86032,
+      "sha256": "0624311f4d70159653756e8711f3fc587893022fab16281058fc811018e45db0",
+      "consecuencia": ""
+    },
+    {
+      "rol": "logits ONNX",
+      "modelo": "M1/M2/M4",
+      "ruta": "results/final/logits/mobilevit_fer_logits.npy",
+      "estado": "presente",
+      "bytes": 201112,
+      "sha256": "b1b4538cb61f9caa77fa7786090625d48d1271cdb1e3cba0d6d286280680cab1",
+      "consecuencia": ""
+    },
+    {
+      "rol": "logits ONNX",
+      "modelo": "M1/M2/M4",
+      "ruta": "results/final/logits/mobilevit_raf_logits.npy",
+      "estado": "presente",
+      "bytes": 86032,
+      "sha256": "8a1f318700798eff1da343753fe37f521af491f0e18127a5e805605d86e89d3e",
+      "consecuencia": ""
+    },
+    {
+      "rol": "logits ONNX",
+      "modelo": "M1/M2/M4",
+      "ruta": "results/final/logits/mobilevit_roundg_rgb_fer_logits.npy",
+      "estado": "presente",
+      "bytes": 201112,
+      "sha256": "b1b4538cb61f9caa77fa7786090625d48d1271cdb1e3cba0d6d286280680cab1",
+      "consecuencia": ""
+    },
+    {
+      "rol": "logits ONNX",
+      "modelo": "M1/M2/M4",
+      "ruta": "results/final/logits/mobilevit_roundg_rgb_raf_logits.npy",
+      "estado": "presente",
+      "bytes": 86032,
+      "sha256": "1b9f06d7e54cf75b2fe20b29a83cbd002b69f66102a9ea5755a5db17bbeed11d",
+      "consecuencia": ""
+    },
+    {
+      "rol": "logits ONNX",
+      "modelo": "M1/M2/M4",
+      "ruta": "results/final/logits/purecnn_fer_logits.npy",
+      "estado": "presente",
+      "bytes": 201112,
+      "sha256": "5a27d18aaa4e5a13ef895e7818e97981147a7fd6f6cfb0018393d041fe9f03e2",
+      "consecuencia": ""
+    },
+    {
+      "rol": "logits ONNX",
+      "modelo": "M1/M2/M4",
+      "ruta": "results/final/logits/purecnn_raf_logits.npy",
+      "estado": "presente",
+      "bytes": 86032,
+      "sha256": "d474df30e706f2bb6d3addf1f92bc077b07df6ceaf65de6b6f2f1f9d8f3d5f17",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones",
+      "modelo": "M4",
+      "ruta": "results/final/final_model_onnx_preds_fer.npz",
+      "estado": "presente",
+      "bytes": 185549,
+      "sha256": "4c04c0fe5e53f36d61d133ba2c7e3489af7d6f131ebc4c1bd037ba50ed74d450",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones",
+      "modelo": "M4",
+      "ruta": "results/final/final_model_onnx_preds_raf.npz",
+      "estado": "presente",
+      "bytes": 79167,
+      "sha256": "abbc124e0e10b5469cb96606480259e6993e3f02a6d350bc8e59044ee0ef7399",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones",
+      "modelo": "M4",
+      "ruta": "results/final/final_model_preds_fer.npz",
+      "estado": "presente",
+      "bytes": 185552,
+      "sha256": "4cc9a854ba0748ecdf1f36c296b06fcb54859d22aa1f48e48070af21b76f939b",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones",
+      "modelo": "M4",
+      "ruta": "results/final/final_model_preds_raf.npz",
+      "estado": "presente",
+      "bytes": 79136,
+      "sha256": "edc205fa367baa3e5bee7906474deb2a25ae9a4b6ca8e748453dc185686a0392",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones",
+      "modelo": "M3",
+      "ruta": "results/preds/V2_Test-FER.npz",
+      "estado": "presente",
+      "bytes": 316584,
+      "sha256": "6f78ddd916234a417606a97173d555ccb9887b129cd3d72d57fd8ea6a3116950",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones",
+      "modelo": "M3",
+      "ruta": "results/preds/V2_Test-RAF.npz",
+      "estado": "presente",
+      "bytes": 135744,
+      "sha256": "62ab0061142e643955e200cde8ae3f164636162fd725ba888995e8c41c096dfa",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones",
+      "modelo": "M3",
+      "ruta": "results/preds/V2_Train.npz",
+      "estado": "presente",
+      "bytes": 432700,
+      "sha256": "fe45399ca47b96be8376cf7040f1c8eda31d0467851a2b0f9a612677931195c4",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones",
+      "modelo": "M3",
+      "ruta": "results/preds/V2_Val.npz",
+      "estado": "presente",
+      "bytes": 108728,
+      "sha256": "bc7940fc0b5575ce6112de9ee01d7f4ae34b1c21fc08c03b7304bf68cb6736f0",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV test",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/test_preds/campeon_fold0_test_fer.npz",
+      "estado": "presente",
+      "bytes": 186987,
+      "sha256": "ca491b1c8363c354f26d12b921ee115b5d99fe14f9e92f2d79b87226199cd2cf",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV test",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/test_preds/campeon_fold0_test_raf.npz",
+      "estado": "presente",
+      "bytes": 80532,
+      "sha256": "7559547f64aa7cae98b94a54e2326ffcda0def4000bd4ee10820fadd74e88d9d",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV test",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/test_preds/campeon_fold1_test_fer.npz",
+      "estado": "presente",
+      "bytes": 187144,
+      "sha256": "19d28c3a5cbceb8493ac8cd9333461b605756fe8099083a885ac452e72daa12b",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV test",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/test_preds/campeon_fold1_test_raf.npz",
+      "estado": "presente",
+      "bytes": 80437,
+      "sha256": "11167ed8b36fb287a32564e9c5ab68fb52195eb68458bcb7016f40c066b653a8",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV test",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/test_preds/campeon_fold2_test_fer.npz",
+      "estado": "presente",
+      "bytes": 187737,
+      "sha256": "c91f055f8f2fba6d0837a25e389727cb1b762233041a9b587de330e4dab73436",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV test",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/test_preds/campeon_fold2_test_raf.npz",
+      "estado": "presente",
+      "bytes": 80732,
+      "sha256": "c7640b663659b68490fe8e74f4f7593f5d0f9111bf64b14f9b74b6a8d1ddf039",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV test",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/test_preds/campeon_fold3_test_fer.npz",
+      "estado": "presente",
+      "bytes": 186909,
+      "sha256": "7df27868c7e612bc36aed377386e373a42db94885d86cd2f966b09daf730a04e",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV test",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/test_preds/campeon_fold3_test_raf.npz",
+      "estado": "presente",
+      "bytes": 80493,
+      "sha256": "6a4e552d4e48b67040f8fcf38925f69d9114c35955bf78f683e91f3590a59675",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV test",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/test_preds/campeon_fold4_test_fer.npz",
+      "estado": "presente",
+      "bytes": 187582,
+      "sha256": "c8d3ba4813ca1a16d6cca3574acdeceeb8f489d7004d52ef4349a6521cacb1d8",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV test",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/test_preds/campeon_fold4_test_raf.npz",
+      "estado": "presente",
+      "bytes": 80666,
+      "sha256": "c598da3f3e51f83c7cd29e084577f2c80fcf9fc2158fe2c403258c45699511ed",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV test",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/test_preds/trial_21_fold0_test_fer.npz",
+      "estado": "presente",
+      "bytes": 185186,
+      "sha256": "bc866e3a7690ea276001bdb88e491d4c54a880f99c5640879fa1224be4828684",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV test",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/test_preds/trial_21_fold0_test_raf.npz",
+      "estado": "presente",
+      "bytes": 79031,
+      "sha256": "b3759fa912dc8b1e7a5435a97e376747c12903b986a8a5890621016c17f96f04",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV test",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/test_preds/trial_21_fold1_test_fer.npz",
+      "estado": "presente",
+      "bytes": 185666,
+      "sha256": "28dcc0756a7e0647725817ebf7b900eb2100bc90ec8dbb516b1aeb0b2e16d920",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV test",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/test_preds/trial_21_fold1_test_raf.npz",
+      "estado": "presente",
+      "bytes": 78946,
+      "sha256": "11c4786cd63328d8547ff3cad635304dd4b18b80f579f35a5f723a45220888b3",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV test",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/test_preds/trial_21_fold2_test_fer.npz",
+      "estado": "presente",
+      "bytes": 185563,
+      "sha256": "0ec2a8001fc097aad8a85e3c4e2026b2793a3191bad82ea5a4c6531e61659cf9",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV test",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/test_preds/trial_21_fold2_test_raf.npz",
+      "estado": "presente",
+      "bytes": 79058,
+      "sha256": "1a9d448ae68714ca4753f8b8c2a4150a674c1cad0f6ae24e96fcda1d517187cc",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV test",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/test_preds/trial_21_fold3_test_fer.npz",
+      "estado": "presente",
+      "bytes": 185159,
+      "sha256": "72fc2b2ad7babde185eb62228213b619bc2064581b332fa7f1a02d27f1d14b3c",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV test",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/test_preds/trial_21_fold3_test_raf.npz",
+      "estado": "presente",
+      "bytes": 78743,
+      "sha256": "34a317712aaa1f8e4efe6d8e3412ac8c60502191d30cad05f5fc70f43e429066",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV test",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/test_preds/trial_21_fold4_test_fer.npz",
+      "estado": "presente",
+      "bytes": 185310,
+      "sha256": "c8fbb9b20021d55675f3096043600d93f0b02fe98bc1693554bd624022f45a32",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV test",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/test_preds/trial_21_fold4_test_raf.npz",
+      "estado": "presente",
+      "bytes": 78778,
+      "sha256": "292ec15495d6aa1837f1aa9d8a4ac6c23111b7d60461c6e994d13835ddef33a7",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV val",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/preds/campeon_fold0_val.npz",
+      "estado": "presente",
+      "bytes": 64661,
+      "sha256": "0f041fd33052d36688d5cdc8bf4641158fd3447298d673b0cc93167cf100ba82",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV val",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/preds/campeon_fold1_val.npz",
+      "estado": "presente",
+      "bytes": 64551,
+      "sha256": "c641ab31f4204d3764c5dc92f87049bd2974209c2a515eaee2faac8a93222aba",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV val",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/preds/campeon_fold2_val.npz",
+      "estado": "presente",
+      "bytes": 64787,
+      "sha256": "7d7ddc90d36f4e042a15c60fcb37d55cf47ba9768c62706a2c7a6d5ccbbaaa24",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV val",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/preds/campeon_fold3_val.npz",
+      "estado": "presente",
+      "bytes": 64515,
+      "sha256": "312f68da77c0b0edf86ce16e3331b915bb7013128650999adaf7e649fb4613a8",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV val",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/preds/campeon_fold4_val.npz",
+      "estado": "presente",
+      "bytes": 64696,
+      "sha256": "c0ca3b89066d2c5c1a80e2b5aba46d666d834b135a3d42ad5350cab44e3578b2",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV val",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/preds/trial_16_fold0_val.npz",
+      "estado": "presente",
+      "bytes": 64112,
+      "sha256": "d102529c892e10b2bcaa0aac02e1b60320f02f58c1980a49ab86d06dd51e86b5",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV val",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/preds/trial_16_fold1_val.npz",
+      "estado": "presente",
+      "bytes": 63999,
+      "sha256": "d32e5428503fd48f8b59b54197fd1b9785363cc6a6a40f2f0542c2b8f338e74f",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV val",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/preds/trial_16_fold2_val.npz",
+      "estado": "presente",
+      "bytes": 63953,
+      "sha256": "d41f357c3abc9149da56e8579ee32f1510a49e411c68f0fed50841ff52099aee",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV val",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/preds/trial_16_fold3_val.npz",
+      "estado": "presente",
+      "bytes": 64524,
+      "sha256": "a20e0f11150ebe1036bc60d59ecd09f46a3d2bc8357b99627c88aef6e1265d65",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV val",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/preds/trial_16_fold4_val.npz",
+      "estado": "presente",
+      "bytes": 64046,
+      "sha256": "57343b3a2e565f1067c653a36537df8153855d1530cef5e5c6b27e428037d89b",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV val",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/preds/trial_21_fold0_val.npz",
+      "estado": "presente",
+      "bytes": 63445,
+      "sha256": "93bea4e9b375b2e7803a1b72485287b0cb99f8589c144a6e869f438f31a33592",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV val",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/preds/trial_21_fold1_val.npz",
+      "estado": "presente",
+      "bytes": 63296,
+      "sha256": "148d84ba475671e179590b8ebeb25e26a49f6e9eb266adaaeb63a12162fb6bc0",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV val",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/preds/trial_21_fold2_val.npz",
+      "estado": "presente",
+      "bytes": 63408,
+      "sha256": "914d0fd8cf15159b81e9012323c930f369a54e9320ceb676270ead1155e42751",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV val",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/preds/trial_21_fold3_val.npz",
+      "estado": "presente",
+      "bytes": 63180,
+      "sha256": "5609a82ed411cbb1f7990f371b5578a16382fd6d830b1403e9cc9b5c74f71e12",
+      "consecuencia": ""
+    },
+    {
+      "rol": "predicciones CV val",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/preds/trial_21_fold4_val.npz",
+      "estado": "presente",
+      "bytes": 63317,
+      "sha256": "e8130c16a1339792f5b4c931bb8bf530a6e0b0f9ce546b37214b2343cc66e7de",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas ref.",
+      "modelo": "todos",
+      "ruta": "results/final/backend_flips.json",
+      "estado": "presente",
+      "bytes": 3982,
+      "sha256": "5d326f5aa212fcc5c9a4479d26aeed411a1885f5df568bff9cdf9cb5866ce51d",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas ref.",
+      "modelo": "todos",
+      "ruta": "results/final/backend_table.json",
+      "estado": "presente",
+      "bytes": 5301,
+      "sha256": "de2a2465ad1cc2b887cceb2701ea7088d674cdc6cc9a72a4f3d81abc3d738bbd",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas ref.",
+      "modelo": "todos",
+      "ruta": "results/final/confusion_matrices_three_families.json",
+      "estado": "presente",
+      "bytes": 11236,
+      "sha256": "b6db08466464ab8ed8c6d0c296cb33e8a469d3e375ae9d7e96b517d2f557cab3",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas ref.",
+      "modelo": "todos",
+      "ruta": "results/final/discrepancies_reproduction_report.json",
+      "estado": "presente",
+      "bytes": 1583,
+      "sha256": "c2b75ada3d52efe179d0c84ee895c4e34e347350b0f48be10b81bc409d082976",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas ref.",
+      "modelo": "todos",
+      "ruta": "results/final/disgust_breakdown_official.json",
+      "estado": "presente",
+      "bytes": 2656,
+      "sha256": "5d08fa1faa5a1806ece6838a0292ce513e603a2b71458649885248e87d092dc4",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas ref.",
+      "modelo": "todos",
+      "ruta": "results/final/disgust_breakdown_onnx.json",
+      "estado": "presente",
+      "bytes": 5350,
+      "sha256": "ed30c07907ce29b4e2ba024b09f74793bd7efcbc1ed2410261a5be2a3fa4b7de",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas ref.",
+      "modelo": "todos",
+      "ruta": "results/final/edge_latency_benchmark.json",
+      "estado": "presente",
+      "bytes": 1120,
+      "sha256": "40c17f865f91efc0cd9ed95d18b2d5c7c911aaf2b06669fcc92a94976ff05e3f",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas ref.",
+      "modelo": "todos",
+      "ruta": "results/final/edge_latency_recheck.json",
+      "estado": "presente",
+      "bytes": 1016,
+      "sha256": "e26fb77117f4a38ff923a67e3c5ece13ed2db4888e976ef9c989ec9d28492d26",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas ref.",
+      "modelo": "todos",
+      "ruta": "results/final/final_model_metrics.json",
+      "estado": "presente",
+      "bytes": 7082,
+      "sha256": "7d66cbc7f189abf809ee5d20f04e1bc11c60c32b73c7095b22ad8cf15178dc9e",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas ref.",
+      "modelo": "todos",
+      "ruta": "results/final/final_model_statistical_tests.json",
+      "estado": "presente",
+      "bytes": 3225,
+      "sha256": "1900d99e02f149a6cd32f7cd99d7693ce1543d50f145ad86722807beebb573dc",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas ref.",
+      "modelo": "todos",
+      "ruta": "results/final/model_evaluation_train_val.json",
+      "estado": "presente",
+      "bytes": 42113,
+      "sha256": "5f183eb45376aa816c9a7df39ad1efb09995a5dfa12561ef605cacc976efdb65",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas ref.",
+      "modelo": "todos",
+      "ruta": "results/final/node_compat_100_inputs.json",
+      "estado": "presente",
+      "bytes": 309043250,
+      "sha256": "28d449d41bb7867e193f3b164fb2da6b580c017a410d1f30b9f147fc773c6cfb",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas ref.",
+      "modelo": "todos",
+      "ruta": "results/final/node_parity_100_report.json",
+      "estado": "presente",
+      "bytes": 496,
+      "sha256": "1aad9708d4acba4439bfcc77e0796b9e33ca07d4e56bb351996c303cfabc760b",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas ref.",
+      "modelo": "todos",
+      "ruta": "results/final/node_web_compat_report.json",
+      "estado": "presente",
+      "bytes": 589,
+      "sha256": "1e1922f15fadec1349be2fd30e4751dcc55b690ed28956512bf5d38583d9f5ed",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas ref.",
+      "modelo": "todos",
+      "ruta": "results/final/onnx_models_inventory.json",
+      "estado": "presente",
+      "bytes": 2270,
+      "sha256": "e3f85e74e58531e840eda4f8777730635f1d43e8232a0b6214bb276fbb30adb6",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas ref.",
+      "modelo": "todos",
+      "ruta": "results/final/resumen_para_tutora_data.json",
+      "estado": "presente",
+      "bytes": 10284,
+      "sha256": "9dc610e1f9af66a2d89080ede552e0c94d9334b369fbd6d79f914a1910d1a0e2",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas ref.",
+      "modelo": "todos",
+      "ruta": "results/final/three_families_comparison.json",
+      "estado": "presente",
+      "bytes": 2063,
+      "sha256": "db97a9747567e52da3909972cf1d04db13443860e8c77a521b896ae7b4308326",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas ref.",
+      "modelo": "todos",
+      "ruta": "results/final/three_families_statistical_comparison.json",
+      "estado": "presente",
+      "bytes": 34543,
+      "sha256": "bd8657a28cc5b8224eab80a69e81330231ec273e9240c9fa401e254d74d17fc2",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas ref.",
+      "modelo": "todos",
+      "ruta": "results/final/web_grayscale_evaluation.json",
+      "estado": "presente",
+      "bytes": 2117,
+      "sha256": "30cc6dedc3b2170e9b8c64a2dee01d324bd269e44539a2721a8aa1f65000d2fb",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas ref.",
+      "modelo": "M3",
+      "ruta": "results/metrics/V2_Test-FER.json",
+      "estado": "presente",
+      "bytes": 2130,
+      "sha256": "8cb74e79a3ec31b2230ed11d117133831725fb64299744cc60ad047cef60a566",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas ref.",
+      "modelo": "M3",
+      "ruta": "results/metrics/V2_Test-RAF.json",
+      "estado": "presente",
+      "bytes": 2111,
+      "sha256": "7b87d7b45f613c0d095d096781ff67a0454b23217ba50846ec1e8262edd79e3f",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas ref.",
+      "modelo": "M3",
+      "ruta": "results/metrics/V2_Train.json",
+      "estado": "presente",
+      "bytes": 2116,
+      "sha256": "3a5da81ea1660dfca6c3bf61ef78f3cb2edcd62de47295cdde85c193c532a117",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas ref.",
+      "modelo": "M3",
+      "ruta": "results/metrics/V2_Val.json",
+      "estado": "presente",
+      "bytes": 2125,
+      "sha256": "22aa70e59f229ab18da62271e77554f285c70e7a5ab718737f90d3a979556061",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas ref. CV",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/test_metrics/cv_test_statistical_report.json",
+      "estado": "presente",
+      "bytes": 45095,
+      "sha256": "1d2c6840a117630465a1062ce0e104d6883fd764b5ec4a44cf209928cb7f98ab",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas ref. CV",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/test_metrics/cv_test_summary.json",
+      "estado": "presente",
+      "bytes": 65672,
+      "sha256": "516b2266bf1ddfc2c5e7c58c5daa72cb855a1978f4585e9df727635f4340414b",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas CV por fold",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/metrics/campeon_fold0.json",
+      "estado": "presente",
+      "bytes": 5768,
+      "sha256": "f1684ef167bc69c675044c24b6ea1650ebe1bd3f5141650776fd562c13213bd1",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas CV por fold",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/metrics/campeon_fold1.json",
+      "estado": "presente",
+      "bytes": 5741,
+      "sha256": "a3da1236dbb7c95d1cf1b1a1ba1c902bbe465cc16170ac3d9b06954fbe40c63e",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas CV por fold",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/metrics/campeon_fold2.json",
+      "estado": "presente",
+      "bytes": 5769,
+      "sha256": "781deace1df0b9fd200a16e69aed759e0a7be83eb53809ca7ebd96335324cc06",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas CV por fold",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/metrics/campeon_fold3.json",
+      "estado": "presente",
+      "bytes": 5771,
+      "sha256": "97051cfd0cef6a60b1a12c27ca17ab484b106865b6f5af5d1dd5f5cddc8e46f7",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas CV por fold",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/metrics/campeon_fold4.json",
+      "estado": "presente",
+      "bytes": 5765,
+      "sha256": "7104d477b9c2c2a0651b9463a90d097017eef95cd860fbcd4c73c00cf420026c",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas CV por fold",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/metrics/trial_16_fold0.json",
+      "estado": "presente",
+      "bytes": 5792,
+      "sha256": "5a659089644a6c755786256abaceda7416c5f7d2b29c4c3bbe060c3b27749be1",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas CV por fold",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/metrics/trial_16_fold1.json",
+      "estado": "presente",
+      "bytes": 5770,
+      "sha256": "0615516ed113e197f628856aa17b1b937c80c2acba039860f43bf32c34630cea",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas CV por fold",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/metrics/trial_16_fold2.json",
+      "estado": "presente",
+      "bytes": 5777,
+      "sha256": "3d7eac8d99cc0a7de5575b57c0cce063196d57147ce1a17cab7e491da4f8be6a",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas CV por fold",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/metrics/trial_16_fold3.json",
+      "estado": "presente",
+      "bytes": 5797,
+      "sha256": "332eb06735a2e27eb024c960c209b947ffb4649fcdb10ddc182dbbc8e839a01b",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas CV por fold",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/metrics/trial_16_fold4.json",
+      "estado": "presente",
+      "bytes": 5781,
+      "sha256": "b5257fb91703e5d3c91e2da2321dd37a046dd96df4abfb4ce79242e4f20fafbf",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas CV por fold",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/metrics/trial_21_fold0.json",
+      "estado": "presente",
+      "bytes": 5773,
+      "sha256": "d2f1fdf1609036fb61b8708ffec5c32da3f183f69c06004a40711fdcb0d29afe",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas CV por fold",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/metrics/trial_21_fold1.json",
+      "estado": "presente",
+      "bytes": 5753,
+      "sha256": "e55a5039f166e8555650459b219b3fdc7f6084c2a185b4ec2bc0aff64e84689b",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas CV por fold",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/metrics/trial_21_fold2.json",
+      "estado": "presente",
+      "bytes": 5755,
+      "sha256": "6b1312bcecc852328c3a885314f64c1b6c9971cf9c5a82473a77b99182c44a10",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas CV por fold",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/metrics/trial_21_fold3.json",
+      "estado": "presente",
+      "bytes": 5756,
+      "sha256": "1272894fa030280554764af6ebbaee3ad8ea512845677b8da5ccc61a063f5486",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas CV por fold",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/metrics/trial_21_fold4.json",
+      "estado": "presente",
+      "bytes": 5748,
+      "sha256": "66c59ebc8930b4bdd48c0570ffc2eed8f4b410958ef67260386ecb8a63792415",
+      "consecuencia": ""
+    },
+    {
+      "rol": "curvas",
+      "modelo": "M4",
+      "ruta": "results/final/train_log_trial21_seed42.csv",
+      "estado": "presente",
+      "bytes": 3813,
+      "sha256": "1072eaae2de54d6459d404f6e895773c0fe18b0b94bd64e0678a77940a6b4790",
+      "consecuencia": ""
+    },
+    {
+      "rol": "curvas",
+      "modelo": "M1",
+      "ruta": "results/final/train_log_pure_cnn*.csv",
+      "estado": "AUSENTE",
+      "bytes": null,
+      "sha256": null,
+      "consecuencia": "Curvas de M1 n.d. (train_family_model solo imprime en consola)"
+    },
+    {
+      "rol": "curvas",
+      "modelo": "M2",
+      "ruta": "results/final/train_log_mobilevit*.csv",
+      "estado": "AUSENTE",
+      "bytes": null,
+      "sha256": null,
+      "consecuencia": "Curvas de M2 n.d. (train_family_model solo imprime en consola)"
+    },
+    {
+      "rol": "curvas CV",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/curves/campeon_fold0.json",
+      "estado": "presente",
+      "bytes": 8217,
+      "sha256": "2be5d79142494ce2026102161955c64b20e6e326f0d492b6f248c5b97f0c2509",
+      "consecuencia": ""
+    },
+    {
+      "rol": "curvas CV",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/curves/campeon_fold1.json",
+      "estado": "presente",
+      "bytes": 8231,
+      "sha256": "138330015d70af3892d867902a643d207ceb6aa553475afe912513b1c2ec6c78",
+      "consecuencia": ""
+    },
+    {
+      "rol": "curvas CV",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/curves/campeon_fold2.json",
+      "estado": "presente",
+      "bytes": 7786,
+      "sha256": "a52a0a568417a314592d4a95c9bdf42e9d007f53f4f15055d37f6dabcfd6a6ad",
+      "consecuencia": ""
+    },
+    {
+      "rol": "curvas CV",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/curves/campeon_fold3.json",
+      "estado": "presente",
+      "bytes": 8008,
+      "sha256": "244844ab5dea443d84fcbe40fddab4ad8ce8797d9018867b0ecdc5f81acdf1f7",
+      "consecuencia": ""
+    },
+    {
+      "rol": "curvas CV",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/curves/campeon_fold4.json",
+      "estado": "presente",
+      "bytes": 8012,
+      "sha256": "a84d35d95a7a9dcb3606e1fd8292616cfa24a07143280497269606c3cafb982a",
+      "consecuencia": ""
+    },
+    {
+      "rol": "curvas CV",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/curves/trial_16_fold0.json",
+      "estado": "presente",
+      "bytes": 8413,
+      "sha256": "55c45e921fdb5395c192f7a65e1d6fd813b3bd26850332ef6f9ccc4566b948c8",
+      "consecuencia": ""
+    },
+    {
+      "rol": "curvas CV",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/curves/trial_16_fold1.json",
+      "estado": "presente",
+      "bytes": 8423,
+      "sha256": "9cada73d2fdcccabc6bf56e3a30a09134145c7d4b3003fcf9796562219e55e31",
+      "consecuencia": ""
+    },
+    {
+      "rol": "curvas CV",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/curves/trial_16_fold2.json",
+      "estado": "presente",
+      "bytes": 8433,
+      "sha256": "861774a376545a12ec1a3db13bf93a2a8bcbf96cc1da27d2a666b218160150db",
+      "consecuencia": ""
+    },
+    {
+      "rol": "curvas CV",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/curves/trial_16_fold3.json",
+      "estado": "presente",
+      "bytes": 5282,
+      "sha256": "2fb5c4e4b135b36e2ca6dff21044ef293ee1f3ca7e3f983fd12649717c4c7f04",
+      "consecuencia": ""
+    },
+    {
+      "rol": "curvas CV",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/curves/trial_16_fold4.json",
+      "estado": "presente",
+      "bytes": 7461,
+      "sha256": "3a193bef66e823fd634eb8e6c1f52c099ae33156bcfe8848a2943a96d3274a11",
+      "consecuencia": ""
+    },
+    {
+      "rol": "curvas CV",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/curves/trial_21_fold0.json",
+      "estado": "presente",
+      "bytes": 6028,
+      "sha256": "d666f8cb4011d83bda60f5c4d62ba192f8404f4f8b653eb6ac33f38f22af0623",
+      "consecuencia": ""
+    },
+    {
+      "rol": "curvas CV",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/curves/trial_21_fold1.json",
+      "estado": "presente",
+      "bytes": 7007,
+      "sha256": "49c47f2b841ba5e9134d6ac2f5c369132d0c310b07ba67faa04b9d8a4b907391",
+      "consecuencia": ""
+    },
+    {
+      "rol": "curvas CV",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/curves/trial_21_fold2.json",
+      "estado": "presente",
+      "bytes": 5774,
+      "sha256": "affd47ca681f1ecca8ebd6974467548b1b080204a30807292917937c05170c1f",
+      "consecuencia": ""
+    },
+    {
+      "rol": "curvas CV",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/curves/trial_21_fold3.json",
+      "estado": "presente",
+      "bytes": 8188,
+      "sha256": "82391b9221502b5fcb5b0b66a7648d166bb250a1450817a672f0910c551998a4",
+      "consecuencia": ""
+    },
+    {
+      "rol": "curvas CV",
+      "modelo": "M3/M4",
+      "ruta": "results/cv/curves/trial_21_fold4.json",
+      "estado": "presente",
+      "bytes": 7231,
+      "sha256": "54cd1060bf00cd104d36abb88aef471da4090d57bc1fda717178dfea4f1152ff",
+      "consecuencia": ""
+    },
+    {
+      "rol": "log en salidas de celda",
+      "modelo": "M3",
+      "ruta": "notebooks/fase2_modelado_evaluacion_v2.ipynb",
+      "estado": "presente",
+      "bytes": 114418,
+      "sha256": "47265e15c02e0590ad05ae77b604c4e6e5ac76b91db165bd31dacb5f625d0da7",
+      "consecuencia": ""
+    },
+    {
+      "rol": "Optuna",
+      "modelo": "M4",
+      "ruta": "results/optuna_v2/trials.csv",
+      "estado": "presente",
+      "bytes": 6038,
+      "sha256": "3b0b1faa8ec578b25430b5dcceede02ac05ce0498fbc6e560ecb5b3658d2d824",
+      "consecuencia": ""
+    },
+    {
+      "rol": "Optuna",
+      "modelo": "M4",
+      "ruta": "results/optuna_v2/optuna_fase_b_v2.db",
+      "estado": "presente",
+      "bytes": 200704,
+      "sha256": "34e1a75ba9cf4a2b7cc7eb7129bd1baee9d7ca39b8cf02cea23ef7952fe8c876",
+      "consecuencia": ""
+    },
+    {
+      "rol": "Optuna",
+      "modelo": "M4",
+      "ruta": "results/optuna_v2/champion_replicas_noise.json",
+      "estado": "presente",
+      "bytes": 2128,
+      "sha256": "9803cfe8c33ebf324f1ece8a97d084a1f6b926b389a2551927d1a6292142340f",
+      "consecuencia": ""
+    },
+    {
+      "rol": "latencia",
+      "modelo": "M4",
+      "ruta": "results/tables/edge_onnx_benchmark_master.csv",
+      "estado": "presente",
+      "bytes": 1887,
+      "sha256": "8a025f322cada9e5819b49b274241c149320fe1fa9f73933e24b3b35791b5d38",
+      "consecuencia": ""
+    },
+    {
+      "rol": "latencia",
+      "modelo": "M4",
+      "ruta": "results/final/edge_latency_benchmark.json",
+      "estado": "presente",
+      "bytes": 1120,
+      "sha256": "40c17f865f91efc0cd9ed95d18b2d5c7c911aaf2b06669fcc92a94976ff05e3f",
+      "consecuencia": ""
+    },
+    {
+      "rol": "latencia",
+      "modelo": "M4",
+      "ruta": "results/final/edge_latency_recheck.json",
+      "estado": "presente",
+      "bytes": 1016,
+      "sha256": "e26fb77117f4a38ff923a67e3c5ece13ed2db4888e976ef9c989ec9d28492d26",
+      "consecuencia": ""
+    },
+    {
+      "rol": "métricas prob.",
+      "modelo": "M3/M4",
+      "ruta": "results/tables/prob_metrics_master.csv",
+      "estado": "presente",
+      "bytes": 3898,
+      "sha256": "638c8d7be63c95ec5b5b542184adcc38d97f4497a9c4c307524b856d45ac699b",
+      "consecuencia": ""
+    },
+    {
+      "rol": "train/val ONNX",
+      "modelo": "M1/M2/M4",
+      "ruta": "results/final/model_evaluation_train_val.json",
+      "estado": "presente",
+      "bytes": 42113,
+      "sha256": "5f183eb45376aa816c9a7df39ad1efb09995a5dfa12561ef605cacc976efdb65",
+      "consecuencia": ""
+    }
+  ],
+  "codigo_origen": [
+    {
+      "ruta": "scripts/run_cross_validation.py",
+      "objeto": "seed_everything",
+      "lineas": "37-43"
+    },
+    {
+      "ruta": "scripts/run_cross_validation.py",
+      "objeto": "HybridFERModelV2",
+      "lineas": "45-67"
+    },
+    {
+      "ruta": "scripts/run_cross_validation.py",
+      "objeto": "get_transforms",
+      "lineas": "69-86"
+    },
+    {
+      "ruta": "scripts/run_cross_validation.py",
+      "objeto": "get_loss_criterion",
+      "lineas": "127-140"
+    },
+    {
+      "ruta": "scripts/run_cross_validation.py",
+      "objeto": "get_optimizer",
+      "lineas": "142-154"
+    },
+    {
+      "ruta": "scripts/run_cross_validation.py",
+      "objeto": "get_scheduler",
+      "lineas": "156-161"
+    },
+    {
+      "ruta": "scripts/run_cross_validation.py",
+      "objeto": "compute_detailed_metrics",
+      "lineas": "163-215"
+    },
+    {
+      "ruta": "scripts/run_cross_validation.py",
+      "objeto": "train_stage_a",
+      "lineas": "217-280"
+    },
+    {
+      "ruta": "scripts/run_cross_validation.py",
+      "objeto": "train_stage_b",
+      "lineas": "282-454"
+    },
+    {
+      "ruta": "scripts/run_cross_validation.py",
+      "objeto": "run_full_cross_validation",
+      "lineas": "581-650"
+    },
+    {
+      "ruta": "scripts/train_three_families_extended.py",
+      "objeto": "PureCNNModel",
+      "lineas": "54-68"
+    },
+    {
+      "ruta": "scripts/train_three_families_extended.py",
+      "objeto": "build_mobilevit",
+      "lineas": "70-75"
+    },
+    {
+      "ruta": "scripts/train_three_families_extended.py",
+      "objeto": "get_cnn_transforms",
+      "lineas": "78-93"
+    },
+    {
+      "ruta": "scripts/train_three_families_extended.py",
+      "objeto": "get_mobilevit_transforms",
+      "lineas": "95-109"
+    },
+    {
+      "ruta": "scripts/train_three_families_extended.py",
+      "objeto": "evaluate_model",
+      "lineas": "111-132"
+    },
+    {
+      "ruta": "scripts/train_three_families_extended.py",
+      "objeto": "train_family_model",
+      "lineas": "134-187"
+    },
+    {
+      "ruta": "scripts/train_three_families_extended.py",
+      "objeto": "benchmark_onnx_model",
+      "lineas": "189-203"
+    },
+    {
+      "ruta": "scripts/train_three_families_extended.py",
+      "objeto": "main",
+      "lineas": "205-380"
+    },
+    {
+      "ruta": "scripts/train_exact_trial21.py",
+      "objeto": "evaluate_loader",
+      "lineas": "54-76"
+    },
+    {
+      "ruta": "scripts/train_exact_trial21.py",
+      "objeto": "main",
+      "lineas": "78-313"
+    },
+    {
+      "ruta": "scripts/run_optuna_v2.py",
+      "objeto": "create_objective",
+      "lineas": "152-295"
+    },
+    {
+      "ruta": "scripts/run_optuna_v2.py",
+      "objeto": "run_optuna_v2_study",
+      "lineas": "348-465"
+    },
+    {
+      "ruta": "results/metrics/prob_metrics.py",
+      "objeto": "compute_prob_metrics",
+      "lineas": "23-80"
+    },
+    {
+      "ruta": "scripts/recompute_families_from_predictions.py",
+      "objeto": "mcnemar_and_bootstrap",
+      "lineas": "153-196"
+    },
+    {
+      "ruta": "scripts/recompute_families_from_predictions.py",
+      "objeto": "compute_family_metrics",
+      "lineas": "74-151"
+    },
+    {
+      "ruta": "scripts/generate_families_statistical_comparison.py",
+      "objeto": "compute_mcnemar_and_bootstrap",
+      "lineas": "143-198"
+    },
+    {
+      "ruta": "scripts/analyze_cv_test_results.py",
+      "objeto": "nb_corrected_ttest",
+      "lineas": "29-43"
+    },
+    {
+      "ruta": "scripts/analyze_cv_test_results.py",
+      "objeto": "holm_bonferroni_correction",
+      "lineas": "45-59"
+    },
+    {
+      "ruta": "scripts/benchmark_onnx_edge.py",
+      "objeto": "main",
+      "lineas": "15-152"
+    },
+    {
+      "ruta": "notebooks/fase2_modelado_evaluacion_v2.ipynb",
+      "objeto": "celda[8] Bloque 8 (Fase 1 v2: datos y aumento)",
+      "lineas": "1-41"
+    },
+    {
+      "ruta": "notebooks/fase2_modelado_evaluacion_v2.ipynb",
+      "objeto": "celda[10] Bloque 8 (Fase 2 v2: HybridFERModelV2 + Etapa A)",
+      "lineas": "1-73"
+    },
+    {
+      "ruta": "notebooks/fase2_modelado_evaluacion_v2.ipynb",
+      "objeto": "celda[16] Bloque 10a/b (pesos de clase)",
+      "lineas": "1-67"
+    },
+    {
+      "ruta": "notebooks/fase2_modelado_evaluacion_v2.ipynb",
+      "objeto": "celda[17] Bloque 10c (ajuste fino completo)",
+      "lineas": "1-72"
+    },
+    {
+      "ruta": "notebooks/fase2_modelado_evaluacion_v2.ipynb",
+      "objeto": "celda[19] Bloque 11 (calibración)",
+      "lineas": "1-66"
+    },
+    {
+      "ruta": "notebooks/fase2_modelado_evaluacion_v2.ipynb",
+      "objeto": "celda[20] Bloque 12 (evaluación en test)",
+      "lineas": "1-79"
+    },
+    {
+      "ruta": "notebooks/fase2_modelado_evaluacion_v2.ipynb",
+      "objeto": "celda[22] Bloque 13 (ONNX y paridad)",
+      "lineas": "1-80"
+    }
+  ]
+}

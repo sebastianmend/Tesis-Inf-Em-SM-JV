@@ -1,0 +1,54 @@
+{
+  "M1": {
+    "modelo": "M1",
+    "fuente train": "model_evaluation_train_val.json (ONNX CPU, train de la partición [0.8, 0.2], N=9817)",
+    "acc train": 0.9998981358867272,
+    "acc val (registrada)": 0.856560717196414,
+    "acc val (recalculada ONNX)": 0.856560717196414,
+    "F1 train": 0.9999459937532438,
+    "F1 val (registrada)": 0.7855932226201493,
+    "F1 val (recalculada ONNX)": 0.7855932226201493,
+    "brecha acc (train − val recalculada)": 0.14333741869031313,
+    "brecha F1 (train − val recalculada)": 0.21435277113309448,
+    "nota": "train y val de la misma partición [0.8, 0.2]; la val canónica de entrenamiento de M1 difiere en 1 imagen"
+  },
+  "M2": {
+    "modelo": "M2",
+    "fuente train": "model_evaluation_train_val.json (ONNX CPU, train de la partición [0.8, 0.2], N=9817)",
+    "acc train": 0.9935825608638077,
+    "acc val (registrada)": 0.8337408312958435,
+    "acc val (recalculada ONNX)": 0.8337408312958435,
+    "F1 train": 0.9903107936583396,
+    "F1 val (registrada)": 0.7492464680076447,
+    "F1 val (recalculada ONNX)": 0.7492464680076447,
+    "brecha acc (train − val recalculada)": 0.15984172956796416,
+    "brecha F1 (train − val recalculada)": 0.2410643256506949,
+    "nota": "train y val de la misma partición [0.8, 0.2]"
+  },
+  "M3": {
+    "modelo": "M3",
+    "fuente train": "results/metrics/V2_Train.json (PyTorch GPU, train de la partición de M3, N=9817)",
+    "acc train": 0.8942650504227361,
+    "acc val (registrada)": 0.7624286878565607,
+    "acc val (recalculada ONNX)": 0.7620211898940505,
+    "F1 train": 0.8752649845459316,
+    "F1 val (registrada)": 0.6952702758568827,
+    "F1 val (recalculada ONNX)": 0.6950840713120302,
+    "brecha acc (train − val recalculada)": 0.13224386052868553,
+    "brecha F1 (train − val recalculada)": 0.1801809132339014,
+    "nota": "train PyTorch GPU frente a val ONNX CPU de la misma partición"
+  },
+  "M4": {
+    "modelo": "M4",
+    "fuente train": "model_evaluation_train_val.json (ONNX CPU, train de la partición [0.8, 0.2], N=9817)",
+    "acc train": 0.9708668636039524,
+    "acc val (registrada)": 0.8357783211083945,
+    "acc val (recalculada ONNX)": 0.8357783211083945,
+    "F1 train": 0.9549325971506535,
+    "F1 val (registrada)": 0.7706097937829389,
+    "F1 val (recalculada ONNX)": 0.7706097937829389,
+    "brecha acc (train − val recalculada)": 0.1350885424955579,
+    "brecha F1 (train − val recalculada)": 0.18432280336771456,
+    "nota": "train y val de la misma partición [0.8, 0.2]"
+  }
+}

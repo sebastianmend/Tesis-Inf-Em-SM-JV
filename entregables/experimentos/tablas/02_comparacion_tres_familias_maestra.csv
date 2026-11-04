@@ -1,0 +1,4 @@
+Familia,Parámetros,Tamaño ONNX (MB),Latencia CPU (ms),RAF Test Acc,RAF Test F1,FER Test Acc,FER Test F1,FER Disgust Ratio
+Híbrido (EfficientNet-B0 + Transformer),15868275,60.63,8.68,84.22%,0.7639,48.58%,0.3983,3.36x
+CNN Pura (EfficientNet-B0),4016515,15.31,5.298500007484108,85.92%,0.7790,49.12%,0.3943,4.58x
+ViT (MobileViT-small),4942119,19.13,19.209299993235618,84.68%,0.7571,47.17%,0.3824,3.83x

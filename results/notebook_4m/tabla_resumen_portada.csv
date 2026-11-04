@@ -1,0 +1,12 @@
+,M1 CNN,M2 MobileViT,M3 Híbrido campeón,M4 Híbrido T21
+parámetros,"4,016,515","4,942,119","15,889,283","15,889,283"
+ONNX (MiB),15.31,19.13,60.63,60.63
+GMAC,0.400,2.033,0.979,0.979
+latencia CPU canónica (ms),5.30,19.21,n.d.,8.68
+latencia medida aquí (ms),7.46,20.36,10.44,10.56
+RAF test exactitud (%),85.92,84.65,75.78,84.16
+RAF test F1-macro,0.7790,0.7569,0.6734,0.7631
+FER test exactitud (%),49.12,47.17,42.35,48.57
+FER test F1-macro,0.3944,0.3824,0.3472,0.3981
+RAF test ECE-15,0.0557,0.0413,0.0999,0.0369
+CV 5 folds RAF test (%),sin CV,sin CV,78.49 ± 1.43,83.77 ± 0.41

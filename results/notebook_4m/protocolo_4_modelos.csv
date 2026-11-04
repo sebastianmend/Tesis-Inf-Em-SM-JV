@@ -1,0 +1,30 @@
+,M1 · EfficientNet-B0 (CNN pura),M2 · MobileViT-S,M3 · Híbrido V2 campeón,M4 · Híbrido V2 Trial 21
+arquitectura,EfficientNet-B0 (features) + AdaptiveAvgPool + Dropout + Linear(1280→7),MobileViT-small (MobileNetV2 + bloques MobileViT con atención) + clasificador Linear(640→7),"EfficientNet-B0 (7×7×1280) → 49 tokens + pos. emb. → TransformerEncoder 1 capa (d=1280, 8 cabezas) → media → Dropout → Linear(1280→7)","EfficientNet-B0 (7×7×1280) → 49 tokens + pos. emb. → TransformerEncoder 1 capa (d=1280, 8 cabezas) → media → Dropout → Linear(1280→7)"
+parámetros totales,4016515,4942119,15889283,15889283
+parámetros entrenables (etapa final),4016515,4942119,15889283,15889283
+parámetros entrenables etapa A,sin etapa A,sin etapa A,11881735,11881735
+parámetros ONNX,3995507,4935991,15868275,15868275
+GMAC,0.400388,2.03275,0.97898,0.97898
+inicialización,"ImageNet (IMAGENET1K_V1), todas las capas entrenables desde la época 1","apple/mobilevit-small (ImageNet-1k), cabeza nueva; todas las capas entrenables desde la época 1","Etapa A propia (Bloque 8: backbone congelado, AdamW lr=1e-3, CE sin pesos, hasta 25 épocas por convergencia de la pérdida) → models/temp_hibrido_v2.pth",Etapa A compartida con M3 (models/temp_hibrido_v2.pth)
+resolución,224,256,224,224
+normalización,ImageNet mean/std,"ninguna: rango [0, 1] (corrección A8)",ImageNet mean/std,ImageNet mean/std
+aumento de datos (train),"Resize((224, 224)) → RandomHorizontalFlip → RandomRotation → Grayscale → ToTensor → Normalize","Resize((256, 256)) → RandomHorizontalFlip → RandomRotation → Grayscale → ToTensor","RandomResizedCrop((224, 224)) → RandomHorizontalFlip → RandomRotation → ColorJitter → Grayscale → ToTensor → Normalize → RandomErasing","RandomResizedCrop((224, 224)) → RandomHorizontalFlip → RandomRotation → ColorJitter → Grayscale → ToTensor → Normalize → RandomErasing"
+tipo de pérdida,class_balanced,class_balanced,weighted (inversa de frecuencia con conteos literales de la celda 16),class_balanced
+beta,0.974525,0.974525,n.a.,0.974525
+w_surprise_mult,1.57997,1.57997,1,1.57997
+pérdida,CrossEntropyLoss,CrossEntropyLoss,CrossEntropyLoss,CrossEntropyLoss
+pesos de clase efectivos,"[0.9996, 0.9996, 1.0027, 0.9996, 0.9996, 0.9996, 1.5793]","[0.9996, 0.9996, 1.0027, 0.9996, 0.9996, 0.9996, 1.5793]","[0.1331, 3.3229, 0.9197, 0.2003, 0.3406, 1.3245, 0.7589]","[0.9996, 0.9996, 1.0027, 0.9996, 0.9996, 0.9996, 1.5793]"
+label smoothing,0.100696,0.100696,0.1,0.100696
+optimizador,AdamW,AdamW,AdamW,AdamW
+lr por grupo,[0.000331359],[0.000331359],"[0.0001, 0.001]","[0.000331359, 0.000353557]"
+weight decay,[0.022865],[0.022865],"[0.01, 0.01]","[0.022865, 0.022865]"
+params por grupo,[4016515],[4942119],"[4007548, 11881735]","[4007548, 11881735]"
+dropout,0.355132,interno de MobileViTConfig (classifier_dropout_prob=0.1); dropout_t21 no se aplica,0.3,0.355132
+scheduler,"ReduceLROnPlateau(mode=max, factor=0.5, patience=2) sobre val_acc","ReduceLROnPlateau(mode=max, factor=0.5, patience=2) sobre val_acc","ReduceLROnPlateau(mode=max, factor=0.5, patience=2) sobre val_acc","ReduceLROnPlateau(mode=max, factor=0.5, patience=2) sobre val_acc"
+épocas máximas,35,35,35,35
+early stopping,paciencia 6 sobre val F1-macro (mejora > 0.001),paciencia 6 sobre val F1-macro (mejora > 0.001),paciencia 6 sobre val_acc (cualquier mejora),paciencia 6 sobre val F1-macro (mejora > 0.001)
+checkpoint,mejor val F1-macro,mejor val F1-macro,mejor val_acc,mejor val F1-macro
+mejor época,26,15,32,24
+épocas ejecutadas,32,21,35,30
+épocas Etapa A,—,—,23,—
+n train / n val,9816 / 2455,9816 / 2455,9817 / 2454,9816 / 2455

@@ -1,0 +1,815 @@
+path,type,size_bytes,size_kb,mtime,git_log
+.env,file,54,0.05,2026-05-14T11:25:17.245711,N/A
+.gitignore,file,3595,3.51,2026-10-19T12:45:53.602500,2ff30d18c | 2026-10-19 12:50:39 -0500 | feat: agregar carpeta models/ con pesos y checkpoints del modelo
+app.py,py,4269,4.17,2026-08-25T23:54:55.223718,d4d7e12a9 | 2026-08-25 10:18:16 -0500 | feat: migración a UI de videollamada con evaluación LLM y gestión de sesión
+backup_block0.py,py,3980,3.89,2026-09-06T16:57:33.482766,N/A
+cell_16_code.py,py,3404,3.32,2026-10-10T23:14:38.305664,N/A
+cell_17_code.py,py,3575,3.49,2026-10-10T23:14:38.306636,N/A
+cell_17_source.py,py,7156,6.99,2026-09-13T00:17:09.395077,N/A
+create_optuna_nb.py,py,9802,9.57,2026-10-05T08:43:15.442018,"96603400c | 2026-10-05 08:43:15 -0500 | feat(fase2): Consolidar notebook final, scripts de Optuna e inferencia"
+eval_optuna_test.py,py,2555,2.5,2026-10-05T08:43:15.445034,"96603400c | 2026-10-05 08:43:15 -0500 | feat(fase2): Consolidar notebook final, scripts de Optuna e inferencia"
+eval_test.log,log,0,0.0,2026-09-13T00:38:07.955348,N/A
+eval_test_2.log,log,0,0.0,2026-09-13T00:40:20.057024,N/A
+eval_test_final.log,log,3110,3.04,2026-09-13T00:46:07.679534,N/A
+eval_test_final_v2.log,log,3110,3.04,2026-09-13T00:54:25.000404,N/A
+extracted_metrics.txt,txt,1291,1.26,2026-09-06T12:57:46.162031,N/A
+extract_preview.py,py,37884,37.0,2026-09-11T22:59:44.580411,N/A
+fase2_notebook_final_consolidado.ipynb,ipynb,70347,68.7,2026-10-09T01:20:07.248158,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+final_verification_metrics.txt,txt,6476,6.32,2026-09-08T07:09:01.347806,N/A
+models.zip,zip,1813947094,1771432.71,2026-10-19T13:40:33.988470,N/A
+nbconvert_log.txt,txt,0,0.0,2026-09-13T10:51:10.868142,N/A
+optuna_fase_b.db,db,131072,128.0,2026-10-05T08:43:15.453031,"96603400c | 2026-10-05 08:43:15 -0500 | feat(fase2): Consolidar notebook final, scripts de Optuna e inferencia"
+optuna_search_fase_b.ipynb,ipynb,24014,23.45,2026-10-05T08:43:15.454031,"96603400c | 2026-10-05 08:43:15 -0500 | feat(fase2): Consolidar notebook final, scripts de Optuna e inferencia"
+print_pareto.py,py,756,0.74,2026-10-05T08:43:15.455032,"96603400c | 2026-10-05 08:43:15 -0500 | feat(fase2): Consolidar notebook final, scripts de Optuna e inferencia"
+PROMPT.md,md,38989,38.08,2026-10-11T06:43:57.456317,N/A
+prompt_fase3_full.txt,txt,15345,14.99,2026-10-10T23:13:12.339185,N/A
+prompt_fase3_section.txt,txt,10231,9.99,2026-10-10T23:13:23.426070,N/A
+README.md,md,318,0.31,2026-05-14T10:42:16.732472,579cc3893 | 2026-05-14 10:36:28 -0500 | Initial commit
+requirements.txt,txt,7690,7.51,2026-10-05T08:43:15.456037,"96603400c | 2026-10-05 08:43:15 -0500 | feat(fase2): Consolidar notebook final, scripts de Optuna e inferencia"
+run_manual_baseline.py,py,1242,1.21,2026-10-05T08:43:15.457032,"96603400c | 2026-10-05 08:43:15 -0500 | feat(fase2): Consolidar notebook final, scripts de Optuna e inferencia"
+scratch_cells_2_5.py,py,8160,7.97,2026-10-10T23:15:23.419322,N/A
+scratch_errors.txt,txt,25030,24.44,2026-10-15T12:46:19.073155,N/A
+scratch_fase3.txt,txt,0,0.0,2026-10-10T23:12:56.092155,N/A
+summary.md,md,4124,4.03,2026-09-08T09:10:52.837385,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+test_block0.py,py,4021,3.93,2026-09-06T16:54:53.927164,N/A
+test_cuda.py,py,775,0.76,2026-06-12T16:43:19.885967,"a2b069a54 | 2026-06-24 20:05:43 -0500 | Update requirements.txt, .gitignore and add dataset files"
+test_loaders.txt,txt,4440,4.34,2026-09-13T00:48:52.924488,N/A
+test_mock.py,py,3380,3.3,2026-06-04T11:54:54.289894,"a2b069a54 | 2026-06-24 20:05:43 -0500 | Update requirements.txt, .gitignore and add dataset files"
+train_final.log,log,3848,3.76,2026-09-13T00:36:51.085611,N/A
+train_final_ascii.log,log,1923,1.88,2026-09-13T10:17:18.036740,N/A
+train_final_optuna.py,py,6828,6.67,2026-10-05T08:43:15.458122,"96603400c | 2026-10-05 08:43:15 -0500 | feat(fase2): Consolidar notebook final, scripts de Optuna e inferencia"
+utils_hpo.py,py,8462,8.26,2026-10-05T08:43:15.459125,"96603400c | 2026-10-05 08:43:15 -0500 | feat(fase2): Consolidar notebook final, scripts de Optuna e inferencia"
+verification_metrics.txt,txt,6509,6.36,2026-09-07T10:39:26.707417,N/A
+backup/best_ft_hibrido_v2.pth,pth,63864059,62367.25,2026-09-03T06:46:36.612543,N/A
+backup/fase2_modelado_evaluacion_v2.ipynb,ipynb,78201,76.37,2026-09-03T17:46:25.219589,N/A
+backup/round_G_final/reports/fase0.md,md,12178,11.89,2026-10-10T23:11:35.490235,N/A
+backup/round_G_final/reports/fase0_auditoria_optuna_vs_campeon.md,md,2706,2.64,2026-10-10T06:14:54.608857,N/A
+backup/round_G_final/reports/fase1.md,md,35860,35.02,2026-10-11T19:26:35.801019,N/A
+backup/round_G_final/reports/fase1_metrics_report.md,md,21400,20.9,2026-10-11T19:26:35.814823,N/A
+backup/round_G_final/reports/fase2_diagnostico.md,md,9018,8.81,2026-10-13T01:01:51.216768,N/A
+backup/round_G_final/reports/fase3.md,md,5160,5.04,2026-10-15T13:48:15.143989,N/A
+backup/round_G_final/reports/fase4.md,md,7315,7.14,2026-10-15T13:48:15.155116,N/A
+backup/round_G_final/reports/fase5.md,md,9420,9.2,2026-10-15T13:48:15.165456,N/A
+backup/round_G_final/reports/fase6.md,md,5313,5.19,2026-10-15T13:48:15.168336,N/A
+backup/round_G_final/reports/fase7.md,md,11090,10.83,2026-10-13T06:40:46.623683,N/A
+backup/round_G_final/reports/informe_final_consolidado.md,md,6874,6.71,2026-10-15T13:48:15.183767,N/A
+backup/round_G_final/reports/resumen_ejecutivo.md,md,4541,4.43,2026-10-15T13:48:15.175023,N/A
+backup/round_G_final/results/reports_manifest.json,json,318928,311.45,2026-10-15T13:48:15.192888,N/A
+backup/round_G_final/scripts/analyze_cv_results.py,py,7291,7.12,2026-10-12T01:55:42.435654,N/A
+backup/round_G_final/scripts/analyze_cv_test_results.py,py,7611,7.43,2026-10-14T15:43:32.290701,N/A
+backup/round_G_final/scripts/audit_all_onnx_models.py,py,2516,2.46,2026-10-14T23:28:13.681389,N/A
+backup/round_G_final/scripts/benchmark_onnx_edge.py,py,6242,6.1,2026-10-13T01:31:17.216342,N/A
+backup/round_G_final/scripts/benchmark_stage_a.py,py,5179,5.06,2026-10-11T06:52:42.221141,N/A
+backup/round_G_final/scripts/benchmark_three_families.py,py,14280,13.95,2026-10-13T01:32:18.523561,N/A
+backup/round_G_final/scripts/benchmark_workers.py,py,8185,7.99,2026-10-11T00:57:30.424585,N/A
+backup/round_G_final/scripts/build_fase2_notebook_definitivo.py,py,14320,13.98,2026-10-18T21:33:56.523137,N/A
+backup/round_G_final/scripts/check_consistency.py,py,13037,12.73,2026-10-14T15:46:52.329063,N/A
+backup/round_G_final/scripts/check_consistency_v2.py,py,13577,13.26,2026-10-14T19:47:18.119834,N/A
+backup/round_G_final/scripts/check_consistency_v3.py,py,23877,23.32,2026-10-14T23:53:02.985520,N/A
+backup/round_G_final/scripts/check_consistency_v4.py,py,28998,28.32,2026-10-15T08:37:31.598617,N/A
+backup/round_G_final/scripts/check_consistency_v5.py,py,50795,49.6,2026-10-15T13:49:44.282813,N/A
+backup/round_G_final/scripts/check_naive_weights.py,py,3548,3.46,2026-10-12T22:48:25.422301,N/A
+backup/round_G_final/scripts/check_report_consistency.py,py,16281,15.9,2026-10-11T19:26:09.691337,N/A
+backup/round_G_final/scripts/clean_purged_results.py,py,4359,4.26,2026-10-14T23:27:11.022501,N/A
+backup/round_G_final/scripts/compute_fase1_rigorous.py,py,16904,16.51,2026-10-11T06:41:14.394015,N/A
+backup/round_G_final/scripts/compute_final_model_stats.py,py,3224,3.15,2026-10-14T19:37:21.486071,N/A
+backup/round_G_final/scripts/evaluate_all.py,py,9796,9.57,2026-10-10T12:10:18.160198,N/A
+backup/round_G_final/scripts/evaluate_c2_suite.py,py,20599,20.12,2026-10-14T18:17:16.913630,N/A
+backup/round_G_final/scripts/evaluate_cv_test_sets.py,py,13066,12.76,2026-10-13T00:33:55.270654,N/A
+backup/round_G_final/scripts/evaluate_html_grayscale_effect.py,py,8244,8.05,2026-10-15T07:48:44.358384,N/A
+backup/round_G_final/scripts/execute_and_export_notebook.py,py,1161,1.13,2026-10-13T03:10:42.700789,N/A
+backup/round_G_final/scripts/generate_all_fase1_tables.py,py,2040,1.99,2026-10-10T22:50:58.289636,N/A
+backup/round_G_final/scripts/generate_baseline_weights_audit.py,py,7480,7.3,2026-10-14T23:16:41.606685,N/A
+backup/round_G_final/scripts/generate_confusion_matrices_three_families.py,py,6915,6.75,2026-10-15T07:44:31.319598,N/A
+backup/round_G_final/scripts/generate_controlled_occlusion_audit.py,py,10577,10.33,2026-10-15T07:46:46.444682,N/A
+backup/round_G_final/scripts/generate_disgust_breakdown.py,py,3660,3.57,2026-10-14T23:17:09.991030,N/A
+backup/round_G_final/scripts/generate_families_statistical_comparison.py,py,13691,13.37,2026-10-14T23:24:19.251083,N/A
+backup/round_G_final/scripts/generate_fase1_full_artifacts.py,py,37645,36.76,2026-10-11T19:25:19.885794,N/A
+backup/round_G_final/scripts/generate_fase1_reports.py,py,5978,5.84,2026-10-10T12:06:45.009870,N/A
+backup/round_G_final/scripts/generate_fase3_report.py,py,15109,14.75,2026-10-12T22:54:17.859378,N/A
+backup/round_G_final/scripts/generate_fase4_final_markdown.py,py,36522,35.67,2026-10-12T22:56:56.979779,N/A
+backup/round_G_final/scripts/generate_fase5_markdown.py,py,9619,9.39,2026-10-13T02:59:37.279083,N/A
+backup/round_G_final/scripts/generate_fase6_markdown.py,py,9034,8.82,2026-10-13T03:03:58.788508,N/A
+backup/round_G_final/scripts/generate_fase7_markdown.py,py,6042,5.9,2026-10-13T02:42:30.690184,N/A
+backup/round_G_final/scripts/generate_final_report_consolidated.py,py,25280,24.69,2026-10-18T21:33:56.527886,N/A
+backup/round_G_final/scripts/generate_reproducibility_manifest.py,py,4501,4.4,2026-10-13T01:41:55.536798,N/A
+backup/round_G_final/scripts/generate_stratified_mean_face_and_landmarks.py,py,8031,7.84,2026-10-15T07:45:35.083942,N/A
+backup/round_G_final/scripts/make_reports.py,py,115196,112.5,2026-10-15T13:48:03.315776,N/A
+backup/round_G_final/scripts/prepare_node_compat_inputs.py,py,2102,2.05,2026-10-14T23:12:44.754016,N/A
+backup/round_G_final/scripts/regenerate_effective_weights.py,py,2468,2.41,2026-10-12T22:52:43.118611,N/A
+backup/round_G_final/scripts/reproduce_discrepancies.py,py,5569,5.44,2026-10-14T23:17:36.896011,N/A
+backup/round_G_final/scripts/run_anchor_test.py,py,8670,8.47,2026-10-10T23:17:02.357633,N/A
+backup/round_G_final/scripts/run_cross_validation.py,py,27538,26.89,2026-10-11T19:31:30.418761,N/A
+backup/round_G_final/scripts/run_fase2_diagnosis.py,py,4710,4.6,2026-10-13T00:39:57.852463,N/A
+backup/round_G_final/scripts/run_fase6_experiments.py,py,12867,12.57,2026-10-13T03:03:28.295174,N/A
+backup/round_G_final/scripts/run_occlusion_test.py,py,5053,4.93,2026-10-13T00:40:55.912085,N/A
+backup/round_G_final/scripts/run_optuna_v2.py,py,21607,21.1,2026-10-11T07:33:12.580661,N/A
+backup/round_G_final/scripts/test_objective_anchor.py,py,11027,10.77,2026-10-11T01:12:41.568192,N/A
+backup/round_G_final/scripts/test_parity_arithmetic.py,py,2799,2.73,2026-10-13T01:34:48.993122,N/A
+backup/round_G_final/scripts/test_pruner_synthetic.py,py,6242,6.1,2026-10-11T06:42:28.711080,N/A
+backup/round_G_final/scripts/test_web_compat_100.js,js,5508,5.38,2026-10-14T23:13:40.548290,N/A
+backup/round_G_final/scripts/train_exact_trial21.py,py,13306,12.99,2026-10-14T17:41:18.111847,N/A
+backup/round_G_final/scripts/train_final_model.py,py,15202,14.85,2026-10-13T00:37:47.134891,N/A
+backup/round_G_final/scripts/train_three_families_extended.py,py,17928,17.51,2026-10-14T18:21:55.206034,N/A
+backup/round_G_final/scripts/verify_js_tensor_parity.py,py,2147,2.1,2026-10-13T01:35:34.270560,N/A
+backup/round_H_final/reports/CHANGELOG_numeros.md,md,10821,10.57,2026-10-15T16:32:36.919941,N/A
+backup/round_H_final/reports/fase0.md,md,12178,11.89,2026-10-10T23:11:35.490235,N/A
+backup/round_H_final/reports/fase0_auditoria_optuna_vs_campeon.md,md,2706,2.64,2026-10-10T06:14:54.608857,N/A
+backup/round_H_final/reports/fase1.md,md,35860,35.02,2026-10-11T19:26:35.801019,N/A
+backup/round_H_final/reports/fase1_metrics_report.md,md,21400,20.9,2026-10-11T19:26:35.814823,N/A
+backup/round_H_final/reports/fase2_diagnostico.md,md,9018,8.81,2026-10-13T01:01:51.216768,N/A
+backup/round_H_final/reports/fase2_notebook_definitivo.html,html,351918,343.67,2026-10-18T21:33:56.649347,N/A
+backup/round_H_final/reports/fase3.md,md,5495,5.37,2026-10-15T16:37:25.470603,N/A
+backup/round_H_final/reports/fase4.md,md,7448,7.27,2026-10-15T16:37:25.485709,N/A
+backup/round_H_final/reports/fase5.md,md,9296,9.08,2026-10-15T16:37:25.520630,N/A
+backup/round_H_final/reports/fase6.md,md,5286,5.16,2026-10-15T16:37:25.524963,N/A
+backup/round_H_final/reports/fase7.md,md,11090,10.83,2026-10-13T06:40:46.623683,N/A
+backup/round_H_final/reports/informe_final_consolidado.md,md,6863,6.7,2026-10-15T16:37:25.546953,N/A
+backup/round_H_final/reports/resumen_ejecutivo.md,md,4512,4.41,2026-10-15T16:37:25.534139,N/A
+backup/round_H_final/results/anchor_test_results.json,json,3708,3.62,2026-10-15T16:31:12.743641,N/A
+backup/round_H_final/results/class_counts.json,json,1105,1.08,2026-10-15T16:31:12.745425,N/A
+backup/round_H_final/results/config_registry.json,json,4231,4.13,2026-10-15T16:31:12.746570,N/A
+backup/round_H_final/results/environment.json,json,618,0.6,2026-10-15T14:52:49.086650,N/A
+backup/round_H_final/results/fase1_rigorous_results.json,json,11260,11.0,2026-10-15T16:31:12.761101,N/A
+backup/round_H_final/results/manifest.json,json,3252,3.18,2026-10-15T16:31:12.762604,N/A
+backup/round_H_final/results/reports_manifest.json,json,322687,315.12,2026-10-15T16:37:25.559565,N/A
+backup/round_H_final/results/reports_round_h_diff.patch,patch,27354,26.71,2026-10-15T16:44:54.584015,N/A
+backup/round_H_final/results/confusion/Optuna2_Test-FER_cm.csv,csv,339,0.33,2026-10-11T19:26:35.630230,N/A
+backup/round_H_final/results/confusion/Optuna2_Test-RAF_cm.csv,csv,309,0.3,2026-10-11T19:26:35.574036,N/A
+backup/round_H_final/results/confusion/Optuna2_Train_cm.csv,csv,333,0.33,2026-10-11T19:26:35.420948,N/A
+backup/round_H_final/results/confusion/Optuna2_Val_cm.csv,csv,302,0.29,2026-10-11T19:26:35.522371,N/A
+backup/round_H_final/results/confusion/V1_Test-FER_cm.csv,csv,340,0.33,2026-10-11T19:26:35.008000,N/A
+backup/round_H_final/results/confusion/V1_Test-RAF_cm.csv,csv,308,0.3,2026-10-11T19:26:34.940685,N/A
+backup/round_H_final/results/confusion/V1_Train_cm.csv,csv,327,0.32,2026-10-11T19:26:34.772233,N/A
+backup/round_H_final/results/confusion/V1_Val_cm.csv,csv,306,0.3,2026-10-11T19:26:34.878043,N/A
+backup/round_H_final/results/confusion/V2_Test-FER_cm.csv,csv,334,0.33,2026-10-11T19:26:35.326086,N/A
+backup/round_H_final/results/confusion/V2_Test-RAF_cm.csv,csv,301,0.29,2026-10-11T19:26:35.268337,N/A
+backup/round_H_final/results/confusion/V2_Train_cm.csv,csv,306,0.3,2026-10-11T19:26:35.103634,N/A
+backup/round_H_final/results/confusion/V2_Val_cm.csv,csv,299,0.29,2026-10-11T19:26:35.211495,N/A
+backup/round_H_final/results/cv/cv_summary.json,json,99049,96.73,2026-10-15T16:31:12.770806,N/A
+backup/round_H_final/results/cv/progress.json,json,3887,3.8,2026-10-15T16:31:12.772913,N/A
+backup/round_H_final/results/cv/curves/campeon_fold0.json,json,8217,8.02,2026-10-11T20:19:53.932586,N/A
+backup/round_H_final/results/cv/curves/campeon_fold1.json,json,8231,8.04,2026-10-11T20:46:45.275270,N/A
+backup/round_H_final/results/cv/curves/campeon_fold2.json,json,7786,7.6,2026-10-11T21:12:02.747769,N/A
+backup/round_H_final/results/cv/curves/campeon_fold3.json,json,8008,7.82,2026-10-11T21:38:05.212013,N/A
+backup/round_H_final/results/cv/curves/campeon_fold4.json,json,8012,7.82,2026-10-11T22:04:04.837190,N/A
+backup/round_H_final/results/cv/curves/trial_16_fold0.json,json,8413,8.22,2026-10-12T00:19:53.019059,N/A
+backup/round_H_final/results/cv/curves/trial_16_fold1.json,json,8423,8.23,2026-10-12T00:47:05.467593,N/A
+backup/round_H_final/results/cv/curves/trial_16_fold2.json,json,8433,8.24,2026-10-12T01:13:40.007009,N/A
+backup/round_H_final/results/cv/curves/trial_16_fold3.json,json,5282,5.16,2026-10-12T01:30:39.167054,N/A
+backup/round_H_final/results/cv/curves/trial_16_fold4.json,json,7461,7.29,2026-10-12T01:54:14.770481,N/A
+backup/round_H_final/results/cv/curves/trial_21_fold0.json,json,6028,5.89,2026-10-11T22:23:22.059906,N/A
+backup/round_H_final/results/cv/curves/trial_21_fold1.json,json,7007,6.84,2026-10-11T22:45:34.086474,N/A
+backup/round_H_final/results/cv/curves/trial_21_fold2.json,json,5774,5.64,2026-10-11T23:04:11.991541,N/A
+backup/round_H_final/results/cv/curves/trial_21_fold3.json,json,8188,8.0,2026-10-11T23:30:09.570829,N/A
+backup/round_H_final/results/cv/curves/trial_21_fold4.json,json,7231,7.06,2026-10-11T23:53:12.148481,N/A
+backup/round_H_final/results/cv/metrics/campeon_fold0.json,json,5768,5.63,2026-10-15T16:31:41.122569,N/A
+backup/round_H_final/results/cv/metrics/campeon_fold1.json,json,5741,5.61,2026-10-15T16:31:41.126791,N/A
+backup/round_H_final/results/cv/metrics/campeon_fold2.json,json,5769,5.63,2026-10-15T16:31:41.131444,N/A
+backup/round_H_final/results/cv/metrics/campeon_fold3.json,json,5771,5.64,2026-10-15T16:31:41.135977,N/A
+backup/round_H_final/results/cv/metrics/campeon_fold4.json,json,5765,5.63,2026-10-15T16:31:41.140648,N/A
+backup/round_H_final/results/cv/metrics/trial_16_fold0.json,json,5792,5.66,2026-10-15T16:31:41.144618,N/A
+backup/round_H_final/results/cv/metrics/trial_16_fold1.json,json,5770,5.63,2026-10-15T16:31:41.148567,N/A
+backup/round_H_final/results/cv/metrics/trial_16_fold2.json,json,5777,5.64,2026-10-15T16:31:41.152489,N/A
+backup/round_H_final/results/cv/metrics/trial_16_fold3.json,json,5797,5.66,2026-10-15T16:31:41.157640,N/A
+backup/round_H_final/results/cv/metrics/trial_16_fold4.json,json,5781,5.65,2026-10-15T16:31:41.161668,N/A
+backup/round_H_final/results/cv/metrics/trial_21_fold0.json,json,5773,5.64,2026-10-15T16:31:41.165446,N/A
+backup/round_H_final/results/cv/metrics/trial_21_fold1.json,json,5753,5.62,2026-10-15T16:31:41.170573,N/A
+backup/round_H_final/results/cv/metrics/trial_21_fold2.json,json,5755,5.62,2026-10-15T16:31:41.174975,N/A
+backup/round_H_final/results/cv/metrics/trial_21_fold3.json,json,5756,5.62,2026-10-15T16:31:41.179633,N/A
+backup/round_H_final/results/cv/metrics/trial_21_fold4.json,json,5748,5.61,2026-10-15T16:31:41.183637,N/A
+backup/round_H_final/results/cv/preds/campeon_fold0_val.npz,npz,64661,63.15,2026-10-11T20:19:53.929339,N/A
+backup/round_H_final/results/cv/preds/campeon_fold1_val.npz,npz,64551,63.04,2026-10-11T20:46:45.274296,N/A
+backup/round_H_final/results/cv/preds/campeon_fold2_val.npz,npz,64787,63.27,2026-10-11T21:12:02.746767,N/A
+backup/round_H_final/results/cv/preds/campeon_fold3_val.npz,npz,64515,63.0,2026-10-11T21:38:05.211012,N/A
+backup/round_H_final/results/cv/preds/campeon_fold4_val.npz,npz,64696,63.18,2026-10-11T22:04:04.835190,N/A
+backup/round_H_final/results/cv/preds/trial_16_fold0_val.npz,npz,64112,62.61,2026-10-12T00:19:53.018056,N/A
+backup/round_H_final/results/cv/preds/trial_16_fold1_val.npz,npz,63999,62.5,2026-10-12T00:47:05.465593,N/A
+backup/round_H_final/results/cv/preds/trial_16_fold2_val.npz,npz,63953,62.45,2026-10-12T01:13:40.006008,N/A
+backup/round_H_final/results/cv/preds/trial_16_fold3_val.npz,npz,64524,63.01,2026-10-12T01:30:39.166054,N/A
+backup/round_H_final/results/cv/preds/trial_16_fold4_val.npz,npz,64046,62.54,2026-10-12T01:54:14.769482,N/A
+backup/round_H_final/results/cv/preds/trial_21_fold0_val.npz,npz,63445,61.96,2026-10-11T22:23:22.058920,N/A
+backup/round_H_final/results/cv/preds/trial_21_fold1_val.npz,npz,63296,61.81,2026-10-11T22:45:34.085474,N/A
+backup/round_H_final/results/cv/preds/trial_21_fold2_val.npz,npz,63408,61.92,2026-10-11T23:04:11.990536,N/A
+backup/round_H_final/results/cv/preds/trial_21_fold3_val.npz,npz,63180,61.7,2026-10-11T23:30:09.569824,N/A
+backup/round_H_final/results/cv/preds/trial_21_fold4_val.npz,npz,63317,61.83,2026-10-11T23:53:12.147516,N/A
+backup/round_H_final/results/cv/test_metrics/cv_test_statistical_report.json,json,44985,43.93,2026-10-15T16:31:41.250790,N/A
+backup/round_H_final/results/cv/test_metrics/cv_test_summary.json,json,65672,64.13,2026-10-15T16:31:41.284924,N/A
+backup/round_H_final/results/cv/test_preds/campeon_fold0_test_fer.npz,npz,186987,182.6,2026-10-13T00:45:10.635788,N/A
+backup/round_H_final/results/cv/test_preds/campeon_fold0_test_raf.npz,npz,80532,78.64,2026-10-13T00:44:08.181071,N/A
+backup/round_H_final/results/cv/test_preds/campeon_fold1_test_fer.npz,npz,187144,182.76,2026-10-13T00:47:07.222025,N/A
+backup/round_H_final/results/cv/test_preds/campeon_fold1_test_raf.npz,npz,80437,78.55,2026-10-13T00:46:06.791696,N/A
+backup/round_H_final/results/cv/test_preds/campeon_fold2_test_fer.npz,npz,187737,183.34,2026-10-13T00:49:07.583953,N/A
+backup/round_H_final/results/cv/test_preds/campeon_fold2_test_raf.npz,npz,80732,78.84,2026-10-13T00:48:05.366685,N/A
+backup/round_H_final/results/cv/test_preds/campeon_fold3_test_fer.npz,npz,186909,182.53,2026-10-13T00:51:06.982903,N/A
+backup/round_H_final/results/cv/test_preds/campeon_fold3_test_raf.npz,npz,80493,78.61,2026-10-13T00:50:03.831850,N/A
+backup/round_H_final/results/cv/test_preds/campeon_fold4_test_fer.npz,npz,187582,183.19,2026-10-13T00:53:02.148249,N/A
+backup/round_H_final/results/cv/test_preds/campeon_fold4_test_raf.npz,npz,80666,78.78,2026-10-13T00:52:01.711920,N/A
+backup/round_H_final/results/cv/test_preds/trial_21_fold0_test_fer.npz,npz,185186,180.85,2026-10-13T00:35:11.804601,N/A
+backup/round_H_final/results/cv/test_preds/trial_21_fold0_test_raf.npz,npz,79031,77.18,2026-10-13T00:34:00.167408,N/A
+backup/round_H_final/results/cv/test_preds/trial_21_fold1_test_fer.npz,npz,185666,181.31,2026-10-13T00:37:11.504905,N/A
+backup/round_H_final/results/cv/test_preds/trial_21_fold1_test_raf.npz,npz,78946,77.1,2026-10-13T00:36:06.837049,N/A
+backup/round_H_final/results/cv/test_preds/trial_21_fold2_test_fer.npz,npz,185563,181.21,2026-10-13T00:39:19.778833,N/A
+backup/round_H_final/results/cv/test_preds/trial_21_fold2_test_raf.npz,npz,79058,77.21,2026-10-13T00:38:11.445254,N/A
+backup/round_H_final/results/cv/test_preds/trial_21_fold3_test_fer.npz,npz,185159,180.82,2026-10-13T00:41:16.382610,N/A
+backup/round_H_final/results/cv/test_preds/trial_21_fold3_test_raf.npz,npz,78743,76.9,2026-10-13T00:40:16.454646,N/A
+backup/round_H_final/results/cv/test_preds/trial_21_fold4_test_fer.npz,npz,185310,180.97,2026-10-13T00:43:12.237810,N/A
+backup/round_H_final/results/cv/test_preds/trial_21_fold4_test_raf.npz,npz,78778,76.93,2026-10-13T00:42:13.682024,N/A
+backup/round_H_final/results/fase2/diagnostico_flujos_error.json,json,120012,117.2,2026-10-15T16:31:12.781844,N/A
+backup/round_H_final/results/fase2/occlusion_test_results.json,json,2872,2.8,2026-10-15T16:31:12.783580,N/A
+backup/round_H_final/results/fase6/discrepancy_8416_vs_8422.json,json,1035,1.01,2026-10-15T16:31:12.785445,N/A
+backup/round_H_final/results/fase6/e1_w_surprise_analysis.json,json,5914,5.78,2026-10-15T16:31:12.798969,N/A
+backup/round_H_final/results/fase6/e2_occlusion_mitigation_analysis.json,json,2010,1.96,2026-10-15T16:31:12.957298,N/A
+backup/round_H_final/results/fase6/e3_logit_adjustment_results.json,json,1180,1.15,2026-10-15T16:31:12.959671,N/A
+backup/round_H_final/results/fase6/e4_frontend_mitigation_spec.json,json,1228,1.2,2026-10-15T16:31:12.995753,N/A
+backup/round_H_final/results/fase6/face_landmarker_metadata.json,json,515,0.5,2026-10-15T16:31:12.997517,N/A
+backup/round_H_final/results/fase6/landmarks_distribution_audit.json,json,1758,1.72,2026-10-15T16:31:29.475557,N/A
+backup/round_H_final/results/fase6/occlusion_controlled_audit.json,json,8373,8.18,2026-10-15T16:31:29.606901,N/A
+backup/round_H_final/results/fase6/occlusion_controlled_results.json,json,7645,7.47,2026-10-15T16:31:29.731045,N/A
+backup/round_H_final/results/fase6/raf_test_mean_face_bands.png,png,28968,28.29,2026-10-15T07:45:51.245720,N/A
+backup/round_H_final/results/final/confusion_matrices_three_families.json,json,11170,10.91,2026-10-15T16:30:34.250198,N/A
+backup/round_H_final/results/final/discrepancies_reproduction_report.json,json,1583,1.55,2026-10-15T16:31:29.944754,N/A
+backup/round_H_final/results/final/disgust_breakdown_official.json,json,2634,2.57,2026-10-15T16:15:33.014225,N/A
+backup/round_H_final/results/final/edge_latency_benchmark.json,json,1117,1.09,2026-10-15T16:31:29.970992,N/A
+backup/round_H_final/results/final/final_model_metrics.json,json,7048,6.88,2026-10-15T16:31:30.144788,N/A
+backup/round_H_final/results/final/final_model_onnx_preds_fer.npz,npz,185549,181.2,2026-10-14T18:19:47.022265,N/A
+backup/round_H_final/results/final/final_model_onnx_preds_raf.npz,npz,79167,77.31,2026-10-14T18:18:17.409837,N/A
+backup/round_H_final/results/final/final_model_preds_fer.npz,npz,185552,181.2,2026-10-14T18:08:39.643852,N/A
+backup/round_H_final/results/final/final_model_preds_raf.npz,npz,79136,77.28,2026-10-14T18:08:16.858929,N/A
+backup/round_H_final/results/final/final_model_statistical_tests.json,json,1617,1.58,2026-10-15T16:31:30.150903,N/A
+backup/round_H_final/results/final/node_compat_100_inputs.json,json,309043250,301800.05,2026-10-14T23:13:10.353986,N/A
+backup/round_H_final/results/final/node_parity_100_report.json,json,496,0.48,2026-10-15T16:31:39.930350,N/A
+backup/round_H_final/results/final/node_web_compat_report.json,json,589,0.58,2026-10-15T16:31:40.097388,N/A
+backup/round_H_final/results/final/onnx_models_inventory.json,json,2270,2.22,2026-10-14T23:28:41.470933,N/A
+backup/round_H_final/results/final/three_families_comparison.json,json,2063,2.01,2026-10-15T16:31:40.101166,N/A
+backup/round_H_final/results/final/three_families_statistical_comparison.json,json,34341,33.54,2026-10-15T16:29:33.060531,N/A
+backup/round_H_final/results/final/train_log_trial21_seed42.csv,csv,3813,3.72,2026-10-14T18:07:40.184146,N/A
+backup/round_H_final/results/final/web_grayscale_evaluation.json,json,2117,2.07,2026-10-15T16:31:40.271180,N/A
+backup/round_H_final/results/final/archive_v0_variant/best_model_trial21_seed42.onnx,onnx,63580272,62090.11,2026-10-13T01:27:08.081053,N/A
+backup/round_H_final/results/final/archive_v0_variant/best_model_trial21_seed42.pth,pth,63866954,62370.07,2026-10-13T01:19:55.276706,N/A
+backup/round_H_final/results/final/archive_v0_variant/final_model_metrics.json,json,7878,7.69,2026-10-15T16:31:41.289593,N/A
+backup/round_H_final/results/final/archive_v0_variant/final_model_onnx_preds_fer.npz,npz,185274,180.93,2026-10-14T10:36:23.410722,N/A
+backup/round_H_final/results/final/archive_v0_variant/final_model_onnx_preds_raf.npz,npz,79199,77.34,2026-10-14T10:36:23.383985,N/A
+backup/round_H_final/results/final/archive_v0_variant/final_model_preds_fer.npz,npz,185298,180.96,2026-10-13T01:27:04.515901,N/A
+backup/round_H_final/results/final/archive_v0_variant/final_model_preds_raf.npz,npz,79200,77.34,2026-10-13T01:27:04.497967,N/A
+backup/round_H_final/results/final/archive_v0_variant/README.md,md,485,0.47,2026-10-14T17:39:44.099883,N/A
+backup/round_H_final/results/final/logits/hibrido_fer_logits.npy,npy,201112,196.4,2026-10-15T14:58:53.294823,N/A
+backup/round_H_final/results/final/logits/hibrido_raf_logits.npy,npy,86032,84.02,2026-10-15T14:58:53.292322,N/A
+backup/round_H_final/results/final/logits/mobilevit_fer_logits.npy,npy,201112,196.4,2026-10-15T15:10:31.947631,N/A
+backup/round_H_final/results/final/logits/mobilevit_raf_logits.npy,npy,86032,84.02,2026-10-15T15:10:31.944508,N/A
+backup/round_H_final/results/final/logits/mobilevit_roundg_rgb_fer_logits.npy,npy,201112,196.4,2026-10-15T16:29:30.891056,N/A
+backup/round_H_final/results/final/logits/mobilevit_roundg_rgb_raf_logits.npy,npy,86032,84.02,2026-10-15T16:29:30.887492,N/A
+backup/round_H_final/results/final/logits/purecnn_fer_logits.npy,npy,201112,196.4,2026-10-15T15:01:58.277378,N/A
+backup/round_H_final/results/final/logits/purecnn_raf_logits.npy,npy,86032,84.02,2026-10-15T15:01:58.274862,N/A
+backup/round_H_final/results/metrics/Optuna2_Test-FER.json,json,2116,2.07,2026-10-15T16:31:40.287871,N/A
+backup/round_H_final/results/metrics/Optuna2_Test-RAF.json,json,2099,2.05,2026-10-15T16:31:40.291220,N/A
+backup/round_H_final/results/metrics/Optuna2_Train.json,json,2113,2.06,2026-10-15T16:31:40.295783,N/A
+backup/round_H_final/results/metrics/Optuna2_Val.json,json,2107,2.06,2026-10-15T16:31:40.298872,N/A
+backup/round_H_final/results/metrics/prob_metrics.py,py,7972,7.79,2026-10-14T15:42:52.603291,N/A
+backup/round_H_final/results/metrics/V1_Test-FER.json,json,2111,2.06,2026-10-15T16:31:40.302226,N/A
+backup/round_H_final/results/metrics/V1_Test-RAF.json,json,2106,2.06,2026-10-15T16:31:40.305934,N/A
+backup/round_H_final/results/metrics/V1_Train.json,json,2114,2.06,2026-10-15T16:31:40.308717,N/A
+backup/round_H_final/results/metrics/V1_Val.json,json,2105,2.06,2026-10-15T16:31:40.311440,N/A
+backup/round_H_final/results/metrics/V2_Test-FER.json,json,2130,2.08,2026-10-15T16:31:40.509741,N/A
+backup/round_H_final/results/metrics/V2_Test-RAF.json,json,2111,2.06,2026-10-15T16:31:40.669711,N/A
+backup/round_H_final/results/metrics/V2_Train.json,json,2116,2.07,2026-10-15T16:31:40.852583,N/A
+backup/round_H_final/results/metrics/V2_Val.json,json,2125,2.08,2026-10-15T16:31:41.053808,N/A
+backup/round_H_final/results/optuna_v2/baseline_weights_audit.json,json,4220,4.12,2026-10-15T16:16:50.515799,N/A
+backup/round_H_final/results/optuna_v2/champion_replicas_noise.json,json,2128,2.08,2026-10-15T16:31:41.089521,N/A
+backup/round_H_final/results/optuna_v2/effective_weights_analysis.json,json,4229,4.13,2026-10-15T16:31:41.094189,N/A
+backup/round_H_final/results/optuna_v2/optuna_fase_b_v2.db,db,200704,196.0,2026-10-11T13:04:55.722020,N/A
+backup/round_H_final/results/optuna_v2/trials.csv,csv,6038,5.9,2026-10-12T22:54:25.622318,N/A
+backup/round_H_final/results/preds/Optuna2_Test-FER.npz,npz,316584,309.16,2026-10-10T12:24:05.361703,N/A
+backup/round_H_final/results/preds/Optuna2_Test-RAF.npz,npz,135744,132.56,2026-10-10T12:23:27.521346,N/A
+backup/round_H_final/results/preds/Optuna2_Train.npz,npz,432700,422.56,2026-10-10T12:22:52.584449,N/A
+backup/round_H_final/results/preds/Optuna2_Val.npz,npz,108728,106.18,2026-10-10T12:23:08.889232,N/A
+backup/round_H_final/results/preds/V1_Test-FER.npz,npz,316584,309.16,2026-10-10T12:19:51.567658,N/A
+backup/round_H_final/results/preds/V1_Test-RAF.npz,npz,135744,132.56,2026-10-10T12:17:32.520731,N/A
+backup/round_H_final/results/preds/V1_Train.npz,npz,432700,422.56,2026-10-10T12:13:41.379968,N/A
+backup/round_H_final/results/preds/V1_Val.npz,npz,108728,106.18,2026-10-10T12:15:36.406775,N/A
+backup/round_H_final/results/preds/V2_Test-FER.npz,npz,316584,309.16,2026-10-10T12:21:59.217328,N/A
+backup/round_H_final/results/preds/V2_Test-RAF.npz,npz,135744,132.56,2026-10-10T12:21:22.106112,N/A
+backup/round_H_final/results/preds/V2_Train.npz,npz,432700,422.56,2026-10-10T12:20:46.872706,N/A
+backup/round_H_final/results/preds/V2_Val.npz,npz,108728,106.18,2026-10-10T12:21:03.253532,N/A
+backup/round_H_final/results/tables/edge_onnx_benchmark_master.csv,csv,1887,1.84,2026-10-14T23:27:22.211786,N/A
+backup/round_H_final/results/tables/prob_metrics_master.csv,csv,3726,3.64,2026-10-14T18:19:47.701075,N/A
+backup/round_H_final/scripts/analyze_cv_results.py,py,7291,7.12,2026-10-12T01:55:42.435654,N/A
+backup/round_H_final/scripts/analyze_cv_test_results.py,py,7611,7.43,2026-10-14T15:43:32.290701,N/A
+backup/round_H_final/scripts/audit_all_onnx_models.py,py,2516,2.46,2026-10-14T23:28:13.681389,N/A
+backup/round_H_final/scripts/benchmark_onnx_edge.py,py,6242,6.1,2026-10-13T01:31:17.216342,N/A
+backup/round_H_final/scripts/benchmark_stage_a.py,py,5179,5.06,2026-10-11T06:52:42.221141,N/A
+backup/round_H_final/scripts/benchmark_three_families.py,py,14280,13.95,2026-10-13T01:32:18.523561,N/A
+backup/round_H_final/scripts/benchmark_workers.py,py,8185,7.99,2026-10-11T00:57:30.424585,N/A
+backup/round_H_final/scripts/build_fase2_notebook_definitivo.py,py,14320,13.98,2026-10-18T21:33:56.533153,N/A
+backup/round_H_final/scripts/check_consistency.py,py,13037,12.73,2026-10-14T15:46:52.329063,N/A
+backup/round_H_final/scripts/check_consistency_v2.py,py,13577,13.26,2026-10-14T19:47:18.119834,N/A
+backup/round_H_final/scripts/check_consistency_v3.py,py,23877,23.32,2026-10-14T23:53:02.985520,N/A
+backup/round_H_final/scripts/check_consistency_v4.py,py,28998,28.32,2026-10-15T08:37:31.598617,N/A
+backup/round_H_final/scripts/check_consistency_v5.py,py,50795,49.6,2026-10-15T13:49:44.282813,N/A
+backup/round_H_final/scripts/check_consistency_v6.py,py,55864,54.55,2026-10-15T16:43:25.617692,N/A
+backup/round_H_final/scripts/check_naive_weights.py,py,3548,3.46,2026-10-12T22:48:25.422301,N/A
+backup/round_H_final/scripts/check_report_consistency.py,py,16281,15.9,2026-10-11T19:26:09.691337,N/A
+backup/round_H_final/scripts/clean_purged_results.py,py,4359,4.26,2026-10-14T23:27:11.022501,N/A
+backup/round_H_final/scripts/compute_fase1_rigorous.py,py,16904,16.51,2026-10-11T06:41:14.394015,N/A
+backup/round_H_final/scripts/compute_final_model_stats.py,py,3224,3.15,2026-10-14T19:37:21.486071,N/A
+backup/round_H_final/scripts/ensure_r13_metadata.py,py,7505,7.33,2026-10-15T16:31:20.489156,N/A
+backup/round_H_final/scripts/evaluate_all.py,py,9796,9.57,2026-10-10T12:10:18.160198,N/A
+backup/round_H_final/scripts/evaluate_c2_suite.py,py,20599,20.12,2026-10-14T18:17:16.913630,N/A
+backup/round_H_final/scripts/evaluate_cv_test_sets.py,py,13066,12.76,2026-10-13T00:33:55.270654,N/A
+backup/round_H_final/scripts/evaluate_html_grayscale_effect.py,py,8244,8.05,2026-10-15T07:48:44.358384,N/A
+backup/round_H_final/scripts/execute_and_export_notebook.py,py,1161,1.13,2026-10-13T03:10:42.700789,N/A
+backup/round_H_final/scripts/generate_all_fase1_tables.py,py,2040,1.99,2026-10-10T22:50:58.289636,N/A
+backup/round_H_final/scripts/generate_baseline_weights_audit.py,py,7971,7.78,2026-10-15T16:16:29.796727,N/A
+backup/round_H_final/scripts/generate_confusion_matrices_three_families.py,py,7678,7.5,2026-10-15T16:15:43.367975,N/A
+backup/round_H_final/scripts/generate_controlled_occlusion_audit.py,py,11787,11.51,2026-10-15T15:48:50.497069,N/A
+backup/round_H_final/scripts/generate_disgust_breakdown.py,py,4224,4.12,2026-10-15T16:15:23.799959,N/A
+backup/round_H_final/scripts/generate_environment.py,py,2387,2.33,2026-10-15T14:51:46.442074,N/A
+backup/round_H_final/scripts/generate_families_statistical_comparison.py,py,13691,13.37,2026-10-14T23:24:19.251083,N/A
+backup/round_H_final/scripts/generate_fase1_full_artifacts.py,py,37645,36.76,2026-10-11T19:25:19.885794,N/A
+backup/round_H_final/scripts/generate_fase1_reports.py,py,5978,5.84,2026-10-10T12:06:45.009870,N/A
+backup/round_H_final/scripts/generate_fase3_report.py,py,15109,14.75,2026-10-12T22:54:17.859378,N/A
+backup/round_H_final/scripts/generate_fase4_final_markdown.py,py,36522,35.67,2026-10-12T22:56:56.979779,N/A
+backup/round_H_final/scripts/generate_fase5_markdown.py,py,9619,9.39,2026-10-13T02:59:37.279083,N/A
+backup/round_H_final/scripts/generate_fase6_markdown.py,py,9034,8.82,2026-10-13T03:03:58.788508,N/A
+backup/round_H_final/scripts/generate_fase7_markdown.py,py,6042,5.9,2026-10-13T02:42:30.690184,N/A
+backup/round_H_final/scripts/generate_final_report_consolidated.py,py,25280,24.69,2026-10-18T21:33:56.538206,N/A
+backup/round_H_final/scripts/generate_reproducibility_manifest.py,py,4501,4.4,2026-10-13T01:41:55.536798,N/A
+backup/round_H_final/scripts/generate_stratified_mean_face_and_landmarks.py,py,8031,7.84,2026-10-15T07:45:35.083942,N/A
+backup/round_H_final/scripts/make_reports.py,py,124075,121.17,2026-10-15T16:36:53.381386,N/A
+backup/round_H_final/scripts/prepare_node_compat_inputs.py,py,2102,2.05,2026-10-14T23:12:44.754016,N/A
+backup/round_H_final/scripts/recompute_families_from_predictions.py,py,21313,20.81,2026-10-15T16:18:31.889929,N/A
+backup/round_H_final/scripts/regenerate_effective_weights.py,py,2468,2.41,2026-10-12T22:52:43.118611,N/A
+backup/round_H_final/scripts/reproduce_discrepancies.py,py,5569,5.44,2026-10-14T23:17:36.896011,N/A
+backup/round_H_final/scripts/run_anchor_test.py,py,8670,8.47,2026-10-10T23:17:02.357633,N/A
+backup/round_H_final/scripts/run_cross_validation.py,py,27538,26.89,2026-10-11T19:31:30.418761,N/A
+backup/round_H_final/scripts/run_fase2_diagnosis.py,py,4710,4.6,2026-10-13T00:39:57.852463,N/A
+backup/round_H_final/scripts/run_fase6_experiments.py,py,12867,12.57,2026-10-13T03:03:28.295174,N/A
+backup/round_H_final/scripts/run_occlusion_test.py,py,5053,4.93,2026-10-13T00:40:55.912085,N/A
+backup/round_H_final/scripts/run_optuna_v2.py,py,21607,21.1,2026-10-11T07:33:12.580661,N/A
+backup/round_H_final/scripts/test_objective_anchor.py,py,11027,10.77,2026-10-11T01:12:41.568192,N/A
+backup/round_H_final/scripts/test_parity_arithmetic.py,py,2799,2.73,2026-10-13T01:34:48.993122,N/A
+backup/round_H_final/scripts/test_pruner_synthetic.py,py,6242,6.1,2026-10-11T06:42:28.711080,N/A
+backup/round_H_final/scripts/test_web_compat_100.js,js,5508,5.38,2026-10-14T23:13:40.548290,N/A
+backup/round_H_final/scripts/train_exact_trial21.py,py,13306,12.99,2026-10-14T17:41:18.111847,N/A
+backup/round_H_final/scripts/train_final_model.py,py,15202,14.85,2026-10-13T00:37:47.134891,N/A
+backup/round_H_final/scripts/train_three_families_extended.py,py,17928,17.51,2026-10-14T18:21:55.206034,N/A
+backup/round_H_final/scripts/verify_js_tensor_parity.py,py,2147,2.1,2026-10-13T01:35:34.270560,N/A
+documentacion/00_estado_actual_AS-IS.md,md,7320,7.15,2026-10-13T01:37:34.298053,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+documentacion/changelog_modelo.md,md,3663,3.58,2026-10-13T01:38:48.301707,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+documentacion/README.md,md,5851,5.71,2026-10-13T01:39:43.412330,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+documentacion/diagramas/arquitectura.mmd,mmd,2030,1.98,2026-10-13T01:38:10.868188,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+documentacion/diagramas/casos_de_uso.mmd,mmd,1098,1.07,2026-10-13T01:37:51.877648,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+documentacion/diagramas/componentes.mmd,mmd,1488,1.45,2026-10-13T01:38:32.706495,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+documentacion/diagramas/secuencia.mmd,mmd,1909,1.86,2026-10-13T01:38:00.952981,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+documentacion/modelo_ml/modelo_desplegado.md,md,4224,4.12,2026-10-13T01:39:12.605016,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+figures/learning_curves.png,png,102072,99.68,2026-10-11T19:26:34.733216,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+figures/confusion_matrices/Optuna2_Test-FER_cm.png,png,189966,185.51,2026-10-10T12:25:31.244925,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+figures/confusion_matrices/Optuna2_Test-RAF_cm.png,png,166879,162.97,2026-10-10T12:25:29.041047,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+figures/confusion_matrices/Optuna2_Train_cm.png,png,184598,180.27,2026-10-10T12:25:27.252571,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+figures/confusion_matrices/Optuna2_Val_cm.png,png,164192,160.34,2026-10-10T12:25:28.130393,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+figures/confusion_matrices/V1_Test-FER_cm.png,png,187626,183.23,2026-10-10T12:25:16.668018,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+figures/confusion_matrices/V1_Test-RAF_cm.png,png,165597,161.72,2026-10-10T12:25:13.906620,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+figures/confusion_matrices/V1_Train_cm.png,png,181114,176.87,2026-10-10T12:25:11.853611,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+figures/confusion_matrices/V1_Val_cm.png,png,169359,165.39,2026-10-10T12:25:12.985689,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+figures/confusion_matrices/V2_Test-FER_cm.png,png,186779,182.4,2026-10-10T12:25:24.568847,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+figures/confusion_matrices/V2_Test-RAF_cm.png,png,168496,164.55,2026-10-10T12:25:21.734974,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+figures/confusion_matrices/V2_Train_cm.png,png,163100,159.28,2026-10-10T12:25:19.482647,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+figures/confusion_matrices/V2_Val_cm.png,png,168090,164.15,2026-10-10T12:25:20.612063,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+figures/roc_pr/Optuna2_Test-FER_roc_pr.png,png,450743,440.18,2026-10-10T12:25:32.593075,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+figures/roc_pr/Optuna2_Test-RAF_roc_pr.png,png,413238,403.55,2026-10-10T12:25:30.374176,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+figures/roc_pr/Optuna2_Train_roc_pr.png,png,251652,245.75,2026-10-10T23:19:03.842094,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+figures/roc_pr/Optuna2_Val_roc_pr.png,png,247319,241.52,2026-10-10T23:19:04.328133,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+figures/roc_pr/V1_Test-FER_roc_pr.png,png,450952,440.38,2026-10-10T12:25:18.248765,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+figures/roc_pr/V1_Test-RAF_roc_pr.png,png,379085,370.2,2026-10-10T12:25:15.357537,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+figures/roc_pr/V1_Train_roc_pr.png,png,231412,225.99,2026-10-10T23:19:01.823418,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+figures/roc_pr/V1_Val_roc_pr.png,png,236942,231.39,2026-10-10T23:19:02.247418,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+figures/roc_pr/V2_Test-FER_roc_pr.png,png,453610,442.98,2026-10-10T12:25:26.110666,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+figures/roc_pr/V2_Test-RAF_roc_pr.png,png,378748,369.87,2026-10-10T12:25:23.276516,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+figures/roc_pr/V2_Train_roc_pr.png,png,151401,147.85,2026-10-10T23:19:02.703156,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+figures/roc_pr/V2_Val_roc_pr.png,png,218836,213.71,2026-10-10T23:19:03.148127,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+models/best_ft_hibrido_v2.onnx,onnx,63580272,62090.11,2026-09-08T03:38:01.101693,2ff30d18c | 2026-10-19 12:50:39 -0500 | feat: agregar carpeta models/ con pesos y checkpoints del modelo
+models/best_ft_hibrido_v2.pth,pth,63864059,62367.25,2026-09-08T03:32:58.821421,c94b8392f | 2026-09-05 13:36:45 -0500 | Update frontend to use V2 Hybrid Model and push ONNX/PTH files
+models/best_ft_hibrido_v2_optuna.pth,pth,63866954,62370.07,2026-09-13T00:28:41.903912,2ff30d18c | 2026-10-19 12:50:39 -0500 | feat: agregar carpeta models/ con pesos y checkpoints del modelo
+models/best_hybrid_model.pth,pth,68799114,67186.63,2026-07-19T03:24:55.117517,2ff30d18c | 2026-10-19 12:50:39 -0500 | feat: agregar carpeta models/ con pesos y checkpoints del modelo
+models/face_landmarker.task,task,3758596,3670.5,2026-10-15T07:43:52.586643,2ff30d18c | 2026-10-19 12:50:39 -0500 | feat: agregar carpeta models/ con pesos y checkpoints del modelo
+models/fer_model_final.onnx,onnx,63328872,61844.6,2026-07-19T03:32:17.594935,2ff30d18c | 2026-10-19 12:50:39 -0500 | feat: agregar carpeta models/ con pesos y checkpoints del modelo
+models/temp_anchor_best.pth,pth,63863305,62366.51,2026-10-10T23:29:47.399481,2ff30d18c | 2026-10-19 12:50:39 -0500 | feat: agregar carpeta models/ con pesos y checkpoints del modelo
+models/temp_hibrido_v2.pth,pth,63862928,62366.14,2026-09-08T01:40:24.542846,2ff30d18c | 2026-10-19 12:50:39 -0500 | feat: agregar carpeta models/ con pesos y checkpoints del modelo
+models/cv/campeon_fold0_best.pth,pth,63842683,62346.37,2026-10-11T20:19:53.917288,2ff30d18c | 2026-10-19 12:50:39 -0500 | feat: agregar carpeta models/ con pesos y checkpoints del modelo
+models/cv/campeon_fold1_best.pth,pth,63842683,62346.37,2026-10-11T20:46:45.269269,2ff30d18c | 2026-10-19 12:50:39 -0500 | feat: agregar carpeta models/ con pesos y checkpoints del modelo
+models/cv/campeon_fold2_best.pth,pth,63842683,62346.37,2026-10-11T21:12:02.741770,2ff30d18c | 2026-10-19 12:50:39 -0500 | feat: agregar carpeta models/ con pesos y checkpoints del modelo
+models/cv/campeon_fold3_best.pth,pth,63842683,62346.37,2026-10-11T21:38:05.206012,2ff30d18c | 2026-10-19 12:50:39 -0500 | feat: agregar carpeta models/ con pesos y checkpoints del modelo
+models/cv/campeon_fold4_best.pth,pth,63842683,62346.37,2026-10-11T22:04:04.830190,2ff30d18c | 2026-10-19 12:50:39 -0500 | feat: agregar carpeta models/ con pesos y checkpoints del modelo
+models/cv/trial_16_fold0_best.pth,pth,63843060,62346.74,2026-10-12T00:19:53.013057,2ff30d18c | 2026-10-19 12:50:39 -0500 | feat: agregar carpeta models/ con pesos y checkpoints del modelo
+models/cv/trial_16_fold1_best.pth,pth,63843060,62346.74,2026-10-12T00:47:05.458588,2ff30d18c | 2026-10-19 12:50:39 -0500 | feat: agregar carpeta models/ con pesos y checkpoints del modelo
+models/cv/trial_16_fold2_best.pth,pth,63843060,62346.74,2026-10-12T01:13:40.001011,2ff30d18c | 2026-10-19 12:50:39 -0500 | feat: agregar carpeta models/ con pesos y checkpoints del modelo
+models/cv/trial_16_fold3_best.pth,pth,63843060,62346.74,2026-10-12T01:30:39.159853,2ff30d18c | 2026-10-19 12:50:39 -0500 | feat: agregar carpeta models/ con pesos y checkpoints del modelo
+models/cv/trial_16_fold4_best.pth,pth,63843060,62346.74,2026-10-12T01:54:14.763476,2ff30d18c | 2026-10-19 12:50:39 -0500 | feat: agregar carpeta models/ con pesos y checkpoints del modelo
+models/cv/trial_21_fold0_best.pth,pth,63843060,62346.74,2026-10-11T22:23:22.053922,2ff30d18c | 2026-10-19 12:50:39 -0500 | feat: agregar carpeta models/ con pesos y checkpoints del modelo
+models/cv/trial_21_fold1_best.pth,pth,63843060,62346.74,2026-10-11T22:45:34.081474,2ff30d18c | 2026-10-19 12:50:39 -0500 | feat: agregar carpeta models/ con pesos y checkpoints del modelo
+models/cv/trial_21_fold2_best.pth,pth,63843060,62346.74,2026-10-11T23:04:11.985530,2ff30d18c | 2026-10-19 12:50:39 -0500 | feat: agregar carpeta models/ con pesos y checkpoints del modelo
+models/cv/trial_21_fold3_best.pth,pth,63843060,62346.74,2026-10-11T23:30:09.562824,2ff30d18c | 2026-10-19 12:50:39 -0500 | feat: agregar carpeta models/ con pesos y checkpoints del modelo
+models/cv/trial_21_fold4_best.pth,pth,63843060,62346.74,2026-10-11T23:53:12.142480,2ff30d18c | 2026-10-19 12:50:39 -0500 | feat: agregar carpeta models/ con pesos y checkpoints del modelo
+models/cv_init/fold0.pth,pth,63818902,62323.15,2026-10-11T19:36:15.622672,2ff30d18c | 2026-10-19 12:50:39 -0500 | feat: agregar carpeta models/ con pesos y checkpoints del modelo
+models/cv_init/fold1.pth,pth,63818902,62323.15,2026-10-11T19:41:59.394457,2ff30d18c | 2026-10-19 12:50:39 -0500 | feat: agregar carpeta models/ con pesos y checkpoints del modelo
+models/cv_init/fold2.pth,pth,63818902,62323.15,2026-10-11T19:45:54.904912,2ff30d18c | 2026-10-19 12:50:39 -0500 | feat: agregar carpeta models/ con pesos y checkpoints del modelo
+models/cv_init/fold3.pth,pth,63818902,62323.15,2026-10-11T19:49:08.734414,2ff30d18c | 2026-10-19 12:50:39 -0500 | feat: agregar carpeta models/ con pesos y checkpoints del modelo
+models/cv_init/fold4.pth,pth,63818902,62323.15,2026-10-11T19:53:25.814557,2ff30d18c | 2026-10-19 12:50:39 -0500 | feat: agregar carpeta models/ con pesos y checkpoints del modelo
+models/final/best_model_trial21_seed42.onnx,onnx,63580262,62090.1,2026-10-14T18:17:31.727896,2ff30d18c | 2026-10-19 12:50:39 -0500 | feat: agregar carpeta models/ con pesos y checkpoints del modelo
+models/final/best_model_trial21_seed42.pth,pth,63845578,62349.2,2026-10-14T18:02:30.134774,2ff30d18c | 2026-10-19 12:50:39 -0500 | feat: agregar carpeta models/ con pesos y checkpoints del modelo
+models/final/mobilevit.onnx,onnx,20054709,19584.68,2026-10-14T19:35:26.080354,2ff30d18c | 2026-10-19 12:50:39 -0500 | feat: agregar carpeta models/ con pesos y checkpoints del modelo
+models/final/pure_cnn.onnx,onnx,16056054,15679.74,2026-10-14T18:46:11.343461,2ff30d18c | 2026-10-19 12:50:39 -0500 | feat: agregar carpeta models/ con pesos y checkpoints del modelo
+models/final/test_cpu_export.onnx,onnx,63565949,62076.12,2026-10-13T01:30:27.434498,2ff30d18c | 2026-10-19 12:50:39 -0500 | feat: agregar carpeta models/ con pesos y checkpoints del modelo
+notebooks/04_deep_fine_tuning_y_analisis.ipynb,ipynb,147036,143.59,2026-07-10T01:49:59.047019,d7901476d | 2026-07-11 13:59:25 -0500 | refactor(notebooks): restructure evaluation and dataloader logic for rigorous ablation
+notebooks/best_hybrid_model.pth,pth,68799050,67186.57,2026-07-09T23:36:18.303282,N/A
+notebooks/check_cuda.py,py,1232,1.2,2026-07-13T19:47:27.755242,c969442fc | 2026-07-16 20:37:21 -0500 | feat(web): integrate FastAPI and OpenCV for live webcam PoC with automatic face cropping
+notebooks/eda_comparativo_fer.html,html,1304863,1274.28,2026-05-14T12:47:56.156301,0417fd7de | 2026-05-14 12:50:18 -0500 | docs: conversion a html del notebook eda comparativo
+notebooks/eda_comparativo_fer.ipynb,ipynb,1718626,1678.35,2026-06-04T20:48:06.111628,aea8339bc | 2026-06-04 21:06:29 -0500 | Añadimos un .md de siguientes pasos y actualizaciones en notebooks
+notebooks/fase2_modelado_evaluacion.html,html,636702,621.78,2026-08-25T23:54:55.552929,bcf0f1d4e | 2026-08-25 23:54:55 -0500 | chore: add preprocessing artifacts and updated notebooks
+notebooks/fase2_modelado_evaluacion.ipynb,ipynb,255699,249.71,2026-08-25T23:54:55.557853,bcf0f1d4e | 2026-08-25 23:54:55 -0500 | chore: add preprocessing artifacts and updated notebooks
+notebooks/fase2_modelado_evaluacion_v2.ipynb,ipynb,114418,111.74,2026-10-05T08:43:15.449033,"96603400c | 2026-10-05 08:43:15 -0500 | feat(fase2): Consolidar notebook final, scripts de Optuna e inferencia"
+notebooks/fase2_modelado_evaluacion_v2_error.ipynb,ipynb,114971,112.28,2026-10-05T08:43:15.451030,"96603400c | 2026-10-05 08:43:15 -0500 | feat(fase2): Consolidar notebook final, scripts de Optuna e inferencia"
+notebooks/fase2_notebook_definitivo.ipynb,ipynb,21111,20.62,2026-10-18T20:28:52.795630,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+notebooks/fase_1_preprocesamiento_fer.ipynb,ipynb,13119,12.81,2026-06-16T14:22:44.545365,"be83a6159 | 2026-06-16 22:10:07 -0500 | feat: implementar Fase 2 y 3 de Modelado y Evaluación, actualizar requirements"
+notebooks/hybrid_finetuned.pth,pth,68798672,67186.2,2026-07-05T21:02:06.020262,N/A
+notebooks/muro_interactivo_fer.ipynb,ipynb,8523,8.32,2026-05-22T16:01:29.266905,aea8339bc | 2026-06-04 21:06:29 -0500 | Añadimos un .md de siguientes pasos y actualizaciones en notebooks
+notebooks/plan_notebook_v2_especificacion.md,md,32497,31.74,2026-08-25T23:54:55.560304,bcf0f1d4e | 2026-08-25 23:54:55 -0500 | chore: add preprocessing artifacts and updated notebooks
+notebooks/recursos.ipynb,ipynb,6399,6.25,2026-06-16T18:36:09.956088,"be83a6159 | 2026-06-16 22:10:07 -0500 | feat: implementar Fase 2 y 3 de Modelado y Evaluación, actualizar requirements"
+notebooks/siguientesPasos.md,md,4807,4.69,2026-06-04T21:04:05.426208,aea8339bc | 2026-06-04 21:06:29 -0500 | Añadimos un .md de siguientes pasos y actualizaciones en notebooks
+preprocessing_parity/expected_predictions.json,json,2217,2.17,2026-09-08T00:39:24.189431,bcf0f1d4e | 2026-08-25 23:54:55 -0500 | chore: add preprocessing artifacts and updated notebooks
+preprocessing_parity/expected_tensors.json,json,18444573,18012.28,2026-09-08T00:39:24.187402,bcf0f1d4e | 2026-08-25 23:54:55 -0500 | chore: add preprocessing artifacts and updated notebooks
+preprocessing_parity/sample_00.png,png,14888,14.54,2026-09-08T00:39:21.964393,bcf0f1d4e | 2026-08-25 23:54:55 -0500 | chore: add preprocessing artifacts and updated notebooks
+preprocessing_parity/sample_01.png,png,16045,15.67,2026-09-08T00:39:22.740150,bcf0f1d4e | 2026-08-25 23:54:55 -0500 | chore: add preprocessing artifacts and updated notebooks
+preprocessing_parity/sample_02.png,png,16242,15.86,2026-09-08T00:39:22.760520,bcf0f1d4e | 2026-08-25 23:54:55 -0500 | chore: add preprocessing artifacts and updated notebooks
+preprocessing_parity/sample_03.png,png,15161,14.81,2026-09-08T00:39:22.782500,bcf0f1d4e | 2026-08-25 23:54:55 -0500 | chore: add preprocessing artifacts and updated notebooks
+preprocessing_parity/sample_04.png,png,16012,15.64,2026-09-08T00:39:22.802065,bcf0f1d4e | 2026-08-25 23:54:55 -0500 | chore: add preprocessing artifacts and updated notebooks
+preprocessing_parity/sample_05.png,png,15265,14.91,2026-09-08T00:39:22.822187,bcf0f1d4e | 2026-08-25 23:54:55 -0500 | chore: add preprocessing artifacts and updated notebooks
+preprocessing_parity_v1/expected_predictions.json,json,2,0.0,2026-08-25T23:54:55.632354,bcf0f1d4e | 2026-08-25 23:54:55 -0500 | chore: add preprocessing artifacts and updated notebooks
+preprocessing_parity_v1/expected_tensors.json,json,2,0.0,2026-08-25T23:54:55.632879,bcf0f1d4e | 2026-08-25 23:54:55 -0500 | chore: add preprocessing artifacts and updated notebooks
+preprocessing_parity_v2/calibration.json,json,148,0.14,2026-09-08T03:38:03.455554,c94b8392f | 2026-09-05 13:36:45 -0500 | Update frontend to use V2 Hybrid Model and push ONNX/PTH files
+preprocessing_parity_v2/expected_predictions.json,json,2245,2.19,2026-09-08T03:38:03.455554,c94b8392f | 2026-09-05 13:36:45 -0500 | Update frontend to use V2 Hybrid Model and push ONNX/PTH files
+preprocessing_parity_v2/expected_tensors.json,json,18427234,17995.35,2026-09-08T03:38:03.454545,c94b8392f | 2026-09-05 13:36:45 -0500 | Update frontend to use V2 Hybrid Model and push ONNX/PTH files
+preprocessing_parity_v2/sample_00.png,png,20233,19.76,2026-09-08T03:38:01.452024,c94b8392f | 2026-09-05 13:36:45 -0500 | Update frontend to use V2 Hybrid Model and push ONNX/PTH files
+preprocessing_parity_v2/sample_01.png,png,14743,14.4,2026-09-08T03:38:01.649481,c94b8392f | 2026-09-05 13:36:45 -0500 | Update frontend to use V2 Hybrid Model and push ONNX/PTH files
+preprocessing_parity_v2/sample_02.png,png,13587,13.27,2026-09-08T03:38:01.748245,c94b8392f | 2026-09-05 13:36:45 -0500 | Update frontend to use V2 Hybrid Model and push ONNX/PTH files
+preprocessing_parity_v2/sample_03.png,png,11299,11.03,2026-09-08T03:38:01.844642,c94b8392f | 2026-09-05 13:36:45 -0500 | Update frontend to use V2 Hybrid Model and push ONNX/PTH files
+preprocessing_parity_v2/sample_04.png,png,14763,14.42,2026-09-08T03:38:01.952823,c94b8392f | 2026-09-05 13:36:45 -0500 | Update frontend to use V2 Hybrid Model and push ONNX/PTH files
+preprocessing_parity_v2/sample_05.png,png,16670,16.28,2026-09-08T03:38:02.059780,c94b8392f | 2026-09-05 13:36:45 -0500 | Update frontend to use V2 Hybrid Model and push ONNX/PTH files
+reports/fase0.md,md,12178,11.89,2026-10-10T23:11:35.490235,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+reports/fase0_auditoria_optuna_vs_campeon.md,md,2706,2.64,2026-10-10T06:14:54.608857,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+reports/fase1.md,md,35860,35.02,2026-10-11T19:26:35.801019,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+reports/fase1_metrics_report.md,md,21400,20.9,2026-10-11T19:26:35.814823,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+reports/fase2_diagnostico.md,md,9018,8.81,2026-10-13T01:01:51.216768,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+reports/fase2_notebook_definitivo.html,html,340165,332.19,2026-10-18T20:28:53.718447,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+reports/fase3.md,md,5624,5.49,2026-10-18T22:13:10.880211,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+reports/fase4.md,md,7622,7.44,2026-10-18T22:13:10.892859,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+reports/fase5.md,md,9490,9.27,2026-10-18T22:13:10.905217,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+reports/fase6.md,md,5804,5.67,2026-10-18T22:13:10.909248,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+reports/fase7.md,md,11145,10.88,2026-10-18T20:28:37.231287,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+reports/informe_final_consolidado.md,md,7760,7.58,2026-10-18T22:13:10.928338,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+reports/resumen_ejecutivo.md,md,5130,5.01,2026-10-18T22:13:10.917295,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+reports/resumen_para_tutora.md,md,26385,25.77,2026-10-18T22:13:10.941873,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/anchor_test_results.json,json,3708,3.62,2026-10-15T16:31:12.743641,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/class_counts.json,json,1105,1.08,2026-10-15T16:31:12.745425,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/config_registry.json,json,4231,4.13,2026-10-15T16:31:12.746570,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/environment.json,json,729,0.71,2026-10-15T23:57:33.185194,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/fase1_rigorous_results.json,json,11260,11.0,2026-10-15T16:31:12.761101,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/manifest.json,json,3252,3.18,2026-10-15T16:31:12.762604,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/reports_manifest.json,json,471384,460.34,2026-10-18T22:13:10.956188,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/reports_round_h_diff.patch,patch,27354,26.71,2026-10-15T16:44:54.584015,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/round_I_evidence.txt,txt,203577,198.81,2026-10-16T09:38:52.616584,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/round_J0_answers.txt,txt,27847,27.19,2026-10-15T22:59:37.638899,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/round_J1_evidence.txt,txt,37232,36.36,2026-10-16T00:16:58.173033,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/round_K_evidence.txt,txt,33044,32.27,2026-10-16T14:02:14.634154,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/round_K_notes.md,md,23969,23.41,2026-10-17T22:13:57.100783,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/round_K_scripts.diff,diff,280401,273.83,2026-10-17T22:17:10.827070,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/round_M_evidence.txt,txt,82358,80.43,2026-10-17T19:01:48.350355,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/round_M_notes.md,md,13949,13.62,2026-10-17T22:13:20.664637,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/round_N_evidence.txt,txt,50010,48.84,2026-10-17T20:52:13.110426,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/round_N_notes.md,md,12881,12.58,2026-10-17T22:16:17.745415,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/round_O_evidence.txt,txt,48397,47.26,2026-10-17T22:17:10.849783,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/round_O_notes.md,md,11014,10.76,2026-10-17T23:45:30.918999,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/round_P_evidence.txt,txt,16023,15.65,2026-10-17T23:44:43.223633,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/round_P_notes.md,md,14021,13.69,2026-10-18T02:16:20.768636,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/round_Q_evidence.txt,txt,34783,33.97,2026-10-18T02:15:20.855335,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/round_Q_notes.md,md,7444,7.27,2026-10-18T02:17:36.438610,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/confusion/Optuna2_Test-FER_cm.csv,csv,339,0.33,2026-10-11T19:26:35.630230,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/confusion/Optuna2_Test-RAF_cm.csv,csv,309,0.3,2026-10-11T19:26:35.574036,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/confusion/Optuna2_Train_cm.csv,csv,333,0.33,2026-10-11T19:26:35.420948,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/confusion/Optuna2_Val_cm.csv,csv,302,0.29,2026-10-11T19:26:35.522371,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/confusion/V1_Test-FER_cm.csv,csv,340,0.33,2026-10-11T19:26:35.008000,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/confusion/V1_Test-RAF_cm.csv,csv,308,0.3,2026-10-11T19:26:34.940685,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/confusion/V1_Train_cm.csv,csv,327,0.32,2026-10-11T19:26:34.772233,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/confusion/V1_Val_cm.csv,csv,306,0.3,2026-10-11T19:26:34.878043,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/confusion/V2_Test-FER_cm.csv,csv,334,0.33,2026-10-11T19:26:35.326086,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/confusion/V2_Test-RAF_cm.csv,csv,301,0.29,2026-10-11T19:26:35.268337,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/confusion/V2_Train_cm.csv,csv,306,0.3,2026-10-11T19:26:35.103634,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/confusion/V2_Val_cm.csv,csv,299,0.29,2026-10-11T19:26:35.211495,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/cv_summary.json,json,99049,96.73,2026-10-15T16:31:12.770806,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/progress.json,json,3887,3.8,2026-10-15T16:31:12.772913,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/curves/campeon_fold0.json,json,8217,8.02,2026-10-11T20:19:53.932586,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/curves/campeon_fold1.json,json,8231,8.04,2026-10-11T20:46:45.275270,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/curves/campeon_fold2.json,json,7786,7.6,2026-10-11T21:12:02.747769,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/curves/campeon_fold3.json,json,8008,7.82,2026-10-11T21:38:05.212013,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/curves/campeon_fold4.json,json,8012,7.82,2026-10-11T22:04:04.837190,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/curves/trial_16_fold0.json,json,8413,8.22,2026-10-12T00:19:53.019059,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/curves/trial_16_fold1.json,json,8423,8.23,2026-10-12T00:47:05.467593,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/curves/trial_16_fold2.json,json,8433,8.24,2026-10-12T01:13:40.007009,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/curves/trial_16_fold3.json,json,5282,5.16,2026-10-12T01:30:39.167054,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/curves/trial_16_fold4.json,json,7461,7.29,2026-10-12T01:54:14.770481,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/curves/trial_21_fold0.json,json,6028,5.89,2026-10-11T22:23:22.059906,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/curves/trial_21_fold1.json,json,7007,6.84,2026-10-11T22:45:34.086474,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/curves/trial_21_fold2.json,json,5774,5.64,2026-10-11T23:04:11.991541,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/curves/trial_21_fold3.json,json,8188,8.0,2026-10-11T23:30:09.570829,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/curves/trial_21_fold4.json,json,7231,7.06,2026-10-11T23:53:12.148481,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/metrics/campeon_fold0.json,json,5768,5.63,2026-10-15T16:31:41.122569,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/metrics/campeon_fold1.json,json,5741,5.61,2026-10-15T16:31:41.126791,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/metrics/campeon_fold2.json,json,5769,5.63,2026-10-15T16:31:41.131444,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/metrics/campeon_fold3.json,json,5771,5.64,2026-10-15T16:31:41.135977,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/metrics/campeon_fold4.json,json,5765,5.63,2026-10-15T16:31:41.140648,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/metrics/trial_16_fold0.json,json,5792,5.66,2026-10-15T16:31:41.144618,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/metrics/trial_16_fold1.json,json,5770,5.63,2026-10-15T16:31:41.148567,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/metrics/trial_16_fold2.json,json,5777,5.64,2026-10-15T16:31:41.152489,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/metrics/trial_16_fold3.json,json,5797,5.66,2026-10-15T16:31:41.157640,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/metrics/trial_16_fold4.json,json,5781,5.65,2026-10-15T16:31:41.161668,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/metrics/trial_21_fold0.json,json,5773,5.64,2026-10-15T16:31:41.165446,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/metrics/trial_21_fold1.json,json,5753,5.62,2026-10-15T16:31:41.170573,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/metrics/trial_21_fold2.json,json,5755,5.62,2026-10-15T16:31:41.174975,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/metrics/trial_21_fold3.json,json,5756,5.62,2026-10-15T16:31:41.179633,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/metrics/trial_21_fold4.json,json,5748,5.61,2026-10-15T16:31:41.183637,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/preds/campeon_fold0_val.npz,npz,64661,63.15,2026-10-11T20:19:53.929339,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/preds/campeon_fold1_val.npz,npz,64551,63.04,2026-10-11T20:46:45.274296,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/preds/campeon_fold2_val.npz,npz,64787,63.27,2026-10-11T21:12:02.746767,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/preds/campeon_fold3_val.npz,npz,64515,63.0,2026-10-11T21:38:05.211012,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/preds/campeon_fold4_val.npz,npz,64696,63.18,2026-10-11T22:04:04.835190,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/preds/trial_16_fold0_val.npz,npz,64112,62.61,2026-10-12T00:19:53.018056,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/preds/trial_16_fold1_val.npz,npz,63999,62.5,2026-10-12T00:47:05.465593,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/preds/trial_16_fold2_val.npz,npz,63953,62.45,2026-10-12T01:13:40.006008,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/preds/trial_16_fold3_val.npz,npz,64524,63.01,2026-10-12T01:30:39.166054,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/preds/trial_16_fold4_val.npz,npz,64046,62.54,2026-10-12T01:54:14.769482,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/preds/trial_21_fold0_val.npz,npz,63445,61.96,2026-10-11T22:23:22.058920,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/preds/trial_21_fold1_val.npz,npz,63296,61.81,2026-10-11T22:45:34.085474,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/preds/trial_21_fold2_val.npz,npz,63408,61.92,2026-10-11T23:04:11.990536,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/preds/trial_21_fold3_val.npz,npz,63180,61.7,2026-10-11T23:30:09.569824,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/preds/trial_21_fold4_val.npz,npz,63317,61.83,2026-10-11T23:53:12.147516,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/test_metrics/cv_test_statistical_report.json,json,45095,44.04,2026-10-16T08:47:23.873374,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/test_metrics/cv_test_summary.json,json,65672,64.13,2026-10-15T16:31:41.284924,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/test_preds/campeon_fold0_test_fer.npz,npz,186987,182.6,2026-10-13T00:45:10.635788,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/test_preds/campeon_fold0_test_raf.npz,npz,80532,78.64,2026-10-13T00:44:08.181071,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/test_preds/campeon_fold1_test_fer.npz,npz,187144,182.76,2026-10-13T00:47:07.222025,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/test_preds/campeon_fold1_test_raf.npz,npz,80437,78.55,2026-10-13T00:46:06.791696,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/test_preds/campeon_fold2_test_fer.npz,npz,187737,183.34,2026-10-13T00:49:07.583953,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/test_preds/campeon_fold2_test_raf.npz,npz,80732,78.84,2026-10-13T00:48:05.366685,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/test_preds/campeon_fold3_test_fer.npz,npz,186909,182.53,2026-10-13T00:51:06.982903,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/test_preds/campeon_fold3_test_raf.npz,npz,80493,78.61,2026-10-13T00:50:03.831850,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/test_preds/campeon_fold4_test_fer.npz,npz,187582,183.19,2026-10-13T00:53:02.148249,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/test_preds/campeon_fold4_test_raf.npz,npz,80666,78.78,2026-10-13T00:52:01.711920,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/test_preds/trial_21_fold0_test_fer.npz,npz,185186,180.85,2026-10-13T00:35:11.804601,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/test_preds/trial_21_fold0_test_raf.npz,npz,79031,77.18,2026-10-13T00:34:00.167408,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/test_preds/trial_21_fold1_test_fer.npz,npz,185666,181.31,2026-10-13T00:37:11.504905,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/test_preds/trial_21_fold1_test_raf.npz,npz,78946,77.1,2026-10-13T00:36:06.837049,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/test_preds/trial_21_fold2_test_fer.npz,npz,185563,181.21,2026-10-13T00:39:19.778833,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/test_preds/trial_21_fold2_test_raf.npz,npz,79058,77.21,2026-10-13T00:38:11.445254,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/test_preds/trial_21_fold3_test_fer.npz,npz,185159,180.82,2026-10-13T00:41:16.382610,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/test_preds/trial_21_fold3_test_raf.npz,npz,78743,76.9,2026-10-13T00:40:16.454646,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/test_preds/trial_21_fold4_test_fer.npz,npz,185310,180.97,2026-10-13T00:43:12.237810,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/cv/test_preds/trial_21_fold4_test_raf.npz,npz,78778,76.93,2026-10-13T00:42:13.682024,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/diffs_N/cv_test_statistical_report.diff,diff,1536,1.5,2026-10-17T22:17:04.952726,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/diffs_N/e3_logit_adjustment_results.diff,diff,757,0.74,2026-10-17T22:17:04.899644,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/diffs_N/edge_latency_benchmark.diff,diff,2212,2.16,2026-10-17T22:17:05.053587,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/diffs_N/final_model_metrics.diff,diff,772,0.75,2026-10-17T22:17:04.850642,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/diffs_N/reports_manifest.diff,diff,171954,167.92,2026-10-17T22:17:05.117280,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/diffs_N/three_families_statistical_comparison.diff,diff,2716,2.65,2026-10-17T22:17:04.998651,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/fase2/diagnostico_flujos_error.json,json,120012,117.2,2026-10-15T16:31:12.781844,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/fase2/occlusion_test_results.json,json,2872,2.8,2026-10-15T16:31:12.783580,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/fase6/discrepancy_8416_vs_8422.json,json,1035,1.01,2026-10-15T16:31:12.785445,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/fase6/e1_w_surprise_analysis.json,json,5914,5.78,2026-10-15T16:31:12.798969,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/fase6/e2_occlusion_mitigation_analysis.json,json,2010,1.96,2026-10-15T16:31:12.957298,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/fase6/e3_logit_adjustment_results.json,json,1214,1.19,2026-10-16T08:34:25.156206,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/fase6/e4_frontend_mitigation_spec.json,json,1228,1.2,2026-10-15T16:31:12.995753,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/fase6/face_landmarker_metadata.json,json,515,0.5,2026-10-15T16:31:12.997517,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/fase6/landmarks_distribution_audit.json,json,1892,1.85,2026-10-15T23:58:10.788442,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/fase6/occlusion_controlled_audit.json,json,8373,8.18,2026-10-15T16:31:29.606901,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/fase6/occlusion_raw.json,json,78959,77.11,2026-10-16T09:27:32.258240,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/fase6/occlusion_raw_controls.json,json,13779,13.46,2026-10-15T23:34:48.981362,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/fase6/raf_test_mean_face_bands.png,png,28968,28.29,2026-10-15T23:57:57.653268,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/backend_flips.json,json,3982,3.89,2026-10-17T20:51:57.284137,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/backend_table.json,json,5301,5.18,2026-10-16T13:22:58.437244,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/confusion_matrices_three_families.json,json,11236,10.97,2026-10-16T08:49:08.323017,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/discrepancies_reproduction_report.json,json,1583,1.55,2026-10-15T16:31:29.944754,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/disgust_breakdown_official.json,json,2656,2.59,2026-10-15T23:57:01.042977,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/disgust_breakdown_onnx.json,json,5350,5.22,2026-10-17T18:39:18.500309,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/edge_latency_benchmark.json,json,1120,1.09,2026-10-16T08:47:17.752905,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/edge_latency_recheck.json,json,1016,0.99,2026-10-18T02:15:15.610796,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/final_model_metrics.json,json,7082,6.92,2026-10-16T08:33:34.721074,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/final_model_onnx_preds_fer.npz,npz,185549,181.2,2026-10-14T18:19:47.022265,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/final_model_onnx_preds_raf.npz,npz,79167,77.31,2026-10-14T18:18:17.409837,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/final_model_preds_fer.npz,npz,185552,181.2,2026-10-14T18:08:39.643852,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/final_model_preds_raf.npz,npz,79136,77.28,2026-10-14T18:08:16.858929,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/final_model_statistical_tests.json,json,3225,3.15,2026-10-16T08:33:20.163818,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/model_evaluation_train_val.json,json,42113,41.13,2026-10-18T20:49:39.296118,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/node_compat_100_inputs.json,json,309043250,301800.05,2026-10-14T23:13:10.353986,N/A
+results/final/node_parity_100_report.json,json,496,0.48,2026-10-15T16:31:39.930350,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/node_web_compat_report.json,json,589,0.58,2026-10-15T16:31:40.097388,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/onnx_models_inventory.json,json,2270,2.22,2026-10-14T23:28:41.470933,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/resumen_para_tutora_data.json,json,10284,10.04,2026-10-18T21:39:56.347944,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/three_families_comparison.json,json,2063,2.01,2026-10-15T16:31:40.101166,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/three_families_statistical_comparison.json,json,34543,33.73,2026-10-16T08:40:31.439748,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/train_log_trial21_seed42.csv,csv,3813,3.72,2026-10-14T18:07:40.184146,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/web_grayscale_evaluation.json,json,2117,2.07,2026-10-15T16:31:40.271180,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/archive_v0_variant/best_model_trial21_seed42.onnx,onnx,63580272,62090.11,2026-10-13T01:27:08.081053,N/A
+results/final/archive_v0_variant/best_model_trial21_seed42.pth,pth,63866954,62370.07,2026-10-13T01:19:55.276706,N/A
+results/final/archive_v0_variant/final_model_metrics.json,json,7878,7.69,2026-10-15T16:31:41.289593,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/archive_v0_variant/final_model_onnx_preds_fer.npz,npz,185274,180.93,2026-10-14T10:36:23.410722,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/archive_v0_variant/final_model_onnx_preds_raf.npz,npz,79199,77.34,2026-10-14T10:36:23.383985,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/archive_v0_variant/final_model_preds_fer.npz,npz,185298,180.96,2026-10-13T01:27:04.515901,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/archive_v0_variant/final_model_preds_raf.npz,npz,79200,77.34,2026-10-13T01:27:04.497967,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/archive_v0_variant/README.md,md,485,0.47,2026-10-14T17:39:44.099883,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/logits/hibrido_fer_logits.npy,npy,201112,196.4,2026-10-15T14:58:53.294823,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/logits/hibrido_raf_logits.npy,npy,86032,84.02,2026-10-15T14:58:53.292322,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/logits/mobilevit_fer_logits.npy,npy,201112,196.4,2026-10-15T15:10:31.947631,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/logits/mobilevit_raf_logits.npy,npy,86032,84.02,2026-10-15T15:10:31.944508,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/logits/mobilevit_roundg_rgb_fer_logits.npy,npy,201112,196.4,2026-10-15T16:29:30.891056,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/logits/mobilevit_roundg_rgb_raf_logits.npy,npy,86032,84.02,2026-10-15T16:29:30.887492,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/logits/purecnn_fer_logits.npy,npy,201112,196.4,2026-10-15T15:01:58.277378,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/final/logits/purecnn_raf_logits.npy,npy,86032,84.02,2026-10-15T15:01:58.274862,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/historial/CHANGELOG_numeros.md,md,17308,16.9,2026-10-17T20:41:52.014604,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/legacy_sin_procedencia/occlusion_controlled_results.json,json,7645,7.47,2026-10-15T16:31:29.731045,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/legacy_sin_procedencia/README.md,md,402,0.39,2026-10-16T07:50:07.019617,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/metrics/Optuna2_Test-FER.json,json,2116,2.07,2026-10-15T16:31:40.287871,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/metrics/Optuna2_Test-RAF.json,json,2099,2.05,2026-10-15T16:31:40.291220,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/metrics/Optuna2_Train.json,json,2113,2.06,2026-10-15T16:31:40.295783,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/metrics/Optuna2_Val.json,json,2107,2.06,2026-10-15T16:31:40.298872,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/metrics/prob_metrics.py,py,8109,7.92,2026-10-16T08:35:49.111607,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/metrics/V1_Test-FER.json,json,2111,2.06,2026-10-15T16:31:40.302226,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/metrics/V1_Test-RAF.json,json,2106,2.06,2026-10-15T16:31:40.305934,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/metrics/V1_Train.json,json,2114,2.06,2026-10-15T16:31:40.308717,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/metrics/V1_Val.json,json,2105,2.06,2026-10-15T16:31:40.311440,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/metrics/V2_Test-FER.json,json,2130,2.08,2026-10-15T16:31:40.509741,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/metrics/V2_Test-RAF.json,json,2111,2.06,2026-10-15T16:31:40.669711,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/metrics/V2_Train.json,json,2116,2.07,2026-10-15T16:31:40.852583,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/metrics/V2_Val.json,json,2125,2.08,2026-10-15T16:31:41.053808,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/optuna_v2/baseline_weights_audit.json,json,4249,4.15,2026-10-15T23:57:11.687048,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/optuna_v2/champion_replicas_noise.json,json,2128,2.08,2026-10-15T16:31:41.089521,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/optuna_v2/effective_weights_analysis.json,json,4229,4.13,2026-10-15T16:31:41.094189,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/optuna_v2/optuna_fase_b_v2.db,db,200704,196.0,2026-10-11T13:04:55.722020,N/A
+results/optuna_v2/trials.csv,csv,6038,5.9,2026-10-12T22:54:25.622318,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/preds/Optuna2_Test-FER.npz,npz,316584,309.16,2026-10-10T12:24:05.361703,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/preds/Optuna2_Test-RAF.npz,npz,135744,132.56,2026-10-10T12:23:27.521346,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/preds/Optuna2_Train.npz,npz,432700,422.56,2026-10-10T12:22:52.584449,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/preds/Optuna2_Val.npz,npz,108728,106.18,2026-10-10T12:23:08.889232,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/preds/V1_Test-FER.npz,npz,316584,309.16,2026-10-10T12:19:51.567658,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/preds/V1_Test-RAF.npz,npz,135744,132.56,2026-10-10T12:17:32.520731,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/preds/V1_Train.npz,npz,432700,422.56,2026-10-10T12:13:41.379968,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/preds/V1_Val.npz,npz,108728,106.18,2026-10-10T12:15:36.406775,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/preds/V2_Test-FER.npz,npz,316584,309.16,2026-10-10T12:21:59.217328,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/preds/V2_Test-RAF.npz,npz,135744,132.56,2026-10-10T12:21:22.106112,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/preds/V2_Train.npz,npz,432700,422.56,2026-10-10T12:20:46.872706,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/preds/V2_Val.npz,npz,108728,106.18,2026-10-10T12:21:03.253532,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/tables/edge_onnx_benchmark_master.csv,csv,1887,1.84,2026-10-14T23:27:22.211786,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+results/tables/prob_metrics_master.csv,csv,3898,3.81,2026-10-16T08:36:07.260108,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scratch/analyze_e1.py,py,2637,2.58,2026-10-15T17:39:08.711600,N/A
+scratch/audit_changelog_tokens.py,py,1391,1.36,2026-10-16T13:25:17.605303,N/A
+scratch/audit_numbers.py,py,2259,2.21,2026-10-15T08:20:38.927016,N/A
+scratch/check_changelog_tokens.py,py,1365,1.33,2026-10-17T18:50:27.896227,N/A
+scratch/check_cuda.py,py,155,0.15,2026-10-15T17:46:30.260164,N/A
+scratch/check_diagonal_accuracy.py,py,735,0.72,2026-10-15T11:51:55.713322,N/A
+scratch/check_e3_logits.py,py,1369,1.34,2026-10-15T17:43:03.838596,N/A
+scratch/check_h1.py,py,1348,1.32,2026-10-15T14:18:38.607313,N/A
+scratch/check_h2.py,py,1454,1.42,2026-10-15T14:19:15.907648,N/A
+scratch/check_h3.py,py,1482,1.45,2026-10-15T15:42:49.053650,N/A
+scratch/check_h3_recompute.py,py,3752,3.66,2026-10-15T14:23:18.029278,N/A
+scratch/check_h5.py,py,7159,6.99,2026-10-15T14:32:59.673464,N/A
+scratch/check_syntax_script.py,py,265,0.26,2026-10-15T08:06:31.271678,N/A
+scratch/compare_pt_onnx_preds.py,py,1094,1.07,2026-10-15T11:53:37.571377,N/A
+scratch/compute_effective_weights.py,py,1902,1.86,2026-10-11T19:16:40.657554,N/A
+scratch/compute_h4_stats.py,py,4744,4.63,2026-10-15T18:32:42.055307,N/A
+scratch/evaluate_occlusion_gpu.py,py,7136,6.97,2026-10-15T17:47:42.586106,N/A
+scratch/eval_occlusion_gpu_clean.py,py,4503,4.4,2026-10-15T16:04:27.170612,N/A
+scratch/extract_configs.py,py,4443,4.34,2026-10-10T11:36:32.865386,N/A
+scratch/extract_j0_context.py,py,585,0.57,2026-10-15T23:26:40.376347,N/A
+scratch/extract_last_user_prompt.py,py,671,0.66,2026-10-15T18:25:25.042350,N/A
+scratch/find_changelog_whitelist_items.py,py,1867,1.82,2026-10-17T18:52:46.859767,N/A
+scratch/find_changing_indices.py,py,444,0.43,2026-10-15T11:54:15.637574,N/A
+scratch/find_escaped_quotes.py,py,249,0.24,2026-10-15T08:07:25.733407,N/A
+scratch/fix_provenance_input_hashes.py,py,3755,3.67,2026-10-15T18:51:54.275182,N/A
+scratch/gpu_out.txt,txt,42,0.04,2026-10-15T15:58:40.772236,N/A
+scratch/inspect_cv_report_g2.py,py,1073,1.05,2026-10-15T11:48:18.627118,N/A
+scratch/inspect_input_hashes.py,py,1938,1.89,2026-10-15T18:27:57.540517,N/A
+scratch/inspect_three_families_stat.py,py,1406,1.37,2026-10-15T11:52:58.919200,N/A
+scratch/inspect_trials_g1.py,py,453,0.44,2026-10-15T11:46:50.238415,N/A
+scratch/inspect_whitelist.py,py,1670,1.63,2026-10-16T13:31:00.649177,N/A
+scratch/last_user_prompt.txt,txt,8725,8.52,2026-10-15T18:25:35.790510,N/A
+scratch/make_mutation_n2.py,py,326,0.32,2026-10-17T20:40:37.648394,N/A
+scratch/mutated_train_exact_trial21.py,py,13622,13.3,2026-10-17T20:40:44.538340,N/A
+scratch/revert_rewritten_hashes_stale.py,py,1444,1.41,2026-10-15T22:57:58.199826,N/A
+scratch/run_four_operators.py,py,14927,14.58,2026-10-15T19:13:58.014923,N/A
+scratch/run_occlusion_gpu.py,py,2723,2.66,2026-10-15T16:00:37.008807,N/A
+scratch/sample_sabotages.py,py,560,0.55,2026-10-15T08:20:17.650942,N/A
+scratch/test_changelog_complete.py,py,9692,9.46,2026-10-17T18:54:09.574640,N/A
+scratch/test_changelog_tokens.py,py,1693,1.65,2026-10-17T18:47:17.432438,N/A
+scratch/test_exclusive_backend.py,py,770,0.75,2026-10-17T20:48:35.049840,N/A
+scratch/test_manifest_lines.py,py,843,0.82,2026-10-15T08:27:42.446990,N/A
+scratch/test_number_coverage.py,py,5746,5.61,2026-10-15T08:36:18.145233,N/A
+scratch/test_onnx_batch.py,py,370,0.36,2026-10-15T17:45:11.108227,N/A
+scratch/test_operators.py,py,5503,5.37,2026-10-15T19:13:22.074133,N/A
+scratch/test_source_keys.py,py,287,0.28,2026-10-15T08:28:07.582660,N/A
+scratch/test_source_resolver.py,py,14120,13.79,2026-10-15T08:35:12.510167,N/A
+scripts/analyze_cv_results.py,py,7291,7.12,2026-10-12T01:55:42.435654,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/analyze_cv_test_results.py,py,7722,7.54,2026-10-16T08:46:46.480014,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/append_errata_round_o.py,py,5268,5.14,2026-10-17T23:45:17.620156,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/append_errata_round_p.py,py,4641,4.53,2026-10-18T02:16:13.873481,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/audit_all_onnx_models.py,py,2516,2.46,2026-10-14T23:28:13.681389,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/audit_m4_transcript.py,py,1644,1.61,2026-10-17T20:39:42.044485,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/audit_p1_p2.py,py,1927,1.88,2026-10-17T23:40:26.060619,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/audit_p3.py,py,3555,3.47,2026-10-17T23:40:48.914626,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/audit_p4.py,py,2197,2.15,2026-10-17T23:43:08.882901,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/audit_p5.py,py,1881,1.84,2026-10-17T23:43:22.436344,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/audit_p6.py,py,968,0.95,2026-10-17T23:43:34.624679,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/audit_provenance_round_n.py,py,8243,8.05,2026-10-17T22:12:34.799284,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/audit_q1.py,py,1099,1.07,2026-10-18T02:14:23.612429,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/audit_q3_bytes.py,py,1715,1.67,2026-10-18T02:14:33.293512,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/audit_timestamps_o2.py,py,3069,3.0,2026-10-17T22:14:12.079154,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/audit_trial21_exact_parity.py,py,5143,5.02,2026-10-17T20:40:20.484021,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/benchmark_onnx_edge.py,py,6242,6.1,2026-10-13T01:31:17.216342,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/benchmark_stage_a.py,py,5179,5.06,2026-10-11T06:52:42.221141,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/benchmark_three_families.py,py,14280,13.95,2026-10-13T01:32:18.523561,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/benchmark_workers.py,py,8185,7.99,2026-10-11T00:57:30.424585,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/build_fase2_notebook_definitivo.py,py,14015,13.69,2026-10-18T20:28:08.960455,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/check_consistency.py,py,13037,12.73,2026-10-14T15:46:52.329063,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/check_consistency_v2.py,py,13577,13.26,2026-10-14T19:47:18.119834,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/check_consistency_v3.py,py,23877,23.32,2026-10-14T23:53:02.985520,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/check_consistency_v4.py,py,28998,28.32,2026-10-15T08:37:31.598617,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/check_consistency_v5.py,py,50795,49.6,2026-10-15T13:49:44.282813,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/check_consistency_v6.py,py,82760,80.82,2026-10-18T22:08:36.894739,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/check_naive_weights.py,py,3548,3.46,2026-10-12T22:48:25.422301,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/check_report_consistency.py,py,16281,15.9,2026-10-11T19:26:09.691337,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/clean_purged_results.py,py,4359,4.26,2026-10-14T23:27:11.022501,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/compute_fase1_rigorous.py,py,16904,16.51,2026-10-11T06:41:14.394015,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/compute_final_model_stats.py,py,6688,6.53,2026-10-16T08:32:38.977743,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/evaluate_all.py,py,9796,9.57,2026-10-10T12:10:18.160198,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/evaluate_c2_suite.py,py,20599,20.12,2026-10-14T18:17:16.913630,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/evaluate_cv_test_sets.py,py,13066,12.76,2026-10-13T00:33:55.270654,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/evaluate_html_grayscale_effect.py,py,8244,8.05,2026-10-15T07:48:44.358384,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/evaluate_train_val_final_models.py,py,10757,10.5,2026-10-18T20:31:19.493553,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/execute_and_export_notebook.py,py,1161,1.13,2026-10-13T03:10:42.700789,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/generate_all_fase1_tables.py,py,2040,1.99,2026-10-10T22:50:58.289636,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/generate_backend_flips.py,py,5477,5.35,2026-10-17T20:41:08.726795,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/generate_backend_table.py,py,12367,12.08,2026-10-16T13:08:23.887686,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/generate_baseline_weights_audit.py,py,8000,7.81,2026-10-15T23:55:27.761489,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/generate_confusion_matrices_three_families.py,py,7758,7.58,2026-10-16T08:48:58.687741,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/generate_controlled_occlusion_audit.py,py,11787,11.51,2026-10-15T15:48:50.497069,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/generate_disgust_breakdown.py,py,4246,4.15,2026-10-15T23:55:09.753093,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/generate_disgust_breakdown_onnx.py,py,4862,4.75,2026-10-17T18:38:51.138860,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/generate_environment.py,py,2547,2.49,2026-10-15T23:56:19.117737,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/generate_families_statistical_comparison.py,py,13691,13.37,2026-10-14T23:24:19.251083,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/generate_fase1_full_artifacts.py,py,37645,36.76,2026-10-11T19:25:19.885794,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/generate_fase1_reports.py,py,5978,5.84,2026-10-10T12:06:45.009870,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/generate_fase3_report.py,py,15109,14.75,2026-10-12T22:54:17.859378,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/generate_fase4_final_markdown.py,py,36522,35.67,2026-10-12T22:56:56.979779,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/generate_fase5_markdown.py,py,9619,9.39,2026-10-13T02:59:37.279083,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/generate_fase6_markdown.py,py,9034,8.82,2026-10-13T03:03:58.788508,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/generate_fase7_markdown.py,py,6113,5.97,2026-10-18T20:28:27.702650,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/generate_final_report_consolidated.py,py,25002,24.42,2026-10-18T20:28:16.279426,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/generate_reproducibility_manifest.py,py,4501,4.4,2026-10-13T01:41:55.536798,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/generate_round_i_evidence.py,py,16771,16.38,2026-10-16T09:23:48.550424,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/generate_round_j1_evidence.py,py,8307,8.11,2026-10-16T09:25:19.681790,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/generate_round_k_evidence.py,py,20346,19.87,2026-10-16T13:46:00.950717,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/generate_round_m_evidence.py,py,6427,6.28,2026-10-17T19:01:28.983538,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/generate_round_n_evidence.py,py,3443,3.36,2026-10-17T20:51:22.283950,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/generate_round_n_notes.py,py,15363,15.0,2026-10-17T22:16:10.369599,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/generate_round_o_evidence.py,py,3706,3.62,2026-10-17T22:16:35.543687,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/generate_round_o_notes.py,py,10110,9.87,2026-10-17T22:19:15.500627,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/generate_round_p_evidence.py,py,3160,3.09,2026-10-17T23:44:27.200979,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/generate_round_p_notes.py,py,17597,17.18,2026-10-17T23:46:22.181096,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/generate_round_q_evidence.py,py,3321,3.24,2026-10-18T02:14:56.901176,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/generate_round_q_notes.py,py,11343,11.08,2026-10-18T02:17:25.619271,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/generate_stratified_mean_face_and_landmarks.py,py,8445,8.25,2026-10-15T23:56:51.299112,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/make_reports.py,py,182768,178.48,2026-10-18T21:34:45.340060,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/occlusion_raw_run.py,py,12895,12.59,2026-10-15T23:30:58.862454,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/prepare_node_compat_inputs.py,py,2102,2.05,2026-10-14T23:12:44.754016,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/recheck_edge_latency.py,py,4802,4.69,2026-10-18T02:13:13.684748,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/recompute_families_from_predictions.py,py,21457,20.95,2026-10-16T08:39:56.860670,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/regenerate_effective_weights.py,py,2468,2.41,2026-10-12T22:52:43.118611,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/regenerate_round_k_scripts_diff.py,py,2457,2.4,2026-10-17T22:15:00.926372,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/reproduce_discrepancies.py,py,5569,5.44,2026-10-14T23:17:36.896011,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/resolve_evidence_citations.py,py,1164,1.14,2026-10-17T20:50:02.656295,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/run_anchor_test.py,py,8670,8.47,2026-10-10T23:17:02.357633,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/run_cross_validation.py,py,27538,26.89,2026-10-11T19:31:30.418761,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/run_fase2_diagnosis.py,py,4710,4.6,2026-10-13T00:39:57.852463,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/run_fase6_experiments.py,py,12910,12.61,2026-10-16T08:34:33.492975,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/run_occlusion_k4.py,py,14389,14.05,2026-10-16T09:01:51.779269,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/run_occlusion_test.py,py,5053,4.93,2026-10-13T00:40:55.912085,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/run_optuna_v2.py,py,21607,21.1,2026-10-11T07:33:12.580661,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/test_objective_anchor.py,py,11027,10.77,2026-10-11T01:12:41.568192,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/test_parity_arithmetic.py,py,2799,2.73,2026-10-13T01:34:48.993122,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/test_pruner_synthetic.py,py,6242,6.1,2026-10-11T06:42:28.711080,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/test_web_compat_100.js,js,5508,5.38,2026-10-14T23:13:40.548290,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/train_exact_trial21.py,py,13306,12.99,2026-10-14T17:41:18.111847,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/train_final_model.py,py,15202,14.85,2026-10-13T00:37:47.134891,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/train_three_families_extended.py,py,17928,17.51,2026-10-14T18:21:55.206034,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/verify_js_tensor_parity.py,py,2147,2.1,2026-10-13T01:35:34.270560,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+scripts/_legacy_no_usar/ensure_r13_metadata.py,py,7498,7.32,2026-10-16T08:31:26.704468,"f2eb85af6 | 2026-10-19 12:22:09 -0500 | feat: agregar reportes, resultados, scripts, figuras y documentacion de la tesis"
+src/download_datasets.py,py,2211,2.16,2026-05-14T11:49:46.226045,db410457f | 2026-05-14 12:45:32 -0500 | feat: configuracion entorno eda y automatizacion de descargas
+static/models/best_ft_hibrido_v2.onnx,onnx,63580272,62090.11,2026-09-03T18:17:18.197681,c94b8392f | 2026-09-05 13:36:45 -0500 | Update frontend to use V2 Hybrid Model and push ONNX/PTH files
+templates/index.html,html,24712,24.13,2026-10-05T08:43:15.145035,101696372 | 2026-09-08 14:22:43 -0500 | feat: optimización de timer y Web Speech continuo para pausas largas
