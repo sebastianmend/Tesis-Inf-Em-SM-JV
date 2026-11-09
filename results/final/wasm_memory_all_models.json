@@ -1,0 +1,43 @@
+{
+  "generated_by": "scripts/measure_wasm_memory.js",
+  "generated_at": "2026-11-09T23:09:06.586Z",
+  "environment": {
+    "node": "v22.23.4",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "ort_web": "1.14.0",
+    "wasm_threads": 1
+  },
+  "note": "RSS del proceso Node.js completo (motor V8 + WASM + pesos); 60 inferencias con lote de 1.",
+  "models": [
+    {
+      "id": "M1",
+      "file": "models/final/pure_cnn.onnx",
+      "rss_before_mb": 50.1,
+      "rss_peak_sampled_mb": 191.1,
+      "max_rss_mb": 220.4
+    },
+    {
+      "id": "M2",
+      "file": "models/final/mobilevit.onnx",
+      "rss_before_mb": 50.2,
+      "rss_peak_sampled_mb": 235.3,
+      "max_rss_mb": 235.6
+    },
+    {
+      "id": "M3",
+      "file": "models/best_ft_hibrido_v2.onnx",
+      "rss_before_mb": 50.2,
+      "rss_peak_sampled_mb": 361.4,
+      "max_rss_mb": 372.8
+    },
+    {
+      "id": "M4",
+      "file": "models/final/best_model_trial21_seed42.onnx",
+      "rss_before_mb": 50,
+      "rss_peak_sampled_mb": 372.4,
+      "max_rss_mb": 383.1
+    }
+  ]
+}
