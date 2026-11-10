@@ -230,6 +230,10 @@
                             ⚡ Medir Rendimiento WASM (Benchmark Navegador)
                         </button>
                         <div id="benchmark-output" style="display:none; margin-top:8px; background:#0f172a; border:1px solid #334155; border-radius:6px; padding:8px; font-size:0.74rem; color:#e2e8f0;"></div>
+                        <button id="camera-telemetry-btn" type="button" style="margin-top:8px; width:100%; padding:7px 10px; background:#0f766e; color:white; border:none; border-radius:6px; font-weight:600; cursor:pointer; font-size:0.75rem;" disabled>
+                            🎥 Medir latencia con la cámara encendida (120 ciclos, ~60 s)
+                        </button>
+                        <div id="camera-telemetry-output" style="display:none; margin-top:8px; background:#0f172a; border:1px solid #334155; border-radius:6px; padding:8px; font-size:0.74rem; color:#e2e8f0;"></div>
                     </div>
 
                     <select id="duration-select" style="padding: 10px; width: 100%; margin-bottom:15px; border-radius: 8px; background: #334155; color: white; border: none;">
@@ -316,6 +320,8 @@
         const wasmLiveLatencyBadge = document.getElementById('wasm-latency-badge');
         const wasmOccupancyBadge  = document.getElementById('wasm-occupancy-badge');
         const benchmarkBtn        = document.getElementById('wasm-benchmark-btn');
+        const telemetryBtn        = document.getElementById('camera-telemetry-btn');
+        const telemetryOutput     = document.getElementById('camera-telemetry-output');
         const benchmarkOutput     = document.getElementById('benchmark-output');
 
         let availableModels  = [];   // poblado desde /api/models
@@ -372,6 +378,7 @@
                     await reloadOnnxModel(modelSelect.value);
                 });
 
+                if (telemetryBtn) telemetryBtn.onclick = startCameraTelemetry;
                 if (benchmarkBtn) {
                     benchmarkBtn.onclick = runBrowserBenchmark;
                 }
@@ -436,6 +443,7 @@
                 startBtn.disabled = false;
                 startBtn.onclick = startInterview;
                 if (benchmarkBtn) benchmarkBtn.disabled = false;
+                if (telemetryBtn) telemetryBtn.disabled = false;
             } catch (err) {
                 console.error('Error cargando ONNX:', err);
                 setModelStatus('error', 'Error al cargar: ' + err.message);
@@ -512,6 +520,78 @@
                 benchmarkBtn.disabled = false;
                 benchmarkBtn.innerText = '⚡ Medir Rendimiento WASM (Benchmark Navegador)';
             }
+        }
+
+        // --- Telemetría con la cámara encendida ---
+        // Registra, en cada ciclo real de 500 ms con rostro detectado, el tiempo de MediaPipe,
+        // del preprocesamiento (recorte, escala de grises y normalización), de ONNX Runtime Web
+        // y el total del ciclo. Al terminar descarga un JSON con los ciclos y el resumen.
+        const TELEMETRY_CYCLES = 120;
+        let telemetry = null;
+
+        function pct(sorted, q) { return sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * q))]; }
+        function stats(values) {
+            const v = [...values].sort((a, b) => a - b);
+            const mean = v.reduce((a, b) => a + b, 0) / v.length;
+            return { median: pct(v, 0.5), p95: pct(v, 0.95), mean, min: v[0], max: v[v.length - 1] };
+        }
+
+        function startCameraTelemetry() {
+            if (!onnxSession || !faceLandmarker) return;
+            telemetry = { cycles: [], noFace: 0, lastStart: null,
+                          startedAt: new Date().toISOString(), model: { ...currentModelConfig } };
+            telemetryBtn.disabled = true;
+            telemetryOutput.style.display = 'block';
+            telemetryOutput.innerHTML = `<span style="color:#5eead4;">Midiendo con la cámara encendida: 0 / ${TELEMETRY_CYCLES} ciclos. Mantén el rostro frente a la cámara.</span>`;
+        }
+
+        function recordTelemetry(row) {
+            if (!telemetry) return;
+            telemetry.cycles.push(row);
+            const n = telemetry.cycles.length;
+            if (n < TELEMETRY_CYCLES) {
+                if (n % 10 === 0) telemetryOutput.innerHTML = `<span style="color:#5eead4;">Midiendo con la cámara encendida: ${n} / ${TELEMETRY_CYCLES} ciclos.</span>`;
+                return;
+            }
+            finishCameraTelemetry();
+        }
+
+        function finishCameraTelemetry() {
+            const t = telemetry; telemetry = null;
+            const keys = ['mediapipe_ms', 'preprocess_ms', 'onnx_ms', 'total_ms', 'interval_ms'];
+            const summary = {};
+            for (const k of keys) {
+                const vals = t.cycles.map(c => c[k]).filter(x => x !== null && x !== undefined);
+                if (vals.length) summary[k] = stats(vals);
+            }
+            const mem = performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null;
+            const report = {
+                generated_by: 'templates/index.html (telemetría con cámara)',
+                started_at: t.startedAt, finished_at: new Date().toISOString(),
+                model: { id: t.model.id, filename: t.model.filename, input_size: t.model.input_size },
+                environment: { user_agent: navigator.userAgent, logical_cores: navigator.hardwareConcurrency || null,
+                               device_memory_gb: navigator.deviceMemory || null, ort_web: ort.env.versions ? ort.env.versions.common : '1.14.0',
+                               wasm_threads: ort.env.wasm.numThreads || null,
+                               video: `${video.videoWidth}x${video.videoHeight}`, js_heap_used_mb: mem },
+                cycles_with_face: t.cycles.length, cycles_without_face: t.noFace,
+                summary, cycles: t.cycles,
+            };
+            const f = (x) => x.toFixed(1);
+            const s = summary;
+            telemetryOutput.innerHTML = `
+                <div style="font-weight:600; color:#5eead4; margin-bottom:6px;">🎥 Latencia con cámara (${report.model.id}, ${t.cycles.length} ciclos):</div>
+                <div>• MediaPipe: mediana <strong>${f(s.mediapipe_ms.median)} ms</strong> (p95 ${f(s.mediapipe_ms.p95)})</div>
+                <div>• Preprocesamiento: mediana <strong>${f(s.preprocess_ms.median)} ms</strong> (p95 ${f(s.preprocess_ms.p95)})</div>
+                <div>• Modelo ONNX (WASM): mediana <strong>${f(s.onnx_ms.median)} ms</strong> (p95 ${f(s.onnx_ms.p95)})</div>
+                <div>• Total del ciclo: mediana <strong>${f(s.total_ms.median)} ms</strong> (p95 ${f(s.total_ms.p95)}), ${f(100 * s.total_ms.median / 500)}% de 500 ms</div>
+                ${s.interval_ms ? `<div>• Intervalo real entre ciclos: mediana <strong>${f(s.interval_ms.median)} ms</strong> (p95 ${f(s.interval_ms.p95)})</div>` : ''}
+                <div style="margin-top:4px; color:#94a3b8;">Se descargó el archivo JSON con los ${t.cycles.length} ciclos.</div>`;
+            const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `latencia_camara_${report.model.id}_${report.finished_at.replace(/[:.]/g, '-')}.json`;
+            a.click();
+            telemetryBtn.disabled = false;
         }
 
         // --- State Variables ---
@@ -748,9 +828,14 @@
         async function inferenceLoop() {
             if (isInferring || !faceLandmarker || !onnxSession || video.paused) return;
             isInferring = true;
+            const tCycle = performance.now();
+            let tPre = null, tOnnx0 = null, tOnnx1 = null;
+            const interval = telemetry && telemetry.lastStart !== null ? tCycle - telemetry.lastStart : null;
+            if (telemetry) telemetry.lastStart = tCycle;
 
             try {
                 const results = faceLandmarker.detectForVideo(video, performance.now());
+                tPre = performance.now();
                 if (results.faceLandmarks.length > 0) {
                     const l = results.faceLandmarks[0];
                     
@@ -810,11 +895,11 @@
                     const inputTensorName = currentModelConfig.input_name || onnxSession.inputNames[0] || 'input';
                     const outputTensorName = currentModelConfig.output_name || onnxSession.outputNames[0] || 'output';
 
-                    const t0 = performance.now();
+                    const t0 = performance.now(); tOnnx0 = t0;
                     const out = await onnxSession.run({
                         [inputTensorName]: new ort.Tensor('float32', float32Data, [1, 3, targetSize, targetSize])
                     });
-                    const t1 = performance.now();
+                    const t1 = performance.now(); tOnnx1 = t1;
                     const latencyMs = t1 - t0;
 
                     // Telemetría de latencia en vivo (ciclo de 500 ms)
@@ -830,6 +915,10 @@
                     const logits = out[outputTensorName].data;
                     currentEmotion = emotionDict[logits.indexOf(Math.max(...logits))];
                     emotionLbl.innerText = currentEmotion;
+                    recordTelemetry({
+                        mediapipe_ms: tPre - tCycle, preprocess_ms: tOnnx0 - tPre, onnx_ms: tOnnx1 - tOnnx0,
+                        total_ms: performance.now() - tCycle, interval_ms: interval, emotion: currentEmotion,
+                    });
                     
                     // Solo registrar métricas si la entrevista está corriendo
                     if (isInterviewActive) {
@@ -839,6 +928,7 @@
                     
                 } else {
                     emotionLbl.innerText = "Sin Rostro"; gazeLbl.innerText = "Sin Rostro";
+                    if (telemetry) telemetry.noFace += 1;
                 }
             } catch (err) { console.error(err); }
             isInferring = false;
