@@ -46,3 +46,19 @@
 | **FER-2013 Test (Cross-Domain, PyTorch GPU TF32)** | 48.58% | 48.29% | 3.3604 | 3.9369 | 44.14% | 47.75% | 0.3983 | 0.4032 |
 
 - **Declaración Conforme a Reglas E6 y F9:** El ajuste de logits post-hoc (evaluado bajo inferencia PyTorch GPU TF32) **no mitigó la sobrepredicción de Disgust en FER** (el ratio aumentó de 3.3604 a 3.9369); sí incrementó ligeramente el F1-macro en FER (0.3983 -> 0.4032) y el recall de Disgust (44.14% -> 47.75%); mientras que en RAF-DB redujo la exactitud de 84.22% a 83.74%.
+
+## 3. Oclusión en los cuatro modelos (ONNX Runtime CPU FP32)
+
+Generado por `scripts/run_occlusion_four_models_onnx.py`; datos en `results/fase6/occlusion_four_models_onnx.json` y predicciones en `results/fase6/occlusion_four_models_onnx_preds.npz`. Misma banda (75 de 224 px, gris medio de ImageNet) y mismas 30 posiciones aleatorias (semilla 42) para todos los modelos.
+
+| Condición | M1 CNN pura | M2 MobileViT-S | M3 Híbrido campeón | M4 Híbrido Trial 21 |
+| :--- | :---: | :---: | :---: | :---: |
+| Sin oclusión | 85.92% | 84.65% | 75.78% | 84.16% |
+| Tercio superior | 74.28% | 71.51% | 64.44% | 77.48% |
+| Tercio medio | 65.22% | 62.52% | 67.18% | 71.19% |
+| Tercio inferior | 65.61% | 64.28% | 60.72% | 71.97% |
+| Banda aleatoria (30 posiciones) | 62.99% ± 6.34 | 58.27% ± 8.37 | 61.64% ± 3.48 | 68.96% ± 2.71 |
+
+- M4 supera a M1 con banda aleatoria por 5.97 pp (IC 95% [5.00, 6.97], bootstrap pareado) y en los tres tercios (McNemar, p de Holm < 0.0001).
+- Limitación: M3 y M4 se entrenaron con Random Erasing y RandomResizedCrop; M1 y M2 solo con volteo y rotación. La ventaja no puede atribuirse a la auto-atención sin reentrenar M1 y M2 con el mismo aumento.
+- El tercio medio de M4 da 71.19% con ONNX Runtime CPU frente al 70.66% reportado arriba con PyTorch GPU.
