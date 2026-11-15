@@ -1,7 +1,7 @@
 # Documentación Técnica del Sistema AVI Edge Computing
 
 **Proyecto de Titulación:** Reconocimiento de Expresiones Faciales (FER) en Edge Computing aplicado a Entrevistas Laborales Automatizadas.  
-**Autores:** Sebastián Mendoza & Jhonathan Vinueza.  
+**Autores:** Sebastian Felipe Mendieta Lima y Jean Daniel Villavicencio Samaniego.  
 **Fecha:** Octubre de 2026.
 
 ---
