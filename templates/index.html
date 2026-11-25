@@ -176,6 +176,7 @@
         .status-dot.ok { background: #10b981; }
         .status-dot.error { background: #ef4444; }
         @keyframes blink { from { opacity: 0.4; } to { opacity: 1; } }
+        body:not(.dev-mode) [data-dev-only] { display: none !important; }
     </style>
 </head>
 <body>
@@ -195,7 +196,7 @@
                 <div class="metrics-bar">
                     <div class="metric">Emoción: <span id="emotion-lbl" style="color: #6ee7b7;">Cargando Modelos...</span></div>
                     <div class="metric">Atención: <span id="gaze-lbl" style="color: #fde047;">Cargando Modelos...</span></div>
-                    <div class="metric">Latencia WASM: <span id="camera-latency-lbl" style="color: #38bdf8;">-- ms</span></div>
+                    <div class="metric" data-dev-only>Latencia WASM: <span id="camera-latency-lbl" style="color: #38bdf8;">-- ms</span></div>
                 </div>
             </div>
 
@@ -207,18 +208,18 @@
                 <div id="pre-interview-controls" style="width: 100%;">
                     <h3 style="color:#38bdf8; margin-top:0;">Configurar Sesión</h3>
 
-                    <!-- ── Selector de Modelo (Modo Prueba) ── -->
+                    <!-- ── Selector de Modelo ── -->
                     <div class="model-selector-panel">
-                        <h4>🧠 Modelo FER <span class="badge-test">MODO PRUEBA</span></h4>
+                        <h4>🧠 Modelo FER <span class="badge-test" data-dev-only>MODO PRUEBA</span></h4>
                         <select id="model-select" disabled>
                             <option value="">Cargando modelos disponibles...</option>
                         </select>
                         <div class="model-meta">
                             <span id="model-size" class="size-badge" style="display:none;"></span>
-                            <span id="model-input-meta" class="size-badge" style="background:#334155; color:#cbd5e1; display:none;"></span>
+                            <span id="model-input-meta" class="size-badge" style="background:#334155; color:#cbd5e1; display:none;" data-dev-only></span>
                             <span id="model-desc"></span>
                         </div>
-                        <div class="model-meta" style="margin-top:6px; font-size:0.75rem; color:#94a3b8; display:flex; align-items:center; justify-content:space-between;">
+                        <div class="model-meta" style="margin-top:6px; font-size:0.75rem; color:#94a3b8; display:flex; align-items:center; justify-content:space-between;" data-dev-only>
                             <span>⏱️ Latencia en vivo: <strong id="wasm-latency-badge" style="color:#38bdf8;">-- ms</strong></span>
                             <span id="wasm-occupancy-badge" class="size-badge" style="background:#0f766e; color:#5eead4; display:none;"></span>
                         </div>
@@ -226,21 +227,21 @@
                             <span class="status-dot" id="model-status-dot"></span>
                             <span id="model-status-text" style="color:#94a3b8;">Esperando inicialización...</span>
                         </div>
-                        <button id="wasm-benchmark-btn" type="button" style="margin-top:8px; width:100%; padding:7px 10px; background:#0284c7; color:white; border:none; border-radius:6px; font-weight:600; cursor:pointer; font-size:0.75rem; transition:background 0.2s;" disabled>
+                        <button id="wasm-benchmark-btn" type="button" data-dev-only style="margin-top:8px; width:100%; padding:7px 10px; background:#0284c7; color:white; border:none; border-radius:6px; font-weight:600; cursor:pointer; font-size:0.75rem; transition:background 0.2s;" disabled>
                             ⚡ Medir Rendimiento WASM (Benchmark Navegador)
                         </button>
-                        <div id="benchmark-output" style="display:none; margin-top:8px; background:#0f172a; border:1px solid #334155; border-radius:6px; padding:8px; font-size:0.74rem; color:#e2e8f0;"></div>
-                        <button id="camera-telemetry-btn" type="button" style="margin-top:8px; width:100%; padding:7px 10px; background:#0f766e; color:white; border:none; border-radius:6px; font-weight:600; cursor:pointer; font-size:0.75rem;" disabled>
+                        <div id="benchmark-output" data-dev-only style="display:none; margin-top:8px; background:#0f172a; border:1px solid #334155; border-radius:6px; padding:8px; font-size:0.74rem; color:#e2e8f0;"></div>
+                        <button id="camera-telemetry-btn" type="button" data-dev-only style="margin-top:8px; width:100%; padding:7px 10px; background:#0f766e; color:white; border:none; border-radius:6px; font-weight:600; cursor:pointer; font-size:0.75rem;" disabled>
                             🎥 Medir latencia con la cámara encendida (120 ciclos, ~60 s)
                         </button>
-                        <div id="camera-telemetry-output" style="display:none; margin-top:8px; background:#0f172a; border:1px solid #334155; border-radius:6px; padding:8px; font-size:0.74rem; color:#e2e8f0;"></div>
+                        <div id="camera-telemetry-output" data-dev-only style="display:none; margin-top:8px; background:#0f172a; border:1px solid #334155; border-radius:6px; padding:8px; font-size:0.74rem; color:#e2e8f0;"></div>
                     </div>
 
                     <select id="duration-select" style="padding: 10px; width: 100%; margin-bottom:15px; border-radius: 8px; background: #334155; color: white; border: none;">
                         <option value="1200">20 Minutos</option>
                         <option value="1800">30 Minutos</option>
                         <option value="3600">1 Hora</option>
-                        <option value="60">1 Minuto (Prueba Rápida)</option>
+                        <option value="60" data-dev-only>1 Minuto (Prueba Rápida)</option>
                     </select>
                     <button id="start-interview-btn" class="primary-btn" disabled>Inicializando IA...</button>
                 </div>
@@ -310,6 +311,14 @@
         
         const emotionDict = ["Enojo", "Asco", "Miedo", "Felicidad", "Neutral", "Tristeza", "Sorpresa"];
 
+        // --- Modo Desarrollo (?dev=1) ---
+        const isDevMode = new URLSearchParams(window.location.search).get('dev') === '1';
+        if (isDevMode) {
+            document.body.classList.add('dev-mode');
+        } else {
+            document.querySelectorAll('option[data-dev-only]').forEach(el => el.remove());
+        }
+
         // --- Model Selector & Telemetry State ---
         const modelSelect         = document.getElementById('model-select');
         const modelSizeBadge      = document.getElementById('model-size');
@@ -324,16 +333,15 @@
         const telemetryOutput     = document.getElementById('camera-telemetry-output');
         const benchmarkOutput     = document.getElementById('benchmark-output');
 
-        let availableModels  = [];   // poblado desde /api/models
+        let availableModels  = [];   // poblado desde /api/models (solo M1 y M4)
         let selectedModelUrl = '';   // URL del modelo actualmente cargado
         
-        // Configuración activa de preprocesamiento del modelo seleccionado
+        // Configuración canónica fija (224x224, escala de grises ITU-R BT.601 + ImageNet)
         let currentModelConfig = {
             id: 'M1',
             filename: 'pure_cnn.onnx',
             input_name: 'input',
             input_size: 224,
-            normalization: 'imagenet',
             output_name: 'output'
         };
 
@@ -353,15 +361,14 @@
                 availableModels.forEach((m) => {
                     const opt = document.createElement('option');
                     opt.value = m.url;
-                    opt.dataset.size          = m.size_mb;
-                    opt.dataset.label         = m.label;
-                    opt.dataset.id            = m.id;
-                    opt.dataset.filename      = m.filename;
-                    opt.dataset.inputName     = m.input_name;
-                    opt.dataset.inputSize     = m.input_size;
-                    opt.dataset.normalization = m.normalization;
-                    opt.dataset.outputName    = m.output_name;
-                    opt.textContent           = m.label;
+                    opt.dataset.size       = m.size_mb;
+                    opt.dataset.label      = m.label;
+                    opt.dataset.id         = m.id;
+                    opt.dataset.filename   = m.filename;
+                    opt.dataset.inputName  = m.input_name;
+                    opt.dataset.inputSize  = m.input_size;
+                    opt.dataset.outputName = m.output_name;
+                    opt.textContent        = m.label;
                     modelSelect.appendChild(opt);
                 });
 
@@ -371,16 +378,16 @@
                     modelSelect.selectedIndex = defaultIdx;
                 }
 
-                modelSelect.disabled = false;
                 updateModelMeta();
 
                 modelSelect.addEventListener('change', async () => {
+                    if (isInterviewActive) return;
                     await reloadOnnxModel(modelSelect.value);
                 });
 
-                if (telemetryBtn) telemetryBtn.onclick = startCameraTelemetry;
-                if (benchmarkBtn) {
-                    benchmarkBtn.onclick = runBrowserBenchmark;
+                if (isDevMode) {
+                    if (telemetryBtn) telemetryBtn.onclick = startCameraTelemetry;
+                    if (benchmarkBtn) benchmarkBtn.onclick = runBrowserBenchmark;
                 }
             } catch (err) {
                 console.error('Error cargando lista de modelos:', err);
@@ -396,30 +403,32 @@
             modelSizeBadge.style.display = sizeMb ? 'inline' : 'none';
             modelSizeBadge.innerText = `${sizeMb} MB`;
 
-            if (modelInputMetaBadge) {
+            if (isDevMode && modelInputMetaBadge) {
                 const size = opt.dataset.inputSize || '224';
-                const norm = opt.dataset.normalization === 'standard' ? '[0, 1]' : 'ImageNet';
                 modelInputMetaBadge.style.display = 'inline';
-                modelInputMetaBadge.innerText = `${size}×${size} · ${norm}`;
+                modelInputMetaBadge.innerText = `${size}×${size} · ImageNet`;
             }
 
             modelDesc.innerText = opt.dataset.label || '';
         }
 
         async function reloadOnnxModel(url) {
-            if (!url || url === selectedModelUrl) return;
+            if (!url || url === selectedModelUrl || isInterviewActive) return;
             setModelStatus('loading', 'Cargando modelo...');
             startBtn.disabled = true;
             startBtn.innerText = 'Cargando modelo...';
             modelSelect.disabled = true;
-            if (benchmarkBtn) benchmarkBtn.disabled = true;
-            if (benchmarkOutput) benchmarkOutput.style.display = 'none';
+            if (isDevMode) {
+                if (benchmarkBtn) benchmarkBtn.disabled = true;
+                if (benchmarkOutput) benchmarkOutput.style.display = 'none';
+                if (telemetryBtn) telemetryBtn.disabled = true;
+            }
 
             try {
                 onnxSession = await ort.InferenceSession.create(url, { executionProviders: ['wasm'] });
                 selectedModelUrl = url;
 
-                // Sincronizar configuración activa de preprocesamiento
+                // Sincronizar metadatos del modelo seleccionado
                 const found = availableModels.find(m => m.url === url);
                 if (found) {
                     currentModelConfig = {
@@ -427,29 +436,25 @@
                         filename: found.filename,
                         input_name: found.input_name || onnxSession.inputNames[0] || 'input',
                         input_size: parseInt(found.input_size, 10) || 224,
-                        normalization: found.normalization || 'imagenet',
                         output_name: found.output_name || onnxSession.outputNames[0] || 'output'
                     };
                 }
 
-                // Ajustar dinámicamente el lienzo de recorte (224x224 para M1/M3/M4, 256x256 para M2)
-                const targetSize = currentModelConfig.input_size || 224;
-                cropCanvas.width = targetSize;
-                cropCanvas.height = targetSize;
-
                 updateModelMeta();
-                setModelStatus('ok', `Modelo listo ✓ (${targetSize}×${targetSize})`);
+                setModelStatus('ok', `Modelo listo ✓ (${currentModelConfig.id})`);
                 startBtn.innerText = 'Iniciar Entrevista';
                 startBtn.disabled = false;
                 startBtn.onclick = startInterview;
-                if (benchmarkBtn) benchmarkBtn.disabled = false;
-                if (telemetryBtn) telemetryBtn.disabled = false;
+                if (isDevMode) {
+                    if (benchmarkBtn) benchmarkBtn.disabled = false;
+                    if (telemetryBtn) telemetryBtn.disabled = false;
+                }
             } catch (err) {
                 console.error('Error cargando ONNX:', err);
                 setModelStatus('error', 'Error al cargar: ' + err.message);
                 startBtn.innerText = 'Error al cargar modelo';
             } finally {
-                modelSelect.disabled = false;
+                modelSelect.disabled = isInterviewActive;
             }
         }
 
@@ -724,6 +729,7 @@
         function startInterview() {
             timeRemaining = parseInt(document.getElementById('duration-select').value);
             isInterviewActive = true;
+            modelSelect.disabled = true;
             biometricLog = { emotions: [], attention: [] };
             fullTranscript = "";
             
@@ -852,18 +858,13 @@
                     }
                     gazeLbl.innerText = currentAttention;
 
-                    // FER Model con Preprocesamiento Dinámico por Arquitectura (M1, M2, M3, M4)
+                    // FER Model (M1 y M4 comparten 224×224, grises ITU-R BT.601 + ImageNet)
                     const w = hiddenCanvas.width; const h = hiddenCanvas.height;
                     const xMin = l[234].x * w; const xMax = l[454].x * w;
                     const yMin = l[10].y * h; const yMax = l[152].y * h;
                     const cx = (xMin + xMax) / 2; const cy = (yMin + yMax) / 2;
-                    const size = Math.max(xMax - xMin, yMax - yMin) * 1.0; 
-                    
-                    const targetSize = currentModelConfig.input_size || 224;
-                    if (cropCanvas.width !== targetSize) {
-                        cropCanvas.width = targetSize;
-                        cropCanvas.height = targetSize;
-                    }
+                    const size = Math.max(xMax - xMin, yMax - yMin) * 1.0;
+                    const targetSize = 224;
 
                     hiddenCtx.drawImage(video, 0, 0, w, h);
                     cropCtx.fillStyle = "black"; cropCtx.fillRect(0, 0, targetSize, targetSize);
@@ -872,24 +873,12 @@
                     const imgData = cropCtx.getImageData(0, 0, targetSize, targetSize).data;
                     const numPixels = targetSize * targetSize;
                     const float32Data = new Float32Array(3 * numPixels);
-                    
-                    if (currentModelConfig.normalization === 'standard') {
-                        // Normalización para M2 (MobileViT): escala [0, 1] sin mean/std ImageNet
-                        for (let i = 0; i < numPixels; i++) {
-                            const gray = (0.299 * imgData[i*4] + 0.587 * imgData[i*4+1] + 0.114 * imgData[i*4+2]) / 255.0; 
-                            float32Data[i] = gray;                   
-                            float32Data[i + numPixels] = gray;         
-                            float32Data[i + 2 * numPixels] = gray;     
-                        }
-                    } else {
-                        // Normalización ImageNet estándar para M1, M3, M4
-                        const mean = [0.485, 0.456, 0.406], std = [0.229, 0.224, 0.225];
-                        for (let i = 0; i < numPixels; i++) {
-                            const gray = (0.299 * imgData[i*4] + 0.587 * imgData[i*4+1] + 0.114 * imgData[i*4+2]) / 255.0; 
-                            float32Data[i] = (gray - mean[0]) / std[0];                   
-                            float32Data[i + numPixels] = (gray - mean[1]) / std[1];         
-                            float32Data[i + 2 * numPixels] = (gray - mean[2]) / std[2];     
-                        }
+                    const mean = [0.485, 0.456, 0.406], std = [0.229, 0.224, 0.225];
+                    for (let i = 0; i < numPixels; i++) {
+                        const gray = (0.299 * imgData[i*4] + 0.587 * imgData[i*4+1] + 0.114 * imgData[i*4+2]) / 255.0;
+                        float32Data[i] = (gray - mean[0]) / std[0];
+                        float32Data[i + numPixels] = (gray - mean[1]) / std[1];
+                        float32Data[i + 2 * numPixels] = (gray - mean[2]) / std[2];
                     }
                     
                     const inputTensorName = currentModelConfig.input_name || onnxSession.inputNames[0] || 'input';
@@ -902,23 +891,26 @@
                     const t1 = performance.now(); tOnnx1 = t1;
                     const latencyMs = t1 - t0;
 
-                    // Telemetría de latencia en vivo (ciclo de 500 ms)
-                    const occupancyPct = ((latencyMs / 500.0) * 100).toFixed(1);
-                    const fpsWasm = (1000.0 / latencyMs).toFixed(1);
-                    if (cameraLatencyLbl) cameraLatencyLbl.innerText = `${latencyMs.toFixed(1)} ms`;
-                    if (wasmLiveLatencyBadge) wasmLiveLatencyBadge.innerText = `${latencyMs.toFixed(1)} ms (${fpsWasm} FPS)`;
-                    if (wasmOccupancyBadge) {
-                        wasmOccupancyBadge.style.display = 'inline';
-                        wasmOccupancyBadge.innerText = `${occupancyPct}% ventana 500ms`;
+                    if (isDevMode) {
+                        const occupancyPct = ((latencyMs / 500.0) * 100).toFixed(1);
+                        const fpsWasm = (1000.0 / latencyMs).toFixed(1);
+                        if (cameraLatencyLbl) cameraLatencyLbl.innerText = `${latencyMs.toFixed(1)} ms`;
+                        if (wasmLiveLatencyBadge) wasmLiveLatencyBadge.innerText = `${latencyMs.toFixed(1)} ms (${fpsWasm} FPS)`;
+                        if (wasmOccupancyBadge) {
+                            wasmOccupancyBadge.style.display = 'inline';
+                            wasmOccupancyBadge.innerText = `${occupancyPct}% ventana 500ms`;
+                        }
                     }
 
                     const logits = out[outputTensorName].data;
                     currentEmotion = emotionDict[logits.indexOf(Math.max(...logits))];
                     emotionLbl.innerText = currentEmotion;
-                    recordTelemetry({
-                        mediapipe_ms: tPre - tCycle, preprocess_ms: tOnnx0 - tPre, onnx_ms: tOnnx1 - tOnnx0,
-                        total_ms: performance.now() - tCycle, interval_ms: interval, emotion: currentEmotion,
-                    });
+                    if (telemetry) {
+                        recordTelemetry({
+                            mediapipe_ms: tPre - tCycle, preprocess_ms: tOnnx0 - tPre, onnx_ms: tOnnx1 - tOnnx0,
+                            total_ms: performance.now() - tCycle, interval_ms: interval, emotion: currentEmotion,
+                        });
+                    }
                     
                     // Solo registrar métricas si la entrevista está corriendo
                     if (isInterviewActive) {

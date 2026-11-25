@@ -24,8 +24,8 @@ os.makedirs(STATIC_DIR, exist_ok=True)
 os.makedirs(STATIC_MODELS_DIR, exist_ok=True)
 
 def sync_static_models():
-    """Garantiza que los cuatro modelos de la tesis (M1-M4) estén disponibles
-    en static/models/ copiándolos desde models/ o models/final/.
+    """Garantiza que los dos modelos desplegados de la tesis (M1 y M4) estén
+    disponibles en static/models/ copiándolos desde models/final/.
     Se usa shutil.copy2 (copia real, nunca enlace simbólico) para que
     StaticFiles de Starlette pueda servirlos sin necesitar follow_symlinks=True."""
     import shutil
@@ -34,17 +34,9 @@ def sync_static_models():
             os.path.join(BASE_DIR, "models", "final", "pure_cnn.onnx"),
             os.path.join(BASE_DIR, "models", "pure_cnn.onnx"),
         ],
-        "mobilevit.onnx": [
-            os.path.join(BASE_DIR, "models", "final", "mobilevit.onnx"),
-            os.path.join(BASE_DIR, "models", "mobilevit.onnx"),
-        ],
         "best_model_trial21_seed42.onnx": [
             os.path.join(BASE_DIR, "models", "final", "best_model_trial21_seed42.onnx"),
             os.path.join(BASE_DIR, "models", "best_model_trial21_seed42.onnx"),
-        ],
-        "best_ft_hibrido_v2.onnx": [
-            os.path.join(BASE_DIR, "models", "best_ft_hibrido_v2.onnx"),
-            os.path.join(BASE_DIR, "models", "final", "best_ft_hibrido_v2.onnx"),
         ],
     }
     for filename, candidates in sources.items():
@@ -79,50 +71,26 @@ async def read_root(request: Request):
 MODELS_CATALOG = {
     "pure_cnn.onnx": {
         "id": "M1",
-        "label": "#1 🏆 M1 Pure CNN · EfficientNet-B0 (Modelo desplegado) | RAF-DB 85.92% | F1 0.7790",
+        "label": "M1 · CNN pura (EfficientNet-B0) — Rostro visible (por defecto)",
         "input_name": "input",
         "input_size": 224,
-        "normalization": "imagenet",
         "output_name": "output",
-        "canonical_cpu_ms": 5.30,
         "order": 1,
-    },
-    "mobilevit.onnx": {
-        "id": "M2",
-        "label": "#2 M2 MobileViT-Small (Transformer ligero) | RAF-DB 84.65% | F1 0.7569",
-        "input_name": "pixel_values",
-        "input_size": 256,
-        "normalization": "standard",  # Rango [0, 1] sin normalización ImageNet
-        "output_name": "logits",
-        "canonical_cpu_ms": 19.21,
-        "order": 2,
     },
     "best_model_trial21_seed42.onnx": {
         "id": "M4",
-        "label": "#3 M4 Híbrido V2 Trial 21 · EfficientNet-B0 + Transformer 1 capa (Optuna v2) | RAF-DB 84.16% | F1 0.7631",
+        "label": "M4 · Híbrido (EfficientNet-B0 + Transformer) — Recomendado ante oclusiones",
         "input_name": "input",
         "input_size": 224,
-        "normalization": "imagenet",
         "output_name": "output",
-        "canonical_cpu_ms": 8.68,
-        "order": 3,
-    },
-    "best_ft_hibrido_v2.onnx": {
-        "id": "M3",
-        "label": "#4 M3 Híbrido V2 · EfficientNet-B0 + Transformer 1 capa (Campeón manual) | RAF-DB 75.78% | F1 0.6734",
-        "input_name": "input",
-        "input_size": 224,
-        "normalization": "imagenet",
-        "output_name": "output",
-        "canonical_cpu_ms": None,
-        "order": 4,
+        "order": 2,
     },
 }
 
 @app.get("/api/models")
 async def list_models():
-    """Lista los 4 modelos ONNX consolidados de la tesis disponibles en static/models/
-    con sus metadatos de preprocesamiento, ranking y dimensiones."""
+    """Lista los dos modelos ONNX desplegados de la tesis (M1 y M4) disponibles
+    en static/models/ con los metadatos utilizados por el cliente."""
     sync_static_models()
     models = []
     
@@ -138,9 +106,7 @@ async def list_models():
                 "size_mb": size_mb,
                 "input_name": meta["input_name"],
                 "input_size": meta["input_size"],
-                "normalization": meta["normalization"],
                 "output_name": meta["output_name"],
-                "canonical_cpu_ms": meta["canonical_cpu_ms"]
             })
             
     return {"models": models}
