@@ -1,37 +1,35 @@
-```mermaid
-graph TD
-    subgraph Actores
-        C[Candidato / Usuario]
-        R[Reclutador Virtual LLM - Gemini]
+flowchart LR
+    C(["Candidato"])
+    G(["Google Gemini<br/>(API externa)"])
+    subgraph S ["Sistema de Entrevistas de Video Asíncronas (AVI)"]
+        direction LR
+        U0(["Configurar la sesión<br/>(modelo M1 o M4, duración)"])
+        U1(["Iniciar y detener la entrevista"])
+        U2(["Capturar video y audio"])
+        U3(["Detectar rostro y atención visual"])
+        U4(["Clasificar emoción facial<br/>(M1 o M4 en ONNX, cada 500 ms)"])
+        U5(["Responder por turnos al<br/>reclutador virtual"])
+        U6(["Transcribir respuesta verbal"])
+        U7(["Generar siguiente pregunta<br/>(/api/chat)"])
+        U8(["Escuchar pregunta<br/>(voz sintetizada)"])
+        U9(["Gestionar temporizador de turno"])
+        U10(["Visualizar reporte final"])
+        U11(["Generar reporte de evaluación<br/>(/api/evaluate)"])
     end
-
-    subgraph Sistema AVI Edge Computing
-        UC1["Iniciar Sesión de Entrevista"]
-        UC2["Capturar Video Local por Cámara Web"]
-        UC3["Detectar Rostro y Puntos Faciales (MediaPipe)"]
-        UC4["Evaluar Atención Visual / Gaze Tracking"]
-        UC5["Preprocesar Frame Facial (224x224 Grises)"]
-        UC6["Inferir Emoción Facial en Local (ONNX Runtime Web)"]
-        UC7["Registrar Respuestas de Voz (Web Speech STT)"]
-        UC8["Generar Preguntas Adaptadas al Estado Emocional"]
-        UC9["Reproducir Voz del Reclutador (Web Speech TTS)"]
-        UC10["Finalizar Entrevista y Generar Informe Biométrico"]
-    end
-
-    C --> UC1
-    C --> UC2
-    UC2 --> UC3
-    UC3 --> UC4
-    UC3 --> UC5
-    UC5 --> UC6
-    C --> UC7
-    UC7 --> UC8
-    UC6 -.->|Contexto Emocional| UC8
-    UC4 -.->|Contexto Atención| UC8
-    UC8 --> R
-    R --> UC9
-    UC9 --> C
-    C --> UC10
-    UC6 -.->|Historial Emociones| UC10
-    UC4 -.->|Historial Atención| UC10
-```
+    C --- U0
+    C --- U1
+    C --- U5
+    C --- U10
+    U4 -. usa el modelo elegido .-> U0
+    U1 -. include .-> U2
+    U2 -. include .-> U3
+    U3 -. include .-> U4
+    U5 -. include .-> U6
+    U5 -. include .-> U7
+    U5 -. include .-> U9
+    U7 -. include .-> U8
+    U7 -. contexto emocional .-> U4
+    U10 -. include .-> U11
+    U11 -. include .-> U4
+    U7 --- G
+    U11 --- G
