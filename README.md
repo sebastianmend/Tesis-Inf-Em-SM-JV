@@ -19,7 +19,7 @@ Fuentes: `results/notebook_4m/tabla_maestra.csv` y `results/final/wasm_benchmark
 
 ## Estructura
 
-- `app.py`, `templates/index.html`, `static/`: prototipo web. FastAPI sirve la página y los endpoints `/api/chat` y `/api/evaluate` (Google Gemini). La inferencia facial corre en el navegador con MediaPipe Face Landmarker y ONNX Runtime Web (WebAssembly); el video no sale del dispositivo.
+- `app.py`, `templates/index.html`, `static/`: prototipo web. La aplicación solo ofrece M1 (por defecto) y M4 (recomendado cuando hay oclusiones). FastAPI sirve la página, los dos modelos ONNX, `/api/models` y los endpoints `/api/chat` y `/api/evaluate` (Google Gemini). La inferencia facial corre en el navegador con MediaPipe Face Landmarker y ONNX Runtime Web (WebAssembly); el video no sale del dispositivo.
 - `models/`: pesos y modelos ONNX (`models/final/` contiene M1, M2 y M4; `models/best_ft_hibrido_v2.onnx` es M3).
 - `notebooks/`: cuadernos de exploración, entrenamiento y el consolidado de los cuatro modelos.
 - `scripts/`: entrenamiento, búsqueda con Optuna, validación cruzada, evaluación, pruebas estadísticas, oclusión y mediciones de latencia y memoria.
@@ -35,7 +35,7 @@ export GEMINI_API_KEY=...   # opcional; sin la clave, el backend responde en mod
 uvicorn app:app --reload
 ```
 
-Luego abrir `http://localhost:8000` en Chrome y permitir el acceso a la cámara y al micrófono.
+Luego abrir `http://localhost:8000` en Chrome y permitir el acceso a la cámara y al micrófono. Con `http://localhost:8000/?dev=1` se muestran las herramientas de medición de latencia y la duración de prueba de 1 minuto.
 
 ## Reproducir mediciones
 

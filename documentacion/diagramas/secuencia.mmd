@@ -1,46 +1,48 @@
-```mermaid
 sequenceDiagram
-    autonumber
-    actor C as Candidato
-    participant Cam as Cámara Web (Navegador)
-    participant MP as MediaPipe FaceLandmarker
-    participant Pre as Preprocesamiento JS (Canvas)
-    participant ORT as ONNX Runtime Web (WASM)
-    participant UI as Interfaz Web (DOM)
-    participant STT as Web Speech API (STT)
-    participant API as Backend FastAPI (/api/chat)
-    participant LLM as Gemini 3.5 Flash
-    participant TTS as Web Speech API (TTS)
-
-    Note over C, UI: Fase 1: Inicialización y Bucle Biométrico Edge (cada 500 ms)
-    C->>UI: Clic en "Iniciar Entrevista"
-    UI->>Cam: navigator.mediaDevices.getUserMedia()
-    Cam-->>UI: Stream de Video Activo
-    
-    loop Bucle de Inferencia Periódica (500 ms)
-        UI->>MP: detectForVideo(video, timestamp)
-        MP-->>UI: 478 Landmarks Faciales
-        UI->>UI: Calcular Gaze Tracking (ratio ojos y yaw)
-        UI->>Pre: drawImage() y recorte centrado (224x224)
-        Pre->>Pre: Conversión Gris Entera + Normalización ImageNet
-        Pre->>ORT: session.run([1, 3, 224, 224])
-        ORT-->>UI: Logits (7 clases) -> argmax -> Emoción Predicha
-        UI->>UI: Actualizar UI (Emoción y Atención) y acumular en biometricLog
+    participant C as Candidato
+    participant N as Navegador (JS/ONNX)
+    participant V as Voz del navegador (STT/TTS)
+    participant F as FastAPI (Backend)
+    participant G as Google Gemini
+    C->>N: Abre la aplicación
+    N->>C: Solicita permiso de cámara
+    N->>F: GET /api/models
+    F-->>N: M1 y M4 (M1 por defecto)
+    N->>F: Descarga M1 (.onnx)
+    C->>N: Elige duración y, si hay oclusiones, M4
+    opt Si elige M4
+        N->>F: Descarga M4 (.onnx)
     end
-
-    Note over C, TTS: Fase 2: Interacción Conversacional
-    C->>UI: Clic en "Responder"
-    UI->>STT: recognition.start()
-    C->>STT: Habla ("Mi experiencia es en...")
-    C->>UI: Clic en "Terminar respuesta"
-    UI->>STT: recognition.stop()
-    STT-->>UI: Texto transcrito final
-
-    Note over UI, LLM: Frontera de Privacidad: Solo Texto y Metadatos, Cero Video
-    UI->>API: POST /api/chat {message, emotion, attention}
-    API->>LLM: model.generate_content(system_prompt + contexto)
-    LLM-->>API: Respuesta conversacional empática
-    API-->>UI: {"reply": "..."}
-    UI->>TTS: speechSynthesis.speak(reply)
-    TTS-->>C: Audio sintetizado del reclutador virtual
-```
+    C->>N: Clic en "Iniciar Entrevista"
+    N->>V: Saludo inicial del reclutador
+    V-->>C: Lee la pregunta en voz alta (TTS)
+    par Ciclo facial continuo
+        loop Cada 500 ms (2 FPS)
+            N->>N: MediaPipe: detecta rostro y atención
+            N->>N: ONNX Runtime: clasifica emoción
+            N->>N: Registra emoción y atención
+        end
+    and Diálogo por turnos
+        loop Cada turno del candidato
+            C->>N: Clic en "Responder" y habla
+            N->>V: Audio del micrófono
+            V-->>N: Transcripción (STT)
+            C->>N: Clic en "Terminar respuesta"
+            N->>F: POST /api/chat {texto, emoción, atención}
+            F->>G: Prompt de reclutador adaptativo
+            G-->>F: Siguiente pregunta (texto)
+            F-->>N: HTTP 200 OK (pregunta)
+            N->>V: Pregunta del reclutador
+            V-->>C: Lee la pregunta en voz alta (TTS)
+        end
+    end
+    alt Clic en "Terminar"
+        C->>N: Termina la entrevista
+    else Se agota el tiempo de respuesta
+        N->>N: Termina la entrevista
+    end
+    N->>F: POST /api/evaluate {transcripción, resumen agregado}
+    F->>G: Prompt de evaluación
+    G-->>F: Reporte de evaluación (HTML)
+    F-->>N: HTTP 200 OK (reporte)
+    N->>C: Inserta el reporte final en pantalla

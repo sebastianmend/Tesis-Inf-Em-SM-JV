@@ -1,56 +1,40 @@
-```mermaid
-graph TB
-    subgraph CLIENTE_EDGE ["DISPOSITIVO DEL USUARIO (EDGE / NAVEGADOR WEB)"]
-        direction TB
-        CAM["Cámara Web / Micrófono"]
-        DOM["Frontend UI (Jinja2 HTML5 / CSS3 / ES6)"]
-        
-        subgraph PIPELINE_LOCAL ["Pipeline Biométrico Local (Estrictamente Privado)"]
-            MP["MediaPipe FaceLandmarker WASM/WebGL"]
-            CANVAS["Canvas 2D: Crop 224x224 & Normalización"]
-            ORT["ONNX Runtime Web (WASM Provider)"]
-            MODEL["best_ft_hibrido_v2.onnx (60.6 MB)"]
-            BIO_LOG["Memoria de Sesión: biometricLog"]
-        end
-
-        subgraph SPEECH_LOCAL ["Audio Local (Nativo Web API)"]
-            STT["SpeechRecognition API (Voz a Texto)"]
-            TTS["SpeechSynthesis API (Texto a Voz)"]
-        end
-
-        CAM --> DOM
-        DOM --> MP
-        MP --> CANVAS
-        CANVAS --> ORT
-        MODEL -.-> ORT
-        ORT --> BIO_LOG
-        DOM --> STT
-        TTS --> DOM
-    end
-
-    subgraph FRONTERA_PRIVACIDAD ["FRONTERA DE PRIVACIDAD CRÍTICA"]
+flowchart TB
+    subgraph CL ["CAPA CLIENTE: Navegador Web (Edge Computing)"]
         direction LR
-        RESTRICTION["PROHIBIDO: Imágenes, Video y Audio crudo NUNCA salen del navegador.<br/>PERMITIDO: Únicamente cadenas de texto, etiquetas discretas y métricas agregadas."]
+        CAM["Cámara web<br/>HTML5"] -->|video| MP["MediaPipe Face Landmarker<br/>(delegado GPU / WebGL)"]
+        MP -->|rostro 224x224, grises| ORT["ONNX Runtime Web (WASM)<br/>M1: CNN EfficientNet-B0 (por defecto)<br/>o M4: híbrido CNN + Transformer"]
+        ORT -->|emoción cada 500 ms| ACC["Acumulador biométrico local<br/>(emociones + atención + transcripción)"]
+        MP -->|atención visual| ACC
+        MIC["Micrófono"] -->|audio| STT["Web Speech API<br/>SpeechRecognition"]
+        STT -->|texto| ACC
+        TTS["Web Speech API<br/>SpeechSynthesis"] -->|voz del reclutador| SPK["Altavoz"]
     end
-
-    subgraph SERVIDOR_BACKEND ["SERVIDOR BACKEND (FASTAPI / LOCALHOST / CLOUD)"]
-        API["FastAPI App (app.py)"]
-        CHAT_EP["/api/chat (Proxy Seguro API Key)"]
-        EVAL_EP["/api/evaluate (Reporte Final)"]
-        API --- CHAT_EP
-        API --- EVAL_EP
+    subgraph SV ["CAPA SERVIDOR: Backend Proxy"]
+        direction LR
+        MOD["FastAPI<br/>GET /api/models<br/>+ modelos ONNX estáticos"]
+        CHAT["FastAPI<br/>POST /api/chat<br/>(cada turno)"]
+        EVAL["FastAPI<br/>POST /api/evaluate<br/>(al finalizar)"]
+        SDK["Orquestador<br/>Gemini SDK"]
+        CHAT --> SDK
+        EVAL --> SDK
     end
-
-    subgraph SERVICIO_LLM ["SERVICIO EXTERNO LLM"]
-        GEMINI["Google Gemini 3.5 Flash API"]
+    subgraph NB ["CAPA NUBE: Servicios Externos"]
+        direction LR
+        GEM["Google Gemini<br/>3.5 Flash"]
+        ASR["Servicio de reconocimiento<br/>de voz del navegador"]
     end
-
-    DOM -->|POST: Mensaje Texto, Emoción Discreta, Gaze| CHAT_EP
-    DOM -->|POST: Transcripción Completa, Resumen % Emociones| EVAL_EP
-    CHAT_EP -->|Prompt de Reclutador Adaptativo| GEMINI
-    EVAL_EP -->|Prompt de Evaluación Psicolaboral| GEMINI
-    GEMINI -->|Respuesta Texto| CHAT_EP
-    GEMINI -->|Reporte HTML| EVAL_EP
-    CHAT_EP -->|JSON Respuesta| DOM
-    EVAL_EP -->|JSON Reporte| DOM
-```
+    MOD -->|"modelo elegido (.onnx), una vez al cargar"| ORT
+    ACC -->|"JSON: texto del turno, emoción, atención"| CHAT
+    CHAT -->|siguiente pregunta| TTS
+    ACC -->|"JSON: transcripción + resumen agregado"| EVAL
+    EVAL -->|reporte HTML| ACC
+    SDK <-->|TLS| GEM
+    STT <-.->|audio / texto| ASR
+    classDef cli fill:#eaf1fb,stroke:#555,stroke-width:2px,color:#000
+    classDef srv fill:#fff4d6,stroke:#555,stroke-width:2px,color:#000
+    classDef nub fill:#ececec,stroke:#555,stroke-width:2px,color:#000
+    classDef box fill:#ffffff,stroke:#333,stroke-width:1.5px,color:#000
+    class CL cli
+    class SV srv
+    class NB nub
+    class CAM,MP,ORT,ACC,MIC,STT,TTS,SPK,MOD,CHAT,EVAL,SDK,GEM,ASR box
