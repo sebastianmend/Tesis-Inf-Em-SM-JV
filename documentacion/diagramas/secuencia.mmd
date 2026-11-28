@@ -28,9 +28,10 @@ sequenceDiagram
             N->>V: Audio del micrófono
             V-->>N: Transcripción (STT)
             C->>N: Clic en "Terminar respuesta"
-            N->>F: POST /api/chat {texto, emoción, atención}
-            F->>G: Prompt de reclutador adaptativo
+            N->>F: POST /api/chat {texto, sesión, turno}
+            F->>G: Prompt de reclutador (solo texto, a ciegas)
             G-->>F: Siguiente pregunta (texto)
+            F->>F: Registra la decisión en la traza
             F-->>N: HTTP 200 OK (pregunta)
             N->>V: Pregunta del reclutador
             V-->>C: Lee la pregunta en voz alta (TTS)

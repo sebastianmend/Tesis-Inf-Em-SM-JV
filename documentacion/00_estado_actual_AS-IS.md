@@ -56,7 +56,7 @@ El sistema opera bajo un esquema estricto de **Edge Computing con Preservación 
 
 | Endpoint HTTP | Método | Carga Útil Enviada (Payload) | Respuesta Recibida | Frecuencia de Ejecución |
 |---|---|---|---|---|
-| `/api/chat` | `POST` | `{"message": str, "emotion": str, "attention": str}` ([templates/index.html:L286-L290](file:///c:/Users/Usuario/Documents/Universidad/Tesis/Code/Tesis-Inf-Em-SM-JV/templates/index.html#L286-L290)) | `{"reply": str}` | Por cada intervención hablada completada por el candidato. |
+| `/api/chat` | `POST` | `{"message": str, "session_id": str, "turn": int}` (la emoción y la atención no se envían; preguntas a ciegas) ([templates/index.html:L286-L290](file:///c:/Users/Usuario/Documents/Universidad/Tesis/Code/Tesis-Inf-Em-SM-JV/templates/index.html#L286-L290)) | `{"reply": str}` | Por cada intervención hablada completada por el candidato. |
 | `/api/evaluate` | `POST` | `{"transcript": str, "stats": str}` ([templates/index.html:L380-L384](file:///c:/Users/Usuario/Documents/Universidad/Tesis/Code/Tesis-Inf-Em-SM-JV/templates/index.html#L380-L384)) | `{"report": str}` (HTML) | Una sola vez al finalizar la entrevista laboral. |
 
 ### 2.5 Persistencia y Estado en Backend
