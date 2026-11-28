@@ -610,6 +610,7 @@
         let timerInterval = null;
         let biometricLog = { emotions: [], attention: [] };
         let fullTranscript = "";
+        let sessionId = "", turnIndex = 0;
 
         // --- View Controller ---
         function switchScreen(screenName) {
@@ -690,7 +691,8 @@
                 const response = await fetch('/api/chat', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ message: text, emotion: currentEmotion, attention: currentAttention })
+                    // Preguntas a ciegas: solo viaja el texto; la emoción y la atención se usan únicamente en el reporte final
+                    body: JSON.stringify({ message: text, session_id: sessionId, turn: ++turnIndex })
                 });
                 const data = await response.json();
                 fullTranscript += `\nReclutador: ${data.reply}`;
@@ -732,6 +734,8 @@
             modelSelect.disabled = true;
             biometricLog = { emotions: [], attention: [] };
             fullTranscript = "";
+            sessionId = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()));
+            turnIndex = 0;
             
             // Switch UI Controls
             preControls.style.display = 'none';
@@ -785,7 +789,7 @@
                 const response = await fetch('/api/evaluate', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ transcript: fullTranscript, stats: statsSummary })
+                    body: JSON.stringify({ transcript: fullTranscript, stats: statsSummary, session_id: sessionId })
                 });
                 const data = await response.json();
                 reportContent.innerHTML = data.report;

@@ -11,6 +11,7 @@ from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 import google.generativeai as genai
+import agent_trace
 
 app = FastAPI()
 
@@ -59,10 +60,33 @@ app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 templates = Jinja2Templates(directory="templates")
 
+GEMINI_MODEL = "gemini-3.5-flash"
+
+
 class ChatRequest(BaseModel):
+    """Entrada de /api/chat. Las preguntas se generan a ciegas: el esquema no
+    tiene campos de emoción ni de atención, y Pydantic descarta cualquier campo
+    adicional que envíe el cliente, de modo que el dato afectivo no puede
+    llegar al prompt del reclutador."""
     message: str
-    emotion: str
-    attention: str
+    session_id: str = "sin-sesion"
+    turn: int = 0
+
+
+# Campos del cuerpo JSON que entran al prompt de /api/chat (auditoría).
+CHAT_PROMPT_FIELDS = ["message"]
+
+
+def build_chat_prompt(message: str) -> str:
+    """Prompt del reclutador. Depende solo del texto que dijo el candidato."""
+    return f"""Eres un reclutador de Recursos Humanos conduciendo una entrevista por videollamada.
+        El candidato acaba de decirte: '{message}'.
+        Responde a lo que dijo y formula la siguiente pregunta.
+        REGLAS CRÍTICAS:
+        1. Tu respuesta será leída en voz alta por un sintetizador de voz (Text-to-Speech).
+        2. NO uses formato markdown (ni asteriscos, ni negritas, ni viñetas).
+        3. Sé conversacional, natural y muy breve (máximo 2 oraciones).
+        4. Basa la pregunta únicamente en el contenido de la respuesta; no supongas el estado de ánimo del candidato."""
 
 @app.get("/", response_class=HTMLResponse)
 async def read_root(request: Request):
@@ -112,50 +136,47 @@ async def list_models():
     return {"models": models}
 
 @app.post("/api/chat")
-async def chat_endpoint(data: ChatRequest):
+async def chat_endpoint(request: Request, data: ChatRequest):
+    received = sorted((await request.json()).keys())
+    prompt = build_chat_prompt(data.message)
+    trace = dict(endpoint="/api/chat", session_id=data.session_id, turn=data.turn,
+                 received_fields=received, prompt_fields=CHAT_PROMPT_FIELDS, prompt=prompt)
+    # El backend actúa como proxy para que la API KEY no se filtre al frontend
+    api_key = os.environ.get("GEMINI_API_KEY")
+    if not api_key:
+        reply = "[Modo Simulación, sin API Key] Gracias por tu respuesta. Háblame sobre tus fortalezas."
+        agent_trace.record(**trace, mode="simulacion", model=None, reply=reply, latency_ms=0.0, error=None)
+        return {"reply": reply}
     try:
-        # El backend actúa como proxy para que tu API KEY no se filtre al frontend
-        api_key = os.environ.get("GEMINI_API_KEY")
-        
-        if not api_key:
-            # Mock de respuesta si no hay API KEY configurada en el entorno
-            return {
-                "reply": f"[Modo Simulación, sin API Key] He detectado que estás {data.emotion} y tu atención es: {data.attention}. Háblame sobre tus fortalezas."
-            }
-            
         genai.configure(api_key=api_key)
-        model = genai.GenerativeModel('gemini-3.5-flash')
-        
-        # Inyección del contexto biométrico en el prompt del LLM
-        system_prompt = f"""Eres un reclutador de Recursos Humanos conduciendo una entrevista por videollamada. 
-        El candidato experimenta la emoción: {data.emotion} y su nivel de atención visual es: {data.attention}. 
-        El candidato acaba de decirte: '{data.message}'. 
-        Responde a lo que dijo y formula la siguiente pregunta. 
-        REGLAS CRÍTICAS:
-        1. Tu respuesta será leída en voz alta por un sintetizador de voz (Text-to-Speech).
-        2. NO uses formato markdown (ni asteriscos, ni negritas, ni viñetas).
-        3. Sé conversacional, natural y muy breve (máximo 2 oraciones).
-        4. Adapta el tono de tu respuesta a la emoción que siente el candidato para mostrar empatía."""
-        
-        response = model.generate_content(system_prompt)
+        model = genai.GenerativeModel(GEMINI_MODEL)
+        with agent_trace.Timer() as t:
+            response = model.generate_content(prompt)
+        agent_trace.record(**trace, mode="gemini", model=GEMINI_MODEL, reply=response.text,
+                           latency_ms=t.ms, error=None)
         return {"reply": response.text}
-        
     except Exception as e:
+        agent_trace.record(**trace, mode="gemini", model=GEMINI_MODEL, reply=None, latency_ms=None, error=str(e))
         return {"reply": f"Error de comunicación con el LLM: {str(e)}"}
 
 class EvaluateRequest(BaseModel):
     transcript: str
     stats: str
+    session_id: str = "sin-sesion"
 
 @app.post("/api/evaluate")
 async def evaluate_endpoint(data: EvaluateRequest):
     try:
         api_key = os.environ.get("GEMINI_API_KEY")
         if not api_key:
-            return {"report": "<h2>Modo Simulación</h2><p>No se configuró API Key. Aquí iría el reporte final.</p>"}
-            
+            report = "<h2>Modo Simulación</h2><p>No se configuró API Key. Aquí iría el reporte final.</p>"
+            agent_trace.record(endpoint="/api/evaluate", session_id=data.session_id,
+                               prompt_fields=["transcript", "stats"], mode="simulacion",
+                               model=None, reply=report, latency_ms=0.0, error=None)
+            return {"report": report}
+
         genai.configure(api_key=api_key)
-        model = genai.GenerativeModel('gemini-3.5-flash')
+        model = genai.GenerativeModel(GEMINI_MODEL)
         
         eval_prompt = f"""Eres un psicólogo experto en selección de personal. Acabas de finalizar una entrevista.
         
@@ -168,7 +189,11 @@ async def evaluate_endpoint(data: EvaluateRequest):
         Por favor, redacta un "Reporte Final del Candidato" detallado. Analiza si sus emociones coinciden con sus respuestas y si su nivel de atención (Gaze Tracking) demuestra seguridad.
         Tu respuesta debe estar formateada en HTML (usa <h3>, <p>, <ul>) para que pueda ser renderizada directamente en la web. No uses Markdown, SOLO etiquetas HTML limpias."""
         
-        response = model.generate_content(eval_prompt)
+        with agent_trace.Timer() as t:
+            response = model.generate_content(eval_prompt)
+        agent_trace.record(endpoint="/api/evaluate", session_id=data.session_id,
+                           prompt_fields=["transcript", "stats"], prompt=eval_prompt, mode="gemini",
+                           model=GEMINI_MODEL, reply=response.text, latency_ms=t.ms, error=None)
         # Limpiar backticks si el LLM los envía por costumbre
         clean_html = response.text.replace("```html", "").replace("```", "")
         

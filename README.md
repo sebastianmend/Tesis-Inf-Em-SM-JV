@@ -37,6 +37,10 @@ uvicorn app:app --reload
 
 Luego abrir `http://localhost:8000` en Chrome y permitir el acceso a la cámara y al micrófono. Con `http://localhost:8000/?dev=1` se muestran las herramientas de medición de latencia y la duración de prueba de 1 minuto.
 
+## Trazabilidad del agente y preguntas a ciegas
+
+`/api/chat` solo recibe el texto de la respuesta del candidato: la emoción y la atención se usan únicamente en `/api/evaluate`, para el reporte final. Cada llamada al LLM queda registrada en `logs/agent_trace/AAAA-MM-DD.jsonl` (sesión, turno, campos recibidos, campos que entraron al prompt, huella SHA-256 del prompt, respuesta, modelo y latencia). La prueba `python -m pytest tests/test_preguntas_a_ciegas.py` verifica que una entrevista con perfil triste y otra con perfil feliz producen prompts idénticos; `usabilidad/estado_animo/` describe la prueba con Gemini real y con personas.
+
 ## Reproducir mediciones
 
 ```bash
