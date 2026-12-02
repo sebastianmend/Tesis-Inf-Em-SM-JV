@@ -63,6 +63,39 @@ templates = Jinja2Templates(directory="templates")
 GEMINI_MODEL = "gemini-3.5-flash"
 
 
+def _get_gemini_api_keys() -> list[str]:
+    """Obtiene la lista ordenada de claves Gemini desde GEMINI_API_KEY (separadas por coma)
+    y opcionalmente GEMINI_API_KEY_2, eliminando espacios y duplicados."""
+    raw_values = [
+        os.environ.get("GEMINI_API_KEY", ""),
+        os.environ.get("GEMINI_API_KEY_2", ""),
+    ]
+    keys = []
+    for raw in raw_values:
+        for part in raw.split(","):
+            key = part.strip()
+            if key and key not in keys:
+                keys.append(key)
+    return keys
+
+
+def _generate_with_fallback(prompt: str, api_keys: list[str]) -> str:
+    """Ejecuta generate_content intentando las claves en orden; si una falla (p. ej. cuota/tokens),
+    hace fallback automático a la siguiente."""
+    last_exc = None
+    for idx, api_key in enumerate(api_keys):
+        try:
+            genai.configure(api_key=api_key)
+            model = genai.GenerativeModel(GEMINI_MODEL)
+            response = model.generate_content(prompt)
+            return response.text
+        except Exception as exc:
+            last_exc = exc
+            if idx + 1 < len(api_keys):
+                print(f"[Gemini] Clave #{idx + 1} falló ({exc}); intentando respaldo #{idx + 2}...")
+    raise last_exc
+
+
 class ChatRequest(BaseModel):
     """Entrada de /api/chat. Las preguntas se generan a ciegas: el esquema no
     tiene campos de emoción ni de atención, y Pydantic descarta cualquier campo
@@ -142,19 +175,17 @@ async def chat_endpoint(request: Request, data: ChatRequest):
     trace = dict(endpoint="/api/chat", session_id=data.session_id, turn=data.turn,
                  received_fields=received, prompt_fields=CHAT_PROMPT_FIELDS, prompt=prompt)
     # El backend actúa como proxy para que la API KEY no se filtre al frontend
-    api_key = os.environ.get("GEMINI_API_KEY")
-    if not api_key:
+    api_keys = _get_gemini_api_keys()
+    if not api_keys:
         reply = "[Modo Simulación, sin API Key] Gracias por tu respuesta. Háblame sobre tus fortalezas."
         agent_trace.record(**trace, mode="simulacion", model=None, reply=reply, latency_ms=0.0, error=None)
         return {"reply": reply}
     try:
-        genai.configure(api_key=api_key)
-        model = genai.GenerativeModel(GEMINI_MODEL)
         with agent_trace.Timer() as t:
-            response = model.generate_content(prompt)
-        agent_trace.record(**trace, mode="gemini", model=GEMINI_MODEL, reply=response.text,
+            reply_text = _generate_with_fallback(prompt, api_keys)
+        agent_trace.record(**trace, mode="gemini", model=GEMINI_MODEL, reply=reply_text,
                            latency_ms=t.ms, error=None)
-        return {"reply": response.text}
+        return {"reply": reply_text}
     except Exception as e:
         agent_trace.record(**trace, mode="gemini", model=GEMINI_MODEL, reply=None, latency_ms=None, error=str(e))
         return {"reply": f"Error de comunicación con el LLM: {str(e)}"}
@@ -167,17 +198,14 @@ class EvaluateRequest(BaseModel):
 @app.post("/api/evaluate")
 async def evaluate_endpoint(data: EvaluateRequest):
     try:
-        api_key = os.environ.get("GEMINI_API_KEY")
-        if not api_key:
+        api_keys = _get_gemini_api_keys()
+        if not api_keys:
             report = "<h2>Modo Simulación</h2><p>No se configuró API Key. Aquí iría el reporte final.</p>"
             agent_trace.record(endpoint="/api/evaluate", session_id=data.session_id,
                                prompt_fields=["transcript", "stats"], mode="simulacion",
                                model=None, reply=report, latency_ms=0.0, error=None)
             return {"report": report}
 
-        genai.configure(api_key=api_key)
-        model = genai.GenerativeModel(GEMINI_MODEL)
-        
         eval_prompt = f"""Eres un psicólogo experto en selección de personal. Acabas de finalizar una entrevista.
         
         Métricas Biométricas del Candidato:
@@ -190,12 +218,12 @@ async def evaluate_endpoint(data: EvaluateRequest):
         Tu respuesta debe estar formateada en HTML (usa <h3>, <p>, <ul>) para que pueda ser renderizada directamente en la web. No uses Markdown, SOLO etiquetas HTML limpias."""
         
         with agent_trace.Timer() as t:
-            response = model.generate_content(eval_prompt)
+            report_text = _generate_with_fallback(eval_prompt, api_keys)
         agent_trace.record(endpoint="/api/evaluate", session_id=data.session_id,
                            prompt_fields=["transcript", "stats"], prompt=eval_prompt, mode="gemini",
-                           model=GEMINI_MODEL, reply=response.text, latency_ms=t.ms, error=None)
+                           model=GEMINI_MODEL, reply=report_text, latency_ms=t.ms, error=None)
         # Limpiar backticks si el LLM los envía por costumbre
-        clean_html = response.text.replace("```html", "").replace("```", "")
+        clean_html = report_text.replace("```html", "").replace("```", "")
         
         return {"report": clean_html}
         
