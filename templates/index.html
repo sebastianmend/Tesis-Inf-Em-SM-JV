@@ -3,278 +3,610 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Entrevista AVI - Edge Computing</title>
-    
+    <meta name="color-scheme" content="dark">
+    <title>Entrevista AVI · Reconocimiento facial en el navegador</title>
+
+    <!-- Tipografía (si no hay red, se usa la fuente del sistema) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
     <!-- ONNX Runtime Web (Version Fija Estable) -->
     <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.14.0/dist/ort.min.js"></script>
-    
+
     <style>
+        /* ───────────── Tokens de diseño ───────────── */
+        :root {
+            --bg: #0a0f1c;
+            --surface: #111827;
+            --surface-2: #162033;
+            --surface-3: #1c2840;
+            --border: rgba(148, 163, 184, 0.14);
+            --border-strong: rgba(148, 163, 184, 0.26);
+            --text: #e7ecf5;
+            --text-2: #aab4c6;
+            --muted: #7d889d;
+            --accent: #7c83ff;
+            --accent-strong: #6366f1;
+            --accent-soft: rgba(124, 131, 255, 0.14);
+            --success: #34d399;
+            --success-soft: rgba(52, 211, 153, 0.14);
+            --warning: #fbbf24;
+            --warning-soft: rgba(251, 191, 36, 0.14);
+            --danger: #f87171;
+            --danger-strong: #ef4444;
+            --danger-soft: rgba(248, 113, 113, 0.14);
+            --radius-lg: 20px;
+            --radius: 14px;
+            --radius-sm: 10px;
+            --shadow: 0 1px 0 rgba(255,255,255,0.04) inset, 0 20px 40px -24px rgba(0,0,0,0.7);
+            --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; }
         body {
-            background-color: #0f172a; color: #f8fafc;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            display: flex; flex-direction: column; align-items: center;
-            margin: 0; min-height: 100vh; padding: 20px; box-sizing: border-box;
+            margin: 0; min-height: 100vh;
+            font-family: var(--font); font-size: 15px; line-height: 1.5;
+            color: var(--text);
+            background:
+                radial-gradient(1200px 500px at 15% -10%, rgba(99, 102, 241, 0.16), transparent 60%),
+                radial-gradient(900px 420px at 100% 0%, rgba(34, 211, 238, 0.07), transparent 60%),
+                var(--bg);
+            background-attachment: fixed;
+            -webkit-font-smoothing: antialiased;
         }
-        .header { text-align: center; margin-bottom: 20px; }
-        .header h2 { margin: 0; color: #38bdf8; }
-        .header p { color: #94a3b8; font-size: 0.9rem; margin-top: 5px; }
-        
-        /* Contenedores de Vistas */
-        .view-screen {
-            display: none; width: 100%; max-width: 1000px;
-            flex-direction: column; align-items: center; gap: 20px;
-        }
-        .view-screen.active { display: flex; }
-
-        /* Setup Screen */
-        .setup-box {
-            background: #1e293b; padding: 40px; border-radius: 16px;
-            text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.6);
-            width: 100%; max-width: 500px;
-        }
-        .setup-box select {
-            padding: 10px; border-radius: 8px; font-size: 1.1rem;
-            margin: 20px 0; width: 100%; background: #334155; color: white; border: none;
-        }
-        .primary-btn {
-            background: #38bdf8; color: #0f172a; border: none;
-            padding: 15px 30px; border-radius: 30px; font-size: 1.2rem;
-            font-weight: bold; cursor: pointer; transition: all 0.3s; width: 100%;
-        }
-        .primary-btn:hover { background: #0ea5e9; }
-        .primary-btn:disabled { background: #475569; cursor: not-allowed; color: #94a3b8; }
-
-        /* Dashboard Screen */
-        .dashboard-grid {
-            display: flex; gap: 30px; width: 100%;
-            justify-content: center; align-items: flex-start; flex-wrap: wrap;
-        }
-        .timer-bar {
-            background: #334155; width: 100%; padding: 15px; border-radius: 12px;
-            display: flex; justify-content: space-between; align-items: center;
-        }
-        .timer-text { font-size: 1.5rem; font-weight: bold; font-family: monospace; color: #fde047; }
-        .danger-btn { background: #ef4444; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; }
-        .danger-btn:hover { background: #dc2626; }
-
-        .camera-container {
-            background: #1e293b; padding: 15px; border-radius: 16px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.6); flex: 1; min-width: 300px; max-width: 600px;
-        }
-        video { width: 100%; border-radius: 12px; transform: scaleX(-1); background: #000; }
-        .metrics-bar { display: flex; justify-content: space-between; margin-top: 15px; gap: 10px; }
-        .metric { background: #334155; padding: 10px; border-radius: 8px; flex: 1; text-align: center; font-weight: bold; }
-        
-        .interviewer-panel {
-            background: #1e293b; padding: 30px; border-radius: 16px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.6); flex: 1; min-width: 300px; max-width: 400px;
-            display: flex; flex-direction: column; align-items: center; text-align: center;
-        }
-        .avatar {
-            width: 120px; height: 120px; background: #0ea5e9; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center; font-size: 3rem; margin-bottom: 20px;
-        }
-        .avatar.speaking { animation: pulse 1.5s infinite; background: #38bdf8; }
-        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7); } 70% { box-shadow: 0 0 0 20px rgba(56, 189, 248, 0); } 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); } }
-        
-        .status-text { font-size: 1.2rem; color: #cbd5e1; margin-bottom: 20px; min-height: 30px; }
-        .mic-btn { background: #10b981; color: white; border: none; padding: 15px 30px; border-radius: 30px; font-size: 1.2rem; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 10px; }
-        .mic-btn.recording { background: #ef4444; animation: rec-pulse 1s infinite alternate; }
-        @keyframes rec-pulse { from { transform: scale(1); } to { transform: scale(1.05); } }
-        .mic-btn:disabled { background: #475569; cursor: not-allowed; }
-
-        /* Report Screen */
-        .report-box {
-            background: #1e293b; padding: 40px; border-radius: 16px;
-            width: 100%; box-shadow: 0 10px 40px rgba(0,0,0,0.6);
-            line-height: 1.6; color: #cbd5e1;
-        }
-        .report-box h3 { color: #38bdf8; margin-top: 0; }
-        .report-box p, .report-box li { font-size: 1.1rem; }
-        
-        canvas { display: none; }
-
-        /* ── Model Selector Panel ── */
-        .model-selector-panel {
-            background: linear-gradient(135deg, #1e293b 0%, #0f2038 100%);
-            border: 1px solid #334155;
-            border-radius: 12px;
-            padding: 16px 20px;
-            margin-bottom: 14px;
-            width: 100%;
-        }
-        .model-selector-panel h4 {
-            margin: 0 0 10px 0;
-            font-size: 0.8rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: #38bdf8;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .model-selector-panel h4 .badge-test {
-            background: #f59e0b;
-            color: #0f172a;
-            font-size: 0.65rem;
-            font-weight: 800;
-            padding: 2px 6px;
-            border-radius: 4px;
-            letter-spacing: 0.05em;
-        }
-        #model-select {
-            width: 100%;
-            padding: 10px 12px;
-            border-radius: 8px;
-            background: #0f172a;
-            color: #f8fafc;
-            border: 1px solid #475569;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: border-color 0.2s;
-            appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-position: right 12px center;
-            padding-right: 36px;
-        }
-        #model-select:focus { outline: none; border-color: #38bdf8; }
-        #model-select:disabled { opacity: 0.5; cursor: not-allowed; }
-        .model-meta {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 8px;
-            font-size: 0.78rem;
-            color: #94a3b8;
-            min-height: 20px;
-        }
-        .model-meta .size-badge {
-            background: #1e3a4f;
-            color: #38bdf8;
-            border-radius: 4px;
-            padding: 2px 7px;
-            font-size: 0.72rem;
-            font-weight: 600;
-        }
-        .model-load-status {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            margin-top: 8px;
-            font-size: 0.78rem;
-            font-weight: 500;
-        }
-        .status-dot {
-            width: 8px; height: 8px;
-            border-radius: 50%;
-            background: #475569;
-            flex-shrink: 0;
-            transition: background 0.3s;
-        }
-        .status-dot.loading { background: #f59e0b; animation: blink 0.8s infinite alternate; }
-        .status-dot.ok { background: #10b981; }
-        .status-dot.error { background: #ef4444; }
-        @keyframes blink { from { opacity: 0.4; } to { opacity: 1; } }
+        button, select { font: inherit; }
+        svg { flex-shrink: 0; }
+        .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
         body:not(.dev-mode) [data-dev-only] { display: none !important; }
+        #hidden-canvas, #crop-canvas { display: none; }
+
+        /* ───────────── Barra superior ───────────── */
+        .topbar {
+            position: sticky; top: 0; z-index: 10;
+            display: flex; align-items: center; justify-content: space-between; gap: 16px;
+            padding: 14px clamp(16px, 4vw, 40px);
+            background: rgba(10, 15, 28, 0.82);
+            border-bottom: 1px solid var(--border);
+        }
+        .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+        .brand-mark {
+            width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center;
+            background: linear-gradient(135deg, var(--accent-strong), #22d3ee);
+            color: #fff; box-shadow: 0 6px 20px -8px rgba(99,102,241,0.8);
+        }
+        .brand-text { min-width: 0; }
+        .brand-title { margin: 0; font-size: 1rem; font-weight: 650; letter-spacing: -0.01em; }
+        .brand-sub { margin: 0; font-size: 0.8rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .topbar-meta { display: flex; align-items: center; gap: 8px; }
+
+        .pill {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 5px 10px; border-radius: 999px;
+            font-size: 0.75rem; font-weight: 550; letter-spacing: 0.01em;
+            border: 1px solid var(--border); background: var(--surface-2); color: var(--text-2);
+            white-space: nowrap;
+        }
+        .pill.success { color: var(--success); background: var(--success-soft); border-color: transparent; }
+        .pill.warning { color: var(--warning); background: var(--warning-soft); border-color: transparent; }
+
+        /* ───────────── Layout ───────────── */
+        .page { width: 100%; max-width: 1280px; margin: 0 auto; padding: clamp(16px, 3vw, 32px) clamp(16px, 4vw, 40px) 48px; }
+        .view-screen { display: none; }
+        .view-screen.active { display: block; animation: fade-in 0.25s ease-out; }
+        @keyframes fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+        .dashboard-grid {
+            display: grid; gap: 24px;
+            grid-template-columns: minmax(0, 1fr) 380px;
+            align-items: start;
+        }
+
+        .card {
+            background: linear-gradient(180deg, var(--surface-2), var(--surface));
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+        }
+        .card-head {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            padding: 16px 20px; border-bottom: 1px solid var(--border);
+        }
+        .card-title { margin: 0; font-size: 0.95rem; font-weight: 600; letter-spacing: -0.005em; display: flex; align-items: center; gap: 8px; }
+        .card-title svg { color: var(--accent); }
+        .card-body { padding: 20px; }
+
+        .eyebrow {
+            display: block; margin: 0 0 8px;
+            font-size: 0.7rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        /* ───────────── Cámara ───────────── */
+        .camera-container { overflow: hidden; }
+        .live-badge .live-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+        .live-badge .live-on { display: none; }
+        body.is-live .live-badge { color: var(--danger); background: var(--danger-soft); border-color: transparent; }
+        body.is-live .live-badge .live-dot { animation: blink 1s infinite alternate; }
+        body.is-live .live-badge .live-on { display: inline; }
+        body.is-live .live-badge .live-off { display: none; }
+
+        .video-wrap {
+            position: relative; margin: 16px; border-radius: var(--radius);
+            overflow: hidden; background: #05070d; aspect-ratio: 16 / 9;
+            border: 1px solid var(--border);
+        }
+        /* Con el video cargado, el contenedor adopta la proporción real de la cámara (sin recortes) */
+        .video-wrap.has-video { aspect-ratio: auto; }
+        video {
+            display: block; width: 100%; height: auto; max-height: 72vh; object-fit: contain;
+            transform: scaleX(-1); background: #05070d;
+        }
+        .video-placeholder {
+            position: absolute; inset: 0; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; gap: 12px;
+            color: var(--muted); font-size: 0.875rem; text-align: center; padding: 24px;
+            background: #05070d; transition: opacity 0.3s;
+        }
+        .video-wrap.has-video .video-placeholder { opacity: 0; pointer-events: none; }
+        .spinner {
+            width: 28px; height: 28px; border-radius: 50%;
+            border: 3px solid rgba(124,131,255,0.2); border-top-color: var(--accent);
+            animation: spin 0.9s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Guía de encuadre */
+        .frame-guide { position: absolute; inset: 12% 22%; pointer-events: none; }
+        .frame-guide i { position: absolute; width: 26px; height: 26px; border: 2px solid rgba(255,255,255,0.55); }
+        .frame-guide i:nth-child(1) { top: 0; left: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 10px; }
+        .frame-guide i:nth-child(2) { top: 0; right: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 10px; }
+        .frame-guide i:nth-child(3) { bottom: 0; left: 0; border-right: 0; border-top: 0; border-bottom-left-radius: 10px; }
+        .frame-guide i:nth-child(4) { bottom: 0; right: 0; border-left: 0; border-top: 0; border-bottom-right-radius: 10px; }
+        body.is-live .frame-guide { opacity: 0.35; }
+
+        .hud { position: absolute; left: 12px; right: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+        .hud-top { top: 12px; justify-content: space-between; }
+        .hud-bottom { bottom: 12px; }
+        .hud-chip {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 12px; border-radius: 12px;
+            background: rgba(8, 11, 20, 0.78); border: 1px solid rgba(255,255,255,0.08);
+            font-size: 0.8rem; color: var(--text-2);
+        }
+        .hud-chip .hud-label { color: var(--muted); font-weight: 500; }
+        .hud-chip strong { color: var(--text); font-weight: 600; }
+        .rec-chip { display: none; color: #fff; font-weight: 600; letter-spacing: 0.04em; font-size: 0.72rem; }
+        .rec-chip .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--danger-strong); animation: blink 1s infinite alternate; }
+        body.is-live .rec-chip { display: inline-flex; }
+
+        .indicator { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+        /* Colores por emoción (data-emotion lo asigna el bucle de inferencia) */
+        #emotion-lbl[data-emotion="Felicidad"] { color: #4ade80; }
+        #emotion-lbl[data-emotion="Neutral"]   { color: #cbd5e1; }
+        #emotion-lbl[data-emotion="Tristeza"]  { color: #60a5fa; }
+        #emotion-lbl[data-emotion="Ira"]       { color: #f87171; }
+        #emotion-lbl[data-emotion="Miedo"]     { color: #c084fc; }
+        #emotion-lbl[data-emotion="Sorpresa"]  { color: #fbbf24; }
+        #emotion-lbl[data-emotion="Asco"]      { color: #a3e635; }
+        #emotion-chip .indicator { background: var(--accent); }
+        #gaze-chip[data-state="ok"] .indicator { background: var(--success); }
+        #gaze-chip[data-state="ok"] strong { color: var(--success); }
+        #gaze-chip[data-state="away"] .indicator { background: var(--danger); }
+        #gaze-chip[data-state="away"] strong { color: var(--danger); }
+
+        .camera-foot {
+            display: flex; align-items: center; gap: 10px;
+            padding: 0 20px 18px; color: var(--muted); font-size: 0.8rem;
+        }
+        .camera-foot svg { color: var(--text-2); }
+
+        /* ───────────── Panel lateral ───────────── */
+        .side { display: flex; flex-direction: column; gap: 16px; }
+
+        .interviewer-panel { padding: 20px; display: flex; align-items: center; gap: 16px; }
+        .avatar {
+            position: relative; width: 56px; height: 56px; flex-shrink: 0; border-radius: 50%;
+            display: grid; place-items: center; color: #fff;
+            background: linear-gradient(135deg, var(--accent-strong), #22d3ee);
+        }
+        .avatar::before, .avatar::after {
+            content: ""; position: absolute; inset: -4px; border-radius: 50%;
+            border: 2px solid var(--accent); opacity: 0; pointer-events: none;
+        }
+        .avatar.speaking::before { animation: ring 1.6s ease-out infinite; }
+        .avatar.speaking::after { animation: ring 1.6s ease-out 0.8s infinite; }
+        @keyframes ring { from { transform: scale(1); opacity: 0.7; } to { transform: scale(1.45); opacity: 0; } }
+        .interviewer-info { min-width: 0; flex: 1; }
+        .interviewer-name { margin: 0; font-weight: 600; font-size: 0.95rem; }
+        .interviewer-role { margin: 0; color: var(--muted); font-size: 0.8rem; }
+        .voice-bars { display: none; align-items: flex-end; gap: 3px; height: 18px; }
+        .voice-bars span { width: 3px; height: 100%; border-radius: 2px; background: var(--accent); transform-origin: bottom; animation: bars 0.9s ease-in-out infinite; }
+        .voice-bars span:nth-child(2) { animation-delay: 0.15s; }
+        .voice-bars span:nth-child(3) { animation-delay: 0.3s; }
+        .voice-bars span:nth-child(4) { animation-delay: 0.45s; }
+        @keyframes bars { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
+        .interviewer-panel:has(.avatar.speaking) .voice-bars { display: flex; }
+
+        /* Formularios */
+        .field { margin-bottom: 18px; }
+        .select {
+            width: 100%; padding: 11px 38px 11px 12px;
+            border-radius: var(--radius-sm); border: 1px solid var(--border-strong);
+            background-color: var(--surface);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23aab4c6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: right 12px center;
+            color: var(--text); font-size: 0.875rem; cursor: pointer;
+            appearance: none; -webkit-appearance: none;
+            text-overflow: ellipsis; transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .select:hover { border-color: rgba(148,163,184,0.4); }
+        .select:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+        .select:disabled { opacity: 0.55; cursor: not-allowed; }
+        .select option { background: var(--surface); color: var(--text); }
+
+        .model-selector-panel {
+            padding: 14px; margin-bottom: 18px;
+            border: 1px solid var(--border); border-radius: var(--radius);
+            background: rgba(5, 8, 16, 0.35);
+        }
+        .model-selector-panel h4 { margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+        .model-selector-panel h4 .eyebrow { margin: 0; }
+        .badge-test {
+            background: var(--warning-soft); color: var(--warning);
+            font-size: 0.65rem; font-weight: 700; padding: 2px 6px; border-radius: 6px; letter-spacing: 0.05em;
+        }
+        .model-meta {
+            display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px;
+            margin-top: 10px; font-size: 0.78rem; color: var(--muted); min-height: 20px;
+        }
+        .size-badge {
+            display: inline-block; background: var(--accent-soft); color: var(--accent);
+            border-radius: 6px; padding: 2px 7px; font-size: 0.72rem; font-weight: 600; white-space: nowrap;
+        }
+        .size-badge.neutral { background: var(--surface-3); color: var(--text-2); }
+        .size-badge.teal { background: rgba(20,184,166,0.15); color: #5eead4; }
+        #model-desc { flex: 1 1 160px; min-width: 0; }
+        .model-load-status { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 0.8rem; font-weight: 500; color: var(--muted); }
+        .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex-shrink: 0; transition: background 0.3s; }
+        .status-dot.loading { background: var(--warning); animation: blink 0.8s infinite alternate; }
+        .status-dot.ok { background: var(--success); box-shadow: 0 0 0 3px var(--success-soft); }
+        .status-dot.error { background: var(--danger); }
+        #model-status-text[data-state="ok"] { color: var(--success); }
+        #model-status-text[data-state="loading"] { color: var(--warning); }
+        #model-status-text[data-state="error"] { color: var(--danger); }
+        @keyframes blink { from { opacity: 0.35; } to { opacity: 1; } }
+
+        .dev-btn {
+            margin-top: 10px; width: 100%; padding: 8px 10px;
+            background: var(--surface-3); color: var(--text); border: 1px solid var(--border-strong);
+            border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.75rem; transition: background 0.15s;
+        }
+        .dev-btn:hover:not(:disabled) { background: #24324f; }
+        .dev-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .dev-output {
+            display: none; margin-top: 8px; padding: 10px; border-radius: 8px;
+            background: var(--bg); border: 1px solid var(--border); font-size: 0.74rem; color: var(--text-2);
+        }
+
+        /* Botones */
+        .primary-btn {
+            width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+            padding: 14px 20px; border: none; border-radius: 12px; cursor: pointer;
+            font-size: 0.95rem; font-weight: 600; color: #fff;
+            background: linear-gradient(180deg, #818cf8, var(--accent-strong));
+            box-shadow: 0 1px 0 rgba(255,255,255,0.2) inset, 0 10px 24px -12px rgba(99,102,241,0.9);
+            transition: transform 0.12s, filter 0.15s, box-shadow 0.15s;
+        }
+        .primary-btn:hover:not(:disabled) { filter: brightness(1.08); }
+        .primary-btn:active:not(:disabled) { transform: translateY(1px); }
+        .primary-btn:focus-visible, .mic-btn:focus-visible, .danger-btn:focus-visible, .ghost-btn:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
+        .primary-btn:disabled { background: var(--surface-3); color: var(--muted); box-shadow: none; cursor: progress; }
+        .hint { margin: 12px 0 0; display: flex; gap: 8px; color: var(--muted); font-size: 0.78rem; line-height: 1.45; }
+        .hint svg { margin-top: 2px; }
+
+        .ghost-btn {
+            display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px;
+            border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface-2);
+            color: var(--text); font-weight: 600; font-size: 0.875rem; cursor: pointer; transition: background 0.15s;
+        }
+        .ghost-btn:hover { background: var(--surface-3); }
+
+        /* Entrevista activa */
+        .timer-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .timer-text { font-family: var(--mono); font-size: 2rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+        .timer-progress { height: 4px; margin: 14px 0 20px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+        .timer-progress > div { height: 100%; width: 100%; background: linear-gradient(90deg, var(--accent-strong), #22d3ee); transform-origin: left; transform: scaleX(var(--progress, 1)); transition: transform 0.9s linear; }
+        .danger-btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 9px 14px; border-radius: 10px; cursor: pointer;
+            border: 1px solid rgba(248,113,113,0.35); background: var(--danger-soft); color: var(--danger);
+            font-weight: 600; font-size: 0.85rem; transition: background 0.15s, color 0.15s;
+        }
+        .danger-btn:hover { background: var(--danger-strong); color: #fff; }
+
+        .status-text {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            min-height: 24px; margin-bottom: 14px; text-align: center;
+            color: var(--text-2); font-size: 0.9rem;
+        }
+        .mic-btn {
+            width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+            padding: 15px 20px; border-radius: 14px; border: none; cursor: pointer;
+            font-size: 0.95rem; font-weight: 600; color: #04130d;
+            background: linear-gradient(180deg, #4ade80, #22c55e);
+            box-shadow: 0 10px 24px -12px rgba(34,197,94,0.9);
+            transition: filter 0.15s, transform 0.12s;
+        }
+        .mic-btn:hover:not(:disabled) { filter: brightness(1.06); }
+        .mic-btn.recording { color: #fff; background: linear-gradient(180deg, #f87171, var(--danger-strong)); box-shadow: 0 0 0 0 rgba(239,68,68,0.6); animation: rec-pulse 1.4s ease-out infinite; }
+        @keyframes rec-pulse { from { box-shadow: 0 0 0 0 rgba(239,68,68,0.55); } to { box-shadow: 0 0 0 14px rgba(239,68,68,0); } }
+        .mic-btn:disabled { background: var(--surface-3); color: var(--muted); box-shadow: none; cursor: not-allowed; animation: none; }
+
+        .transcript-box { margin-top: 18px; padding: 14px; border-radius: var(--radius); background: rgba(5,8,16,0.35); border: 1px solid var(--border); }
+        #transcript { margin: 0; min-height: 3em; color: var(--text-2); font-size: 0.875rem; line-height: 1.55; white-space: pre-wrap; }
+        #transcript:empty::before { content: "Tu respuesta aparecerá aquí mientras hablas."; color: var(--muted); font-style: italic; }
+
+        /* ───────────── Reporte ───────────── */
+        .report-box { max-width: 920px; margin: 0 auto; }
+        .report-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 24px 28px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+        .report-head h2 { margin: 0 0 4px; font-size: 1.35rem; font-weight: 650; letter-spacing: -0.015em; }
+        .report-head p { margin: 0; color: var(--muted); font-size: 0.875rem; }
+        .report-section { padding: 24px 28px; border-bottom: 1px solid var(--border); }
+        .report-section:last-child { border-bottom: 0; }
+
+        .stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
+        .stat { padding: 14px 16px; border-radius: var(--radius); background: rgba(5,8,16,0.35); border: 1px solid var(--border); }
+        .stat-value { font-size: 1.5rem; font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+        .stat-label { font-size: 0.78rem; color: var(--muted); }
+        .emotion-bars { display: grid; gap: 10px; }
+        .emotion-row { display: grid; grid-template-columns: 92px minmax(0, 1fr) 44px; align-items: center; gap: 12px; font-size: 0.84rem; }
+        .emotion-row .bar { height: 8px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+        .emotion-row .bar > span { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+        .emotion-row .pct { text-align: right; color: var(--text-2); font-variant-numeric: tabular-nums; }
+        .empty-note { color: var(--muted); font-size: 0.875rem; margin: 0; }
+
+        .report-content { color: var(--text-2); line-height: 1.7; font-size: 0.95rem; }
+        .report-content h1, .report-content h2, .report-content h3, .report-content h4 { color: var(--text); letter-spacing: -0.01em; line-height: 1.3; margin: 1.4em 0 0.5em; }
+        .report-content h2 { font-size: 1.2rem; }
+        .report-content h3 { font-size: 1.05rem; }
+        .report-content > :first-child { margin-top: 0; }
+        .report-content ul { padding-left: 1.2em; }
+        .report-content li { margin: 0.3em 0; }
+        .report-content li::marker { color: var(--accent); }
+        .report-content strong { color: var(--text); }
+        .report-content .error-text { color: var(--danger); }
+        .report-loading { display: flex; align-items: center; gap: 12px; color: var(--muted); }
+
+        /* ───────────── Responsivo ───────────── */
+        @media (max-width: 980px) {
+            .dashboard-grid { grid-template-columns: minmax(0, 1fr); }
+        }
+        @media (max-width: 560px) {
+            .topbar-meta .pill-privacy span { display: none; }
+            .brand-sub { display: none; }
+            .video-wrap { margin: 12px; }
+            .card-head, .card-body, .interviewer-panel { padding-left: 16px; padding-right: 16px; }
+            .stat-grid { grid-template-columns: minmax(0, 1fr); }
+            .report-head, .report-section { padding: 20px 16px; }
+            .emotion-row { grid-template-columns: 76px minmax(0, 1fr) 40px; }
+            .hud { left: 8px; right: 8px; gap: 6px; }
+            .hud-top { top: 8px; }
+            .hud-bottom { bottom: 8px; }
+            .hud-chip { padding: 6px 9px; font-size: 0.74rem; gap: 6px; }
+            .hud-chip .hud-label { display: none; }
+            .frame-guide { inset: 10% 18%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+        }
     </style>
 </head>
 <body>
 
-    <div class="header">
-        <h2>Entrevista AVI Interactiva</h2>
-        <p>Inferencia visual 100% Edge Computing.</p>
-    </div>
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-mark" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="9" cy="10" r="0.6" fill="currentColor"/><circle cx="15" cy="10" r="0.6" fill="currentColor"/><path d="M8.5 15a4.5 4.5 0 0 0 7 0"/></svg>
+            </div>
+            <div class="brand-text">
+                <h1 class="brand-title">Entrevista AVI</h1>
+                <p class="brand-sub">Entrevista asíncrona con reconocimiento de expresiones faciales en el navegador</p>
+            </div>
+        </div>
+        <div class="topbar-meta">
+            <span class="pill warning" data-dev-only>Modo desarrollo</span>
+            <span class="pill success pill-privacy" title="La inferencia facial se ejecuta en este dispositivo; el video no se envía al servidor.">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                <span>Procesamiento local</span>
+            </span>
+        </div>
+    </header>
+
+    <main class="page">
 
     <!-- PANTALLA PRINCIPAL (PREVIEW Y ENTREVISTA) -->
     <div id="dashboard-screen" class="view-screen active">
         <div class="dashboard-grid">
-            
+
             <!-- Cámara y Biometría -->
-            <div class="camera-container">
-                <video id="webcam" autoplay playsinline></video>
-                <div class="metrics-bar">
-                    <div class="metric">Emoción: <span id="emotion-lbl" style="color: #6ee7b7;">Cargando Modelos...</span></div>
-                    <div class="metric">Atención: <span id="gaze-lbl" style="color: #fde047;">Cargando Modelos...</span></div>
-                    <div class="metric" data-dev-only>Latencia WASM: <span id="camera-latency-lbl" style="color: #38bdf8;">-- ms</span></div>
+            <section class="card camera-container" aria-label="Cámara">
+                <div class="card-head">
+                    <h2 class="card-title">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
+                        Cámara
+                    </h2>
+                    <span class="pill live-badge"><span class="live-dot"></span><span class="live-off">Vista previa</span><span class="live-on">En vivo</span></span>
                 </div>
-            </div>
+
+                <div class="video-wrap" id="video-wrap">
+                    <video id="webcam" autoplay playsinline muted></video>
+                    <div class="video-placeholder" id="video-placeholder">
+                        <div class="spinner" aria-hidden="true"></div>
+                        <span>Solicitando acceso a la cámara…</span>
+                    </div>
+                    <div class="frame-guide" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+                    <div class="hud hud-top">
+                        <span class="hud-chip rec-chip"><span class="live-dot"></span>REC</span>
+                        <span class="hud-chip" data-dev-only>
+                            <span class="hud-label">WASM</span>
+                            <strong id="camera-latency-lbl">-- ms</strong>
+                        </span>
+                    </div>
+                    <div class="hud hud-bottom metrics-bar" aria-live="polite">
+                        <span class="hud-chip metric" id="emotion-chip">
+                            <span class="indicator"></span>
+                            <span class="hud-label">Emoción</span>
+                            <strong id="emotion-lbl">Cargando modelos…</strong>
+                        </span>
+                        <span class="hud-chip metric" id="gaze-chip">
+                            <span class="indicator"></span>
+                            <span class="hud-label">Atención</span>
+                            <strong id="gaze-lbl">Cargando modelos…</strong>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="camera-foot">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                    Mantén el rostro centrado dentro del marco y con buena iluminación frontal.
+                </div>
+            </section>
 
             <!-- Panel de Control y Entrevistador -->
-            <div class="interviewer-panel">
-                <div id="ai-avatar" class="avatar">🤖</div>
-                
-                <!-- Controles Previos a la Entrevista -->
-                <div id="pre-interview-controls" style="width: 100%;">
-                    <h3 style="color:#38bdf8; margin-top:0;">Configurar Sesión</h3>
+            <aside class="side">
+                <div class="card interviewer-panel">
+                    <div id="ai-avatar" class="avatar" aria-hidden="true">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>
+                    </div>
+                    <div class="interviewer-info">
+                        <p class="interviewer-name">Reclutador virtual</p>
+                        <p class="interviewer-role">Conduce la entrevista por voz</p>
+                    </div>
+                    <div class="voice-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                </div>
 
-                    <!-- ── Selector de Modelo ── -->
-                    <div class="model-selector-panel">
-                        <h4>🧠 Modelo FER <span class="badge-test" data-dev-only>MODO PRUEBA</span></h4>
-                        <select id="model-select" disabled>
-                            <option value="">Cargando modelos disponibles...</option>
-                        </select>
-                        <div class="model-meta">
-                            <span id="model-size" class="size-badge" style="display:none;"></span>
-                            <span id="model-input-meta" class="size-badge" style="background:#334155; color:#cbd5e1; display:none;" data-dev-only></span>
-                            <span id="model-desc"></span>
+                <div class="card">
+                    <!-- Controles Previos a la Entrevista -->
+                    <div id="pre-interview-controls">
+                        <div class="card-head">
+                            <h2 class="card-title">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+                                Configurar sesión
+                            </h2>
                         </div>
-                        <div class="model-meta" style="margin-top:6px; font-size:0.75rem; color:#94a3b8; display:flex; align-items:center; justify-content:space-between;" data-dev-only>
-                            <span>⏱️ Latencia en vivo: <strong id="wasm-latency-badge" style="color:#38bdf8;">-- ms</strong></span>
-                            <span id="wasm-occupancy-badge" class="size-badge" style="background:#0f766e; color:#5eead4; display:none;"></span>
+                        <div class="card-body">
+                            <!-- ── Selector de Modelo ── -->
+                            <div class="model-selector-panel">
+                                <h4><label class="eyebrow" for="model-select">Modelo de reconocimiento</label> <span class="badge-test" data-dev-only>MODO PRUEBA</span></h4>
+                                <select id="model-select" class="select" disabled>
+                                    <option value="">Cargando modelos disponibles...</option>
+                                </select>
+                                <div class="model-meta">
+                                    <span id="model-size" class="size-badge" style="display:none;"></span>
+                                    <span id="model-input-meta" class="size-badge neutral" style="display:none;" data-dev-only></span>
+                                    <span id="model-desc"></span>
+                                </div>
+                                <div class="model-meta" style="justify-content:space-between;" data-dev-only>
+                                    <span>Latencia en vivo: <strong id="wasm-latency-badge" style="color:var(--accent);">-- ms</strong></span>
+                                    <span id="wasm-occupancy-badge" class="size-badge teal" style="display:none;"></span>
+                                </div>
+                                <div class="model-load-status">
+                                    <span class="status-dot" id="model-status-dot"></span>
+                                    <span id="model-status-text">Esperando inicialización...</span>
+                                </div>
+                                <button id="wasm-benchmark-btn" type="button" class="dev-btn" data-dev-only disabled>
+                                    ⚡ Medir Rendimiento WASM (Benchmark Navegador)
+                                </button>
+                                <div id="benchmark-output" class="dev-output" data-dev-only></div>
+                                <button id="camera-telemetry-btn" type="button" class="dev-btn" data-dev-only disabled>
+                                    🎥 Medir latencia con la cámara encendida (120 ciclos, ~60 s)
+                                </button>
+                                <div id="camera-telemetry-output" class="dev-output" data-dev-only></div>
+                            </div>
+
+                            <div class="field">
+                                <label class="eyebrow" for="duration-select">Duración de respuesta</label>
+                                <select id="duration-select" class="select">
+                                    <option value="180">3 minutos (demo rápida)</option>
+                                    <option value="1200">20 minutos</option>
+                                    <option value="1800">30 minutos</option>
+                                    <option value="3600">1 hora</option>
+                                    <option value="60" data-dev-only>1 minuto (prueba rápida)</option>
+                                </select>
+                            </div>
+
+                            <button id="start-interview-btn" class="primary-btn" disabled>Inicializando IA...</button>
+                            <p class="hint">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                                El temporizador solo avanza mientras respondes. Se necesita acceso a la cámara y al micrófono (Chrome recomendado).
+                            </p>
                         </div>
-                        <div class="model-load-status">
-                            <span class="status-dot" id="model-status-dot"></span>
-                            <span id="model-status-text" style="color:#94a3b8;">Esperando inicialización...</span>
-                        </div>
-                        <button id="wasm-benchmark-btn" type="button" data-dev-only style="margin-top:8px; width:100%; padding:7px 10px; background:#0284c7; color:white; border:none; border-radius:6px; font-weight:600; cursor:pointer; font-size:0.75rem; transition:background 0.2s;" disabled>
-                            ⚡ Medir Rendimiento WASM (Benchmark Navegador)
-                        </button>
-                        <div id="benchmark-output" data-dev-only style="display:none; margin-top:8px; background:#0f172a; border:1px solid #334155; border-radius:6px; padding:8px; font-size:0.74rem; color:#e2e8f0;"></div>
-                        <button id="camera-telemetry-btn" type="button" data-dev-only style="margin-top:8px; width:100%; padding:7px 10px; background:#0f766e; color:white; border:none; border-radius:6px; font-weight:600; cursor:pointer; font-size:0.75rem;" disabled>
-                            🎥 Medir latencia con la cámara encendida (120 ciclos, ~60 s)
-                        </button>
-                        <div id="camera-telemetry-output" data-dev-only style="display:none; margin-top:8px; background:#0f172a; border:1px solid #334155; border-radius:6px; padding:8px; font-size:0.74rem; color:#e2e8f0;"></div>
                     </div>
 
-                    <select id="duration-select" style="padding: 10px; width: 100%; margin-bottom:15px; border-radius: 8px; background: #334155; color: white; border: none;">
-                        <option value="180">3 Minutos (Demo Rápida)</option>
-                        <option value="1200">20 Minutos</option>
-                        <option value="1800">30 Minutos</option>
-                        <option value="3600">1 Hora</option>
-                        <option value="60" data-dev-only>1 Minuto (Prueba Rápida)</option>
-                    </select>
-                    <button id="start-interview-btn" class="primary-btn" disabled>Inicializando IA...</button>
-                </div>
-                
-                <!-- Controles Durante la Entrevista -->
-                <div id="active-interview-controls" style="display: none; width: 100%;">
-                    <div class="timer-bar" style="margin-bottom: 20px;">
-                        <div>Tiempo: <span id="timer-display" class="timer-text">00:00</span></div>
-                        <button id="end-interview-btn" class="danger-btn">Terminar</button>
+                    <!-- Controles Durante la Entrevista -->
+                    <div id="active-interview-controls" style="display: none;">
+                        <div class="card-body">
+                            <span class="eyebrow">Tiempo restante</span>
+                            <div class="timer-bar">
+                                <span id="timer-display" class="timer-text">00:00</span>
+                                <button id="end-interview-btn" class="danger-btn" type="button">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+                                    Terminar
+                                </button>
+                            </div>
+                            <div class="timer-progress" aria-hidden="true"><div id="timer-progress"></div></div>
+
+                            <div id="status-text" class="status-text" role="status">Conectando...</div>
+                            <button id="mic-btn" class="mic-btn" disabled>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></svg>
+                                <span>Micrófono Apagado</span>
+                            </button>
+
+                            <div class="transcript-box">
+                                <span class="eyebrow">Transcripción</span>
+                                <p id="transcript"></p>
+                            </div>
+                        </div>
                     </div>
-                    
-                    <div id="status-text" class="status-text">Conectando...</div>
-                    <button id="mic-btn" class="mic-btn" disabled style="margin: 0 auto;">
-                        🎤 <span>Micrófono Apagado</span>
-                    </button>
-                    <p id="transcript" style="color: #94a3b8; font-size: 0.9rem; font-style: italic; margin-top: 15px;"></p>
                 </div>
-            </div>
-            
+            </aside>
+
         </div>
     </div>
 
     <!-- PANTALLA DE REPORTE -->
     <div id="report-screen" class="view-screen">
-        <div class="report-box">
-            <h3>Resultados de la Evaluación Final</h3>
-            <div id="report-content">
-                <p>Procesando métricas biométricas y analizando la transcripción de tus respuestas con Gemini. Por favor espera...</p>
-            </div>
-            <button class="primary-btn" onclick="location.reload()" style="margin-top:20px; max-width: 200px;">Volver a Entrevistar</button>
-        </div>
+        <article class="card report-box">
+            <header class="report-head">
+                <div>
+                    <h2>Reporte de la entrevista</h2>
+                    <p>Resumen biométrico calculado en el navegador y evaluación de las respuestas.</p>
+                </div>
+                <button class="ghost-btn" type="button" onclick="location.reload()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                    Volver a entrevistar
+                </button>
+            </header>
+
+            <section class="report-section">
+                <span class="eyebrow">Métricas biométricas</span>
+                <div id="biometric-summary"></div>
+            </section>
+
+            <section class="report-section">
+                <span class="eyebrow">Evaluación</span>
+                <div id="report-content" class="report-content">
+                    <div class="report-loading"><div class="spinner" aria-hidden="true"></div><span>Procesando métricas biométricas y analizando la transcripción de tus respuestas con Gemini. Por favor espera...</span></div>
+                </div>
+            </section>
+        </article>
     </div>
+
+    </main>
 
     <canvas id="hidden-canvas"></canvas>
     <canvas id="crop-canvas" width="224" height="224"></canvas>
@@ -298,6 +630,10 @@
         
         const emotionLbl = document.getElementById('emotion-lbl');
         const gazeLbl = document.getElementById('gaze-lbl');
+        const gazeChip = document.getElementById('gaze-chip');
+        const videoWrap = document.getElementById('video-wrap');
+        const timerProgress = document.getElementById('timer-progress');
+        const biometricSummary = document.getElementById('biometric-summary');
         const cameraLatencyLbl = document.getElementById('camera-latency-lbl');
         
         const avatar = document.getElementById('ai-avatar');
@@ -348,7 +684,7 @@
 
         function setModelStatus(state, text) {
             modelStatusDot.className = 'status-dot ' + state;  // '', 'loading', 'ok', 'error'
-            modelStatusTxt.style.color = state === 'error' ? '#ef4444' : state === 'ok' ? '#10b981' : '#f59e0b';
+            modelStatusTxt.dataset.state = state;
             modelStatusTxt.innerText = text;
         }
 
@@ -607,7 +943,7 @@
         let recognition, isRecording = false, isAISpeaking = false;
         
         // Session Data
-        let timeRemaining = 0;
+        let timeRemaining = 0, totalDuration = 0;
         let timerInterval = null;
         let biometricLog = { emotions: [], attention: [] };
         let fullTranscript = "";
@@ -731,7 +1067,9 @@
         // --- 2. Session Management ---
         function startInterview() {
             timeRemaining = parseInt(document.getElementById('duration-select').value);
+            totalDuration = timeRemaining;
             isInterviewActive = true;
+            document.body.classList.add('is-live');
             modelSelect.disabled = true;
             biometricLog = { emotions: [], attention: [] };
             fullTranscript = "";
@@ -763,10 +1101,33 @@
             const m = Math.floor(timeRemaining / 60).toString().padStart(2, '0');
             const s = (timeRemaining % 60).toString().padStart(2, '0');
             timerDisplay.innerText = `${m}:${s}`;
+            if (totalDuration > 0) timerProgress.style.setProperty('--progress', Math.max(0, timeRemaining / totalDuration));
+        }
+
+        // Resumen visual de las métricas ya calculadas en el cliente (no se envía nada adicional al backend)
+        function renderBiometricSummary(attentionPct, emotionCounts, samples) {
+            if (!samples) {
+                biometricSummary.innerHTML = '<p class="empty-note">No se registraron muestras con rostro detectado durante la entrevista.</p>';
+                return;
+            }
+            const entries = Object.entries(emotionCounts).sort((a, b) => b[1] - a[1]);
+            const top = entries.length ? entries[0][0] : '—';
+            const rows = entries.map(([emo, count]) => {
+                const pctVal = Math.round((count / samples) * 100);
+                return `<div class="emotion-row"><span>${emo}</span><div class="bar"><span style="width:${pctVal}%"></span></div><span class="pct">${pctVal}%</span></div>`;
+            }).join('');
+            biometricSummary.innerHTML = `
+                <div class="stat-grid">
+                    <div class="stat"><div class="stat-value">${attentionPct}%</div><div class="stat-label">Mirada hacia la pantalla</div></div>
+                    <div class="stat"><div class="stat-value">${top}</div><div class="stat-label">Emoción predominante</div></div>
+                    <div class="stat"><div class="stat-value">${samples}</div><div class="stat-label">Muestras analizadas (cada 500 ms)</div></div>
+                </div>
+                <div class="emotion-bars">${rows}</div>`;
         }
 
         async function endInterview() {
             isInterviewActive = false;
+            document.body.classList.remove('is-live');
             clearInterval(timerInterval);
             if(recognition) recognition.stop();
             if(window.speechSynthesis) window.speechSynthesis.cancel();
@@ -784,6 +1145,8 @@
                 .map(([emo, count]) => `${emo} (${Math.round((count/totalFrames)*100)}%)`)
                 .join(", ");
                 
+            renderBiometricSummary(attentionPct, emotionCounts, biometricLog.attention.length);
+
             const statsSummary = `El candidato miró a la pantalla el ${attentionPct}% del tiempo. Desglose de emociones: ${emotionStr}.`;
             
             try {
@@ -795,7 +1158,7 @@
                 const data = await response.json();
                 reportContent.innerHTML = data.report;
             } catch(err) {
-                reportContent.innerHTML = `<p style="color:red">Error generando reporte: ${err}</p>`;
+                reportContent.innerHTML = `<p class="error-text">Error generando reporte: ${err}</p>`;
             }
         }
 
@@ -808,6 +1171,7 @@
                 
                 startBtn.innerText = "Cargando Video...";
                 await new Promise((resolve) => { video.onloadedmetadata = resolve; });
+                videoWrap.classList.add('has-video');
                 hiddenCanvas.width = video.videoWidth; hiddenCanvas.height = video.videoHeight;
                 
                 startBtn.innerText = "Descargando MediaPipe...";
@@ -833,6 +1197,10 @@
             } catch (err) {
                 console.error("Error cargando modelos:", err);
                 startBtn.innerText = "Error: " + err.message;
+                const ph = document.querySelector('#video-placeholder span');
+                if (ph && !videoWrap.classList.contains('has-video')) ph.innerText = 'No se pudo acceder a la cámara: ' + err.message;
+                const sp = document.querySelector('#video-placeholder .spinner');
+                if (sp && !videoWrap.classList.contains('has-video')) sp.style.display = 'none';
             }
         }
 
@@ -857,9 +1225,9 @@
                     const yawRatio = Math.abs(l[1].x - l[234].x) / Math.abs(l[1].x - l[454].x);
                     
                     if (gazeRatio < 0.35 || gazeRatio > 0.65 || yawRatio < 0.5 || yawRatio > 2.0) {
-                        currentAttention = "Mirando Fuera"; gazeLbl.style.color = "#ef4444"; 
+                        currentAttention = "Mirando Fuera"; gazeChip.dataset.state = "away";
                     } else {
-                        currentAttention = "Pantalla"; gazeLbl.style.color = "#fde047"; 
+                        currentAttention = "Pantalla"; gazeChip.dataset.state = "ok";
                     }
                     gazeLbl.innerText = currentAttention;
 
@@ -910,6 +1278,7 @@
                     const logits = out[outputTensorName].data;
                     currentEmotion = emotionDict[logits.indexOf(Math.max(...logits))];
                     emotionLbl.innerText = currentEmotion;
+                    emotionLbl.dataset.emotion = currentEmotion;
                     if (telemetry) {
                         recordTelemetry({
                             mediapipe_ms: tPre - tCycle, preprocess_ms: tOnnx0 - tPre, onnx_ms: tOnnx1 - tOnnx0,
@@ -924,7 +1293,8 @@
                     }
                     
                 } else {
-                    emotionLbl.innerText = "Sin Rostro"; gazeLbl.innerText = "Sin Rostro";
+                    emotionLbl.innerText = "Sin rostro"; gazeLbl.innerText = "Sin rostro";
+                    delete emotionLbl.dataset.emotion; delete gazeChip.dataset.state;
                     if (telemetry) telemetry.noFace += 1;
                 }
             } catch (err) { console.error(err); }
