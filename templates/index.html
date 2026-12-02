@@ -252,7 +252,11 @@
             border: 1px solid var(--border); border-radius: var(--radius);
             background: rgba(5, 8, 16, 0.35);
         }
-        .model-selector-panel h4 { margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+        /* Panel del modelo centrado (preferencia del commit 6e53446 en main) */
+        .model-selector-panel { text-align: center; }
+        .model-selector-panel h4 { margin: 0 0 10px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .model-selector-panel .model-meta, .model-selector-panel .model-load-status { justify-content: center; }
+        .model-selector-panel .select { text-align: left; }
         .model-selector-panel h4 .eyebrow { margin: 0; }
         .badge-test {
             background: var(--warning-soft); color: var(--warning);
@@ -268,7 +272,7 @@
         }
         .size-badge.neutral { background: var(--surface-3); color: var(--text-2); }
         .size-badge.teal { background: rgba(20,184,166,0.15); color: #5eead4; }
-        #model-desc { flex: 1 1 160px; min-width: 0; }
+        #model-desc { flex: 1 1 100%; min-width: 0; }
         .model-load-status { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 0.8rem; font-weight: 500; color: var(--muted); }
         .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex-shrink: 0; transition: background 0.3s; }
         .status-dot.loading { background: var(--warning); animation: blink 0.8s infinite alternate; }
