@@ -7,10 +7,11 @@
 | `registro_tareas.csv` | Hoja de observación de la prueba con usuarios: una fila por participante y tarea | 4.5.6 |
 | `sus_respuestas.csv` | Respuestas al cuestionario SUS (1 a 5), una fila por participante | 4.5.6 |
 | `rendimiento_sesiones/` | Telemetría por sesión que descarga la aplicación en el modo prueba con usuarios | 4.5.6 |
+| `instrumentos/` | Consentimiento informado, protocolo y guion del moderador, cuestionario SUS con hoja de observación (Word y PDF) y libro de tabulación | 4.5.6 y Apéndice C |
 
 ## Prueba con usuarios (10 participantes)
 
-La prueba mide en la misma sesión la usabilidad (eficacia, eficiencia y satisfacción, ISO 9241-11) y el rendimiento de la aplicación en el equipo del participante. Los instrumentos (consentimiento informado, protocolo y guion del moderador, cuestionario SUS, hoja de observación y libro de tabulación) se entregan aparte, junto con el documento del TIC.
+La prueba mide en la misma sesión la usabilidad (eficacia, eficiencia y satisfacción, ISO 9241-11) y el rendimiento de la aplicación en el equipo del participante. Los instrumentos (consentimiento informado, protocolo y guion del moderador, cuestionario SUS, hoja de observación y libro de tabulación) están en `instrumentos/`.
 
 1. Abrir Google Chrome en una ventana de invitado y entrar a `http://localhost:8000/?prueba=P01`, con el código del participante (P01 a P10). La cabecera muestra "Sesión de prueba P01".
 2. Los participantes impares usan M1 y los pares M4. La duración de la entrevista es "20 Minutos"; el contador de la aplicación solo avanza mientras el candidato responde, por eso el moderador indica cuándo terminar al cumplirse 20 minutos de reloj.
