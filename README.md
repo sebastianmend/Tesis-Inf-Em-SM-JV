@@ -35,7 +35,7 @@ export GEMINI_API_KEY=...   # opcional; sin la clave, el backend responde en mod
 uvicorn app:app --reload
 ```
 
-Luego abrir `http://localhost:8000` en Chrome y permitir el acceso a la cámara y al micrófono. Con `http://localhost:8000/?dev=1` se muestran las herramientas de medición de latencia y la duración de prueba de 1 minuto.
+Luego abrir `http://localhost:8000` en Chrome y permitir el acceso a la cámara y al micrófono. Con `http://localhost:8000/?dev=1` se muestran las herramientas de medición de latencia y la duración de prueba de 1 minuto. Con `http://localhost:8000/?prueba=P01` (código del participante) la aplicación registra el rendimiento de toda la entrevista y al terminar descarga un JSON por sesión; ver `usabilidad/README.md`.
 
 ## Trazabilidad del agente y preguntas a ciegas
 

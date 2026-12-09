@@ -225,6 +225,7 @@
     <div class="header">
         <h2>Entrevista AVI Interactiva</h2>
         <p>Inferencia visual 100% Edge Computing.</p>
+        <p id="prueba-badge" style="display:none; margin-top:6px; font-size:0.8rem; color:#5eead4;"></p>
     </div>
 
     <!-- PANTALLA PRINCIPAL (PREVIEW Y ENTREVISTA) -->
@@ -313,6 +314,7 @@
             <div id="report-content">
                 <p>Procesando métricas biométricas y analizando la transcripción de tus respuestas con Gemini. Por favor espera...</p>
             </div>
+            <p id="prueba-descarga" style="display:none; margin-top:16px; font-size:0.8rem; color:#94a3b8;"></p>
             <button class="primary-btn" onclick="location.reload()" style="margin-top:20px; max-width: 200px;">Volver a Entrevistar</button>
         </div>
     </div>
@@ -359,6 +361,23 @@
             document.body.classList.add('dev-mode');
         } else {
             document.querySelectorAll('option[data-dev-only]').forEach(el => el.remove());
+        }
+
+        // --- Modo prueba con usuarios (?prueba=P01) ---
+        // Durante toda la entrevista del participante registra el rendimiento de la aplicación y, al terminar,
+        // descarga un JSON por sesión: tiempo de cada etapa del ciclo, ciclos con y sin rostro, ciclos omitidos,
+        // tiempo de respuesta del LLM por turno, tiempo del reporte y memoria JS. No guarda imágenes, emociones,
+        // estado de atención ni la transcripción; el participante se identifica solo con su código.
+        const PARTICIPANTE = (() => {
+            const v = (new URLSearchParams(window.location.search).get('prueba') || '').trim().toUpperCase();
+            return /^P\d{2}$/.test(v) ? v : null;
+        })();
+        let sesionPrueba = null;   // telemetría de la entrevista en curso (solo en modo prueba)
+        let appListaMs = null;     // ms desde la navegación hasta que el primer modelo quedó listo
+        if (PARTICIPANTE) {
+            const badge = document.getElementById('prueba-badge');
+            badge.innerText = `Sesión de prueba ${PARTICIPANTE}: se registra el rendimiento de la aplicación; la telemetría no guarda imágenes, audio ni respuestas.`;
+            badge.style.display = 'block';
         }
 
         // --- Model Selector & Telemetry State ---
@@ -483,6 +502,7 @@
                 }
 
                 updateModelMeta();
+                if (appListaMs === null) appListaMs = performance.now();
                 setModelStatus('ok', `Modelo listo ✓ (${currentModelConfig.id})`);
                 startBtn.innerText = 'Iniciar Entrevista';
                 startBtn.disabled = false;
@@ -641,6 +661,106 @@
             telemetryBtn.disabled = false;
         }
 
+        // --- Telemetría por sesión (modo prueba con usuarios) ---
+        const r1 = (x) => (x === null || x === undefined) ? null : Math.round(x * 10) / 10;
+
+        function iniciarSesionPrueba() {
+            sesionPrueba = {
+                participante: PARTICIPANTE, sessionId, model: { ...currentModelConfig },
+                inicioIso: new Date().toISOString(), inicioMs: performance.now(),
+                duracionS: timeRemaining, ciclos: [], omitidos: 0, erroresCiclo: 0, lastStart: null,
+                chat: [], heapMb: [], memTimer: null,
+            };
+            const muestrearMemoria = () => {
+                if (sesionPrueba && performance.memory) sesionPrueba.heapMb.push(r1(performance.memory.usedJSHeapSize / 1048576));
+            };
+            muestrearMemoria();
+            sesionPrueba.memTimer = setInterval(muestrearMemoria, 10000);
+        }
+
+        function registrarCicloPrueba(row) {
+            const s = sesionPrueba;
+            if (!s) return;
+            const out = { t_s: r1((performance.now() - s.inicioMs) / 1000) };
+            for (const [k, v] of Object.entries(row)) out[k] = typeof v === 'number' ? r1(v) : v;
+            s.ciclos.push(out);
+        }
+
+        function terminarSesionPrueba() {
+            const s = sesionPrueba; sesionPrueba = null;
+            if (!s) return null;
+            clearInterval(s.memTimer);
+            s.finIso = new Date().toISOString(); s.finMs = performance.now();
+            s.motivoFin = timeRemaining <= 0 ? 'tiempo' : 'boton';
+            s.tiempoRespuestasS = s.duracionS - Math.max(0, timeRemaining);
+            return s;
+        }
+
+        function construirReportePrueba(s) {
+            const conRostro = s.ciclos.filter(c => c.rostro === 1);
+            const summary = {};
+            for (const k of ['mediapipe_ms', 'preprocess_ms', 'onnx_ms', 'total_ms']) {
+                const vals = conRostro.map(c => c[k]).filter(x => x !== null && x !== undefined);
+                if (vals.length) summary[k] = stats(vals);
+            }
+            const intervalos = s.ciclos.map(c => c.interval_ms).filter(x => x !== null && x !== undefined);
+            if (intervalos.length) summary.interval_ms = stats(intervalos);
+            const chatOk = s.chat.filter(c => c.ok).map(c => c.ms);
+            const heap = s.heapMb.filter(x => x !== null);
+            return {
+                generated_by: 'templates/index.html (telemetría por sesión, prueba con usuarios)',
+                formato: 1,
+                participante: s.participante,
+                session_id: s.sessionId,
+                model: { id: s.model.id, filename: s.model.filename, input_size: s.model.input_size },
+                started_at: s.inicioIso, finished_at: s.finIso,
+                duracion_reloj_s: r1((s.finMs - s.inicioMs) / 1000),
+                duracion_configurada_s: s.duracionS,
+                tiempo_respuestas_s: s.tiempoRespuestasS,
+                fin: s.motivoFin,
+                app_lista_ms: r1(appListaMs),
+                environment: {
+                    user_agent: navigator.userAgent, logical_cores: navigator.hardwareConcurrency || null,
+                    device_memory_gb: navigator.deviceMemory || null,
+                    ort_web: ort.env.versions ? ort.env.versions.common : '1.14.0',
+                    wasm_threads: ort.env.wasm.numThreads || null,
+                    cross_origin_isolated: self.crossOriginIsolated === true,
+                    video: `${video.videoWidth}x${video.videoHeight}`,
+                    pantalla: `${screen.width}x${screen.height}`, device_pixel_ratio: window.devicePixelRatio || null,
+                },
+                ciclos: {
+                    total: s.ciclos.length, con_rostro: conRostro.length, sin_rostro: s.ciclos.length - conRostro.length,
+                    tasa_deteccion_pct: s.ciclos.length ? r1(100 * conRostro.length / s.ciclos.length) : null,
+                    omitidos: s.omitidos, errores: s.erroresCiclo,
+                },
+                summary,
+                ocupacion_500ms_pct: summary.total_ms ? r1(100 * summary.total_ms.median / 500) : null,
+                llm: {
+                    turnos: s.chat.length, respuestas_ok: chatOk.length, errores: s.chat.length - chatOk.length,
+                    simulacion: s.chat.some(c => c.simulacion),
+                    chat_ms: chatOk.length ? stats(chatOk) : null,
+                    evaluate_ms: s.evaluateMs === undefined ? null : s.evaluateMs,
+                    evaluate_ok: s.evaluateOk === true,
+                    por_turno: s.chat,
+                },
+                memoria_js_mb: heap.length ? { muestras: heap.length, mediana: stats(heap).median, max: Math.max(...heap) } : null,
+                cycles: s.ciclos,
+            };
+        }
+
+        function descargarSesionPrueba(s) {
+            const report = construirReportePrueba(s);
+            const blob = new Blob([JSON.stringify(report, null, 1)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const nombre = `rendimiento_${report.participante}_${report.model.id}_${report.finished_at.replace(/[:.]/g, '-')}.json`;
+            const a = document.createElement('a');
+            a.href = url; a.download = nombre; a.click();
+            const aviso = document.getElementById('prueba-descarga');
+            aviso.innerHTML = `Se descargó la telemetría de rendimiento de la sesión ${report.participante} (${nombre}). ` +
+                              `Si no aparece en Descargas, <a href="${url}" download="${nombre}" style="color:#38bdf8;">descárguela aquí</a>.`;
+            aviso.style.display = 'block';
+        }
+
         // --- State Variables ---
         let faceLandmarker, onnxSession;
         let isInferring = false, isInterviewActive = false;
@@ -728,6 +848,7 @@
             transcriptP.innerText = `"${text}"`;
             statusText.innerText = "Analizando respuesta...";
             micBtn.disabled = true;
+            const tChat0 = performance.now();
             
             try {
                 const response = await fetch('/api/chat', {
@@ -737,10 +858,17 @@
                     body: JSON.stringify({ message: text, session_id: sessionId, turn: ++turnIndex })
                 });
                 const data = await response.json();
+                if (sesionPrueba) {
+                    const reply = String(data.reply || '');
+                    sesionPrueba.chat.push({ turno: turnIndex, ms: r1(performance.now() - tChat0),
+                        ok: response.ok && !reply.startsWith('Error de comunicación con el LLM'),
+                        simulacion: reply.startsWith('[Modo Simulación') });
+                }
                 fullTranscript += `\nReclutador: ${data.reply}`;
                 speakAIResponse(data.reply);
             } catch(e) {
                 console.error(e);
+                if (sesionPrueba) sesionPrueba.chat.push({ turno: turnIndex, ms: r1(performance.now() - tChat0), ok: false, simulacion: false });
                 statusText.innerText = "Error conectando con Gemini.";
                 micBtn.disabled = false;
             }
@@ -778,6 +906,7 @@
             fullTranscript = "";
             sessionId = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()));
             turnIndex = 0;
+            if (PARTICIPANTE) iniciarSesionPrueba();
             
             // Switch UI Controls
             preControls.style.display = 'none';
@@ -809,6 +938,7 @@
         async function endInterview() {
             isInterviewActive = false;
             clearInterval(timerInterval);
+            const sesion = terminarSesionPrueba();
             if(recognition) recognition.stop();
             if(window.speechSynthesis) window.speechSynthesis.cancel();
             
@@ -827,6 +957,7 @@
                 
             const statsSummary = `El candidato miró a la pantalla el ${attentionPct}% del tiempo. Desglose de emociones: ${emotionStr}.`;
             
+            const tEval0 = performance.now();
             try {
                 const response = await fetch('/api/evaluate', {
                     method: 'POST',
@@ -835,9 +966,15 @@
                 });
                 const data = await response.json();
                 reportContent.innerHTML = data.report;
+                if (sesion) {
+                    sesion.evaluateMs = r1(performance.now() - tEval0);
+                    sesion.evaluateOk = response.ok && !String(data.report || '').startsWith('<p>Error generando el reporte');
+                }
             } catch(err) {
                 reportContent.innerHTML = `<p style="color:red">Error generando reporte: ${err}</p>`;
+                if (sesion) { sesion.evaluateMs = r1(performance.now() - tEval0); sesion.evaluateOk = false; }
             }
+            if (sesion) descargarSesionPrueba(sesion);
         }
 
         // --- 3. Biometric Vision System ---
@@ -878,12 +1015,19 @@
         }
 
         async function inferenceLoop() {
-            if (isInferring || !faceLandmarker || !onnxSession || video.paused) return;
+            if (isInferring) {
+                // El ciclo anterior aún no termina: se pierde este intervalo de 500 ms
+                if (sesionPrueba) sesionPrueba.omitidos += 1;
+                return;
+            }
+            if (!faceLandmarker || !onnxSession || video.paused) return;
             isInferring = true;
             const tCycle = performance.now();
             let tPre = null, tOnnx0 = null, tOnnx1 = null;
             const interval = telemetry && telemetry.lastStart !== null ? tCycle - telemetry.lastStart : null;
             if (telemetry) telemetry.lastStart = tCycle;
+            const intervaloSesion = sesionPrueba && sesionPrueba.lastStart !== null ? tCycle - sesionPrueba.lastStart : null;
+            if (sesionPrueba) sesionPrueba.lastStart = tCycle;
 
             try {
                 const results = faceLandmarker.detectForVideo(video, performance.now());
@@ -951,12 +1095,17 @@
                     const logits = out[outputTensorName].data;
                     currentEmotion = emotionDict[logits.indexOf(Math.max(...logits))];
                     emotionLbl.innerText = currentEmotion;
+                    const totalMs = performance.now() - tCycle;
                     if (telemetry) {
                         recordTelemetry({
                             mediapipe_ms: tPre - tCycle, preprocess_ms: tOnnx0 - tPre, onnx_ms: tOnnx1 - tOnnx0,
-                            total_ms: performance.now() - tCycle, interval_ms: interval, emotion: currentEmotion,
+                            total_ms: totalMs, interval_ms: interval, emotion: currentEmotion,
                         });
                     }
+                    registrarCicloPrueba({
+                        rostro: 1, mediapipe_ms: tPre - tCycle, preprocess_ms: tOnnx0 - tPre, onnx_ms: tOnnx1 - tOnnx0,
+                        total_ms: totalMs, interval_ms: intervaloSesion,
+                    });
                     
                     // Solo registrar métricas si la entrevista está corriendo
                     if (isInterviewActive) {
@@ -967,8 +1116,12 @@
                 } else {
                     emotionLbl.innerText = "Sin Rostro"; gazeLbl.innerText = "Sin Rostro";
                     if (telemetry) telemetry.noFace += 1;
+                    registrarCicloPrueba({ rostro: 0, mediapipe_ms: tPre - tCycle, total_ms: performance.now() - tCycle, interval_ms: intervaloSesion });
                 }
-            } catch (err) { console.error(err); }
+            } catch (err) {
+                console.error(err);
+                if (sesionPrueba) sesionPrueba.erroresCiclo += 1;
+            }
             isInferring = false;
         }
 
