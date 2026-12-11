@@ -366,8 +366,9 @@
         // --- Modo prueba con usuarios (?prueba=P01) ---
         // Durante toda la entrevista del participante registra el rendimiento de la aplicación y, al terminar,
         // descarga un JSON por sesión: tiempo de cada etapa del ciclo, ciclos con y sin rostro, ciclos omitidos,
-        // tiempo de respuesta del LLM por turno, tiempo del reporte y memoria JS. No guarda imágenes, emociones,
-        // estado de atención ni la transcripción; el participante se identifica solo con su código.
+        // tiempo de respuesta del LLM por turno, tiempo del reporte y memoria JS, y el reporte final que ve el
+        // participante (texto del LLM y resumen en porcentajes de atención y emociones). No guarda imágenes, video,
+        // audio, la emoción de cada ciclo ni la transcripción; el participante se identifica solo con su código.
         const PARTICIPANTE = (() => {
             const v = (new URLSearchParams(window.location.search).get('prueba') || '').trim().toUpperCase();
             return /^P\d{2}$/.test(v) ? v : null;
@@ -376,7 +377,7 @@
         let appListaMs = null;     // ms desde la navegación hasta que el primer modelo quedó listo
         if (PARTICIPANTE) {
             const badge = document.getElementById('prueba-badge');
-            badge.innerText = `Sesión de prueba ${PARTICIPANTE}: se registra el rendimiento de la aplicación; la telemetría no guarda imágenes, audio ni respuestas.`;
+            badge.innerText = `Sesión de prueba ${PARTICIPANTE}: se registra el rendimiento de la aplicación y el reporte final; no se guardan imágenes, audio ni la transcripción.`;
             badge.style.display = 'block';
         }
 
@@ -744,7 +745,27 @@
                     por_turno: s.chat,
                 },
                 memoria_js_mb: heap.length ? { muestras: heap.length, mediana: stats(heap).median, max: Math.max(...heap) } : null,
+                reporte_final: s.reporteFinal || null,
                 cycles: s.ciclos,
+            };
+        }
+
+        // Texto del reporte con un salto de línea por párrafo, título o elemento de lista.
+        function textoPlano(html) {
+            const tmp = document.createElement('div');
+            tmp.innerHTML = html.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div|li|h[1-6]|tr)>/gi, '\n')
+                                .replace(/<li[^>]*>/gi, '- ');
+            return (tmp.textContent || '').split('\n').map(l => l.trim()).filter(Boolean).join('\n');
+        }
+
+        // Reporte final tal como lo ve el participante, sin imágenes ni elementos multimedia.
+        function reporteFinalPrueba(resumen, contenedor) {
+            const copia = contenedor.cloneNode(true);
+            copia.querySelectorAll('img, video, audio, canvas, svg, iframe, object, embed, script, style').forEach(e => e.remove());
+            return {
+                resumen_biometrico: resumen,
+                html: copia.innerHTML.trim(),
+                texto: textoPlano(copia.innerHTML),
             };
         }
 
@@ -756,7 +777,7 @@
             const a = document.createElement('a');
             a.href = url; a.download = nombre; a.click();
             const aviso = document.getElementById('prueba-descarga');
-            aviso.innerHTML = `Se descargó la telemetría de rendimiento de la sesión ${report.participante} (${nombre}). ` +
+            aviso.innerHTML = `Se descargó la telemetría y el reporte final de la sesión ${report.participante} (${nombre}). ` +
                               `Si no aparece en Descargas, <a href="${url}" download="${nombre}" style="color:#38bdf8;">descárguela aquí</a>.`;
             aviso.style.display = 'block';
         }
@@ -967,12 +988,16 @@
                 const data = await response.json();
                 reportContent.innerHTML = data.report;
                 if (sesion) {
+                    sesion.reporteFinal = reporteFinalPrueba(statsSummary, reportContent);
                     sesion.evaluateMs = r1(performance.now() - tEval0);
                     sesion.evaluateOk = response.ok && !String(data.report || '').startsWith('<p>Error generando el reporte');
                 }
             } catch(err) {
                 reportContent.innerHTML = `<p style="color:red">Error generando reporte: ${err}</p>`;
-                if (sesion) { sesion.evaluateMs = r1(performance.now() - tEval0); sesion.evaluateOk = false; }
+                if (sesion) {
+                    sesion.reporteFinal = reporteFinalPrueba(statsSummary, reportContent);
+                    sesion.evaluateMs = r1(performance.now() - tEval0); sesion.evaluateOk = false;
+                }
             }
             if (sesion) descargarSesionPrueba(sesion);
         }
