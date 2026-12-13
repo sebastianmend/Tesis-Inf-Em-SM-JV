@@ -124,6 +124,10 @@
             line-height: 1.6; color: #cbd5e1;
         }
         .report-box h3 { color: #38bdf8; margin-top: 0; }
+        .report-loading { text-align: center; padding: 40px 0; }
+        .report-spinner { width: 56px; height: 56px; margin: 0 auto 18px; border: 5px solid rgba(56, 189, 248, 0.2);
+                          border-top-color: #38bdf8; border-radius: 50%; animation: report-spin 0.9s linear infinite; }
+        @keyframes report-spin { to { transform: rotate(360deg); } }
         .report-box p, .report-box li { font-size: 1.1rem; }
         
         canvas { display: none; }
@@ -312,11 +316,14 @@
     <div id="report-screen" class="view-screen">
         <div class="report-box">
             <h3>Resultados de la Evaluación Final</h3>
-            <div id="report-content">
-                <p>Procesando métricas biométricas y analizando la transcripción de tus respuestas con Gemini. Por favor espera...</p>
+            <div id="report-loading" class="report-loading">
+                <div class="report-spinner"></div>
+                <p><strong>Generando su reporte...</strong></p>
+                <p style="font-size:0.95rem; color:#94a3b8;">Esto puede tardar hasta un minuto. No cierre ni recargue la página.</p>
             </div>
+            <div id="report-content" style="display:none;"></div>
             <p id="prueba-descarga" style="display:none; margin-top:16px; font-size:0.8rem; color:#94a3b8;"></p>
-            <button class="primary-btn" onclick="location.reload()" style="margin-top:20px; max-width: 200px;">Volver a Entrevistar</button>
+            <button id="report-again-btn" class="primary-btn" onclick="location.reload()" style="margin-top:20px; max-width: 200px; display:none;">Volver a Entrevistar</button>
         </div>
     </div>
 
@@ -380,11 +387,13 @@
         let appListaMs = null;     // ms desde la navegación hasta que el primer modelo quedó listo
         if (PARTICIPANTE) {
             const badge = document.getElementById('prueba-badge');
-            badge.innerText = `Sesión de prueba ${PARTICIPANTE}: se registra el rendimiento de la aplicación y el reporte final; no se guardan imágenes, audio ni la transcripción.`;
+            // Señal discreta para el moderador: un punto verde, sin el código del participante.
+            badge.innerText = '●';
+            badge.title = 'Modo prueba activo';
             badge.style.display = 'block';
         } else if (PRUEBA_INVALIDA) {
             const badge = document.getElementById('prueba-badge');
-            badge.innerText = 'Código de participante no válido: use ?prueba=P01 a ?prueba=P15. Sin un código válido no se descarga el archivo de la sesión.';
+            badge.innerText = '● Revise la dirección: no se guardará el archivo de la sesión.';
             badge.style.color = '#f87171';
             badge.style.display = 'block';
         }
@@ -785,8 +794,8 @@
             const a = document.createElement('a');
             a.href = url; a.download = nombre; a.click();
             const aviso = document.getElementById('prueba-descarga');
-            aviso.innerHTML = `Se descargó la telemetría y el reporte final de la sesión ${report.participante} (${nombre}). ` +
-                              `Si no aparece en Descargas, <a href="${url}" download="${nombre}" style="color:#38bdf8;">descárguela aquí</a>.`;
+            aviso.innerHTML = `Se guardó el archivo de la sesión. ` +
+                              `Si no aparece en Descargas, <a href="${url}" download="${nombre}" style="color:#38bdf8;">descárguelo aquí</a>.`;
             aviso.style.display = 'block';
         }
 
@@ -1007,7 +1016,16 @@
                     sesion.evaluateMs = r1(performance.now() - tEval0); sesion.evaluateOk = false;
                 }
             }
+            mostrarReporte();
             if (sesion) descargarSesionPrueba(sesion);
+        }
+
+        // Quita la pantalla de carga y muestra el reporte arriba de la página.
+        function mostrarReporte() {
+            document.getElementById('report-loading').style.display = 'none';
+            reportContent.style.display = 'block';
+            document.getElementById('report-again-btn').style.display = 'inline-block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         // --- 3. Biometric Vision System ---
