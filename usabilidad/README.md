@@ -25,9 +25,9 @@ El formulario no pide correo ni nombre. Si se cambia el título de una pregunta,
 
 ### Cada sesión
 
-1. Abrir Google Chrome en una ventana de invitado y entrar a `http://localhost:8000/?prueba=P01`, con el código del participante (P01 a P10). Debajo del título aparece un punto verde pequeño, que indica que la sesión se guardará; la aplicación no muestra el código. Si el punto es rojo, la dirección está mal.
+1. Abrir Google Chrome en una ventana de invitado y entrar a `http://localhost:8000`. La aplicación registra el rendimiento de cada entrevista y no muestra ningún código.
 2. Los participantes impares usan M1 y los pares M4. La duración de la entrevista es "10 Minutos". El contador de la aplicación solo avanza mientras el candidato responde, por eso el moderador avisa al cumplirse 10 minutos de reloj desde que se pulsó "Iniciar Entrevista".
-3. Al pulsar "Terminar", la aplicación muestra el reporte final y descarga `rendimiento_P01_M1_<fecha>.json`, que trae la telemetría y el reporte final. Copiarlo a `rendimiento_sesiones/` y marcar "Sí" en la pregunta del archivo descargado. Si la descarga no aparece, el reporte muestra un enlace para descargarlo otra vez. No se toman capturas de pantalla ni fotos del participante.
+3. Al pulsar "Terminar", la aplicación muestra una pantalla de carga y luego el reporte final. Debajo del reporte, el moderador escribe el código del participante (P01 a P15; sirve P3 o P03) y pulsa "Guardar archivo de la sesión", que descarga `rendimiento_P01_M1_<fecha>.json`, que trae la telemetría y el reporte final. Copiarlo a `rendimiento_sesiones/` y marcar "Sí" en la pregunta del archivo descargado. Si la descarga no aparece, el reporte muestra un enlace para descargarlo otra vez. No se toman capturas de pantalla ni fotos del participante.
 4. Llenar la página 1 del formulario y pasarle la computadora al participante para la página 2.
 
 ### Al terminar las 10 sesiones
