@@ -195,6 +195,40 @@ class EvaluateRequest(BaseModel):
     stats: str
     session_id: str = "sin-sesion"
 
+def build_eval_prompt(transcript: str, stats: str) -> str:
+    """Prompt del reporte final. La evaluación se basa en lo que dijo el candidato; la atención y las emociones
+    se presentan como estimaciones del modelo, sin diagnósticos psicológicos ni decisiones de contratación."""
+    return f"""Eres un asistente de selección de personal. Acaba de terminar una entrevista simulada de práctica y vas a
+        escribir un reporte de retroalimentación para el propio candidato.
+
+        Transcripción de lo que dijo el candidato (viene del reconocimiento de voz y puede tener errores de transcripción):
+        {transcript}
+
+        Estimaciones automáticas de la sesión:
+        {stats}
+
+        Cómo interpretar esas estimaciones:
+        - Las emociones las estima un modelo de visión a partir de la expresión del rostro. Acierta en torno al 85% con
+          fotos de laboratorio y menos con una cámara web real; confunde expresiones neutras o concentradas con asco,
+          tristeza o ira. Una expresión no indica lo que la persona siente.
+        - La atención es el porcentaje de tiempo en que la mirada se estimó dirigida a la pantalla. Mirar a otro lado
+          al pensar una respuesta es normal.
+
+        REGLAS:
+        1. Basa la evaluación en el contenido de las respuestas: claridad, ejemplos concretos, estructura y relación
+           con las preguntas.
+        2. Presenta la atención y las emociones solo como datos aproximados del sistema, en una sección breve, con sus
+           porcentajes y la advertencia de que son estimaciones automáticas con margen de error.
+        3. No hagas diagnósticos ni suposiciones psicológicas o de salud (estrés, burnout, ansiedad, desmotivación,
+           depresión, rechazo, etc.) y no relaciones las emociones estimadas con la personalidad o la idoneidad.
+        4. No des una recomendación de contratación ni de rechazo. Termina con dos o tres sugerencias concretas para
+           mejorar sus respuestas.
+        5. No comentes fallas técnicas ni frases sueltas que parezcan errores de transcripción.
+        6. Escribe en español, en un tono respetuoso, en no más de 350 palabras.
+        7. Responde en HTML (usa <h3>, <p> y <ul>) para mostrarlo directamente en la web. No uses Markdown, SOLO
+           etiquetas HTML limpias."""
+
+
 @app.post("/api/evaluate")
 async def evaluate_endpoint(data: EvaluateRequest):
     try:
@@ -206,16 +240,7 @@ async def evaluate_endpoint(data: EvaluateRequest):
                                model=None, reply=report, latency_ms=0.0, error=None)
             return {"report": report}
 
-        eval_prompt = f"""Eres un psicólogo experto en selección de personal. Acabas de finalizar una entrevista.
-        
-        Métricas Biométricas del Candidato:
-        {data.stats}
-        
-        Transcripción de la entrevista (Lo que dijo el candidato):
-        {data.transcript}
-        
-        Por favor, redacta un "Reporte Final del Candidato" detallado. Analiza si sus emociones coinciden con sus respuestas y si su nivel de atención (Gaze Tracking) demuestra seguridad.
-        Tu respuesta debe estar formateada en HTML (usa <h3>, <p>, <ul>) para que pueda ser renderizada directamente en la web. No uses Markdown, SOLO etiquetas HTML limpias."""
+        eval_prompt = build_eval_prompt(data.transcript, data.stats)
         
         with agent_trace.Timer() as t:
             report_text = _generate_with_fallback(eval_prompt, api_keys)

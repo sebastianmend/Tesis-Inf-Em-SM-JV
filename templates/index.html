@@ -372,13 +372,20 @@
         // audio, la emoción de cada ciclo ni la transcripción; el participante se identifica solo con su código.
         const PARTICIPANTE = (() => {
             const v = (new URLSearchParams(window.location.search).get('prueba') || '').trim().toUpperCase();
-            return /^P\d{2}$/.test(v) ? v : null;
+            const m = /^P0*(\d{1,2})$/.exec(v);   // acepta P2, p2, P02 y P002 -> P02
+            return m && Number(m[1]) > 0 ? 'P' + m[1].padStart(2, '0') : null;
         })();
+        const PRUEBA_INVALIDA = !PARTICIPANTE && new URLSearchParams(window.location.search).has('prueba');
         let sesionPrueba = null;   // telemetría de la entrevista en curso (solo en modo prueba)
         let appListaMs = null;     // ms desde la navegación hasta que el primer modelo quedó listo
         if (PARTICIPANTE) {
             const badge = document.getElementById('prueba-badge');
             badge.innerText = `Sesión de prueba ${PARTICIPANTE}: se registra el rendimiento de la aplicación y el reporte final; no se guardan imágenes, audio ni la transcripción.`;
+            badge.style.display = 'block';
+        } else if (PRUEBA_INVALIDA) {
+            const badge = document.getElementById('prueba-badge');
+            badge.innerText = 'Código de participante no válido: use ?prueba=P01 a ?prueba=P15. Sin un código válido no se descarga el archivo de la sesión.';
+            badge.style.color = '#f87171';
             badge.style.display = 'block';
         }
 

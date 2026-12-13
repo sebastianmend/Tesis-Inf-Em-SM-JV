@@ -88,3 +88,13 @@ def test_reporte_final_si_usa_emociones(cliente):
     stats = "El candidato miró a la pantalla el 80% del tiempo. Desglose de emociones: Triste (60%), Neutral (40%)."
     client.post("/api/evaluate", json={"transcript": "Candidato: hola", "stats": stats, "session_id": "s"})
     assert "Triste (60%)" in _ModeloDoble.prompts[-1]
+
+
+def test_reporte_final_sin_diagnosticos():
+    """El reporte presenta las emociones como estimaciones y no pide diagnósticos ni decisiones de contratación."""
+    from app import build_eval_prompt
+    p = build_eval_prompt('Trabajé diez años en mantenimiento vial.', 'Desglose de emociones: Asco: 32%.')
+    assert 'Trabajé diez años en mantenimiento vial.' in p and 'Asco: 32%' in p
+    assert 'psicólogo' not in p
+    assert 'No hagas diagnósticos' in p and 'No des una recomendación de contratación' in p
+    assert 'margen de error' in p
