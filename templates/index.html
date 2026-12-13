@@ -229,7 +229,6 @@
     <div class="header">
         <h2>Entrevista AVI Interactiva</h2>
         <p>Inferencia visual 100% Edge Computing.</p>
-        <p id="prueba-badge" style="display:none; margin-top:6px; font-size:0.8rem; color:#5eead4;"></p>
     </div>
 
     <!-- PANTALLA PRINCIPAL (PREVIEW Y ENTREVISTA) -->
@@ -322,7 +321,14 @@
                 <p style="font-size:0.95rem; color:#94a3b8;">Esto puede tardar hasta un minuto. No cierre ni recargue la página.</p>
             </div>
             <div id="report-content" style="display:none;"></div>
-            <p id="prueba-descarga" style="display:none; margin-top:16px; font-size:0.8rem; color:#94a3b8;"></p>
+            <div id="guardar-sesion" style="display:none; margin-top:24px; padding:16px; border:1px solid rgba(56,189,248,0.4); border-radius:12px;">
+                <label for="codigo-participante" style="display:block; font-size:0.95rem; margin-bottom:8px;">Código del participante (lo escribe el moderador):</label>
+                <input id="codigo-participante" type="text" placeholder="P01" maxlength="4" autocomplete="off"
+                       style="width:90px; padding:8px; font-size:1rem; border-radius:8px; border:1px solid #475569; background:#0f172a; color:#e2e8f0; text-transform:uppercase;">
+                <button id="guardar-sesion-btn" class="primary-btn" style="display:inline-block; width:auto; margin-left:8px; padding:8px 16px;">Guardar archivo de la sesión</button>
+                <p id="guardar-sesion-error" style="display:none; color:#f87171; font-size:0.85rem; margin:8px 0 0;">Escriba un código de P01 a P15.</p>
+                <p id="prueba-descarga" style="display:none; margin-top:12px; font-size:0.85rem; color:#94a3b8;"></p>
+            </div>
             <button id="report-again-btn" class="primary-btn" onclick="location.reload()" style="margin-top:20px; max-width: 200px; display:none;">Volver a Entrevistar</button>
         </div>
     </div>
@@ -371,32 +377,20 @@
             document.querySelectorAll('option[data-dev-only]').forEach(el => el.remove());
         }
 
-        // --- Modo prueba con usuarios (?prueba=P01) ---
+        // --- Registro de cada sesión (prueba con usuarios) ---
         // Durante toda la entrevista del participante registra el rendimiento de la aplicación y, al terminar,
         // descarga un JSON por sesión: tiempo de cada etapa del ciclo, ciclos con y sin rostro, ciclos omitidos,
         // tiempo de respuesta del LLM por turno, tiempo del reporte y memoria JS, y el reporte final que ve el
         // participante (texto del LLM y resumen en porcentajes de atención y emociones). No guarda imágenes, video,
         // audio, la emoción de cada ciclo ni la transcripción; el participante se identifica solo con su código.
-        const PARTICIPANTE = (() => {
-            const v = (new URLSearchParams(window.location.search).get('prueba') || '').trim().toUpperCase();
-            const m = /^P0*(\d{1,2})$/.exec(v);   // acepta P2, p2, P02 y P002 -> P02
+        // El código del participante lo escribe el moderador al final, en el reporte, antes de guardar el archivo.
+        function normalizarCodigo(v) {
+            const m = /^P?0*(\d{1,2})$/.exec(String(v || '').trim().toUpperCase());   // P2, p2, 2, P02 -> P02
             return m && Number(m[1]) > 0 ? 'P' + m[1].padStart(2, '0') : null;
-        })();
-        const PRUEBA_INVALIDA = !PARTICIPANTE && new URLSearchParams(window.location.search).has('prueba');
-        let sesionPrueba = null;   // telemetría de la entrevista en curso (solo en modo prueba)
-        let appListaMs = null;     // ms desde la navegación hasta que el primer modelo quedó listo
-        if (PARTICIPANTE) {
-            const badge = document.getElementById('prueba-badge');
-            // Señal discreta para el moderador: un punto verde, sin el código del participante.
-            badge.innerText = '●';
-            badge.title = 'Modo prueba activo';
-            badge.style.display = 'block';
-        } else if (PRUEBA_INVALIDA) {
-            const badge = document.getElementById('prueba-badge');
-            badge.innerText = '● Revise la dirección: no se guardará el archivo de la sesión.';
-            badge.style.color = '#f87171';
-            badge.style.display = 'block';
         }
+        let sesionPrueba = null;     // telemetría de la entrevista en curso
+        let sesionTerminada = null;  // telemetría de la última entrevista, lista para guardar
+        let appListaMs = null;       // ms desde la navegación hasta que el primer modelo quedó listo
 
         // --- Model Selector & Telemetry State ---
         const modelSelect         = document.getElementById('model-select');
@@ -684,7 +678,7 @@
 
         function iniciarSesionPrueba() {
             sesionPrueba = {
-                participante: PARTICIPANTE, sessionId, model: { ...currentModelConfig },
+                participante: null, sessionId, model: { ...currentModelConfig },
                 inicioIso: new Date().toISOString(), inicioMs: performance.now(),
                 duracionS: timeRemaining, ciclos: [], omitidos: 0, erroresCiclo: 0, lastStart: null,
                 chat: [], heapMb: [], memTimer: null,
@@ -944,7 +938,7 @@
             fullTranscript = "";
             sessionId = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()));
             turnIndex = 0;
-            if (PARTICIPANTE) iniciarSesionPrueba();
+            iniciarSesionPrueba();
             
             // Switch UI Controls
             preControls.style.display = 'none';
@@ -1017,8 +1011,23 @@
                 }
             }
             mostrarReporte();
-            if (sesion) descargarSesionPrueba(sesion);
+            if (sesion) {
+                sesionTerminada = sesion;
+                document.getElementById('guardar-sesion').style.display = 'block';
+                document.getElementById('codigo-participante').focus();
+            }
         }
+
+        // Guarda el archivo de la sesión con el código que escribe el moderador.
+        document.getElementById('guardar-sesion-btn').addEventListener('click', () => {
+            const codigo = normalizarCodigo(document.getElementById('codigo-participante').value);
+            const error = document.getElementById('guardar-sesion-error');
+            if (!codigo) { error.style.display = 'block'; return; }
+            error.style.display = 'none';
+            sesionTerminada.participante = codigo;
+            descargarSesionPrueba(sesionTerminada);
+            document.getElementById('guardar-sesion-btn').innerText = 'Guardar de nuevo';
+        });
 
         // Quita la pantalla de carga y muestra el reporte arriba de la página.
         function mostrarReporte() {
