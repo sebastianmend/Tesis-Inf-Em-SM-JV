@@ -4,11 +4,11 @@
 |---|---|---|
 | `latencia/` | Telemetría de 120 ciclos con la cámara encendida, una sesión por modelo, medida por el equipo de desarrollo el 11 de noviembre de 2026 | 4.5.6, Tabla 21 |
 | `estado_animo/` | Prueba de independencia entre el estado de ánimo y las preguntas del agente | 4.5.7 |
-| `formularios/crear_formulario.gs` | Script de Google Apps Script que crea el formulario de Google de la prueba y su hoja de respuestas | 4.5.6 y Apéndice C |
-| `sesiones.csv`, `registro_tareas.csv`, `tareas_tabla.csv`, `sus_respuestas.csv`, `preguntas_finales.csv` | Respuestas del formulario pasadas a CSV con `scripts/importar_formularios.py` (`registro_tareas.csv` y `sus_respuestas.csv` traen las filas vacías de P01 a P10; el script crea los demás) | 4.5.6 |
-| `rendimiento_sesiones/` | Telemetría por sesión que descarga la aplicación en el modo prueba con usuarios, con el reporte final de la entrevista | 4.5.6 |
-| `reportes_finales/` | Reporte final de cada participante (`reporte_final_P01_M1.md`) y su índice `reportes_finales.csv`, sacados de la telemetría por sesión | 4.5.6 y Apéndice D |
-| `instrumentos/` | Consentimiento informado de una hoja (firma a mano), guía corta de la prueba y libro de tabulación | 4.5.6 y Apéndice C |
+| `formularios/crear_formulario.gs` | Script de Google Apps Script que crea el formulario de Google de la prueba y su hoja de respuestas | 4.5.9 y Apéndice C |
+| `sesiones.csv`, `registro_tareas.csv`, `tareas_tabla.csv`, `sus_respuestas.csv`, `preguntas_finales.csv` | Respuestas del formulario pasadas a CSV con `scripts/importar_formularios.py` (`registro_tareas.csv` y `sus_respuestas.csv` traen las filas vacías de P01 a P10; el script crea los demás) | 4.5.9 |
+| `rendimiento_sesiones/` | Telemetría por sesión que descarga la aplicación en el modo prueba con usuarios, con el reporte final de la entrevista | 4.5.9 |
+| `reportes_finales/` | Reporte final de cada participante (`reporte_final_P01_M1.md`) y su índice `reportes_finales.csv`, sacados de la telemetría por sesión | 4.5.9 y Apéndice D |
+| `instrumentos/` | Consentimiento informado de una hoja (firma a mano), guía corta de la prueba y libro de tabulación | 4.5.9 y Apéndice C |
 
 ## Prueba con usuarios (10 participantes)
 
@@ -42,7 +42,7 @@ python scripts/resumen_rendimiento_sesiones.py "usabilidad/rendimiento_sesiones/
 python scripts/exportar_reportes_finales.py "usabilidad/rendimiento_sesiones/*.json" --salida usabilidad/reportes_finales
 ```
 
-3. Pegar los CSV en el libro `instrumentos/03_Tabulacion_Pruebas_Usabilidad_Rendimiento.xlsx` como dice su hoja Instrucciones. La hoja Tablas_TIC da los valores de las Tablas 23, 24, 25 y D1 del TIC.
+3. Pegar los CSV en el libro `instrumentos/03_Tabulacion_Pruebas_Usabilidad_Rendimiento.xlsx` como dice su hoja Instrucciones. La hoja Tablas_TIC da los valores de las Tablas 24, 25 y 26 (Sección 4.5.9) y D2 (Apéndice D) del TIC.
 
 ### Qué guarda la telemetría por sesión
 
