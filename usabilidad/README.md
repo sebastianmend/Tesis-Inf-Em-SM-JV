@@ -4,15 +4,15 @@
 |---|---|---|
 | `latencia/` | Telemetría de 120 ciclos con la cámara encendida, una sesión por modelo, medida por el equipo de desarrollo el 11 de noviembre de 2026 | 4.5.6, Tabla 21 |
 | `estado_animo/` | Prueba de independencia entre el estado de ánimo y las preguntas del agente | 4.5.7 |
-| `formularios/crear_formulario.gs` | Script de Google Apps Script que crea el formulario de Google de la prueba y su hoja de respuestas | 4.5.6 y Apéndice C |
-| `sesiones.csv`, `registro_tareas.csv`, `tareas_tabla.csv`, `sus_respuestas.csv`, `preguntas_finales.csv` | Respuestas del formulario pasadas a CSV con `scripts/importar_formularios.py` (`registro_tareas.csv` y `sus_respuestas.csv` traen las filas vacías de P01 a P10; el script crea los demás) | 4.5.6 |
-| `rendimiento_sesiones/` | Telemetría por sesión que descarga la aplicación en el modo prueba con usuarios, con el reporte final de la entrevista | 4.5.6 |
-| `reportes_finales/` | Reporte final de cada participante (`reporte_final_P01_M1.md`) y su índice `reportes_finales.csv`, sacados de la telemetría por sesión | 4.5.6 y Apéndice D |
-| `instrumentos/` | Consentimiento informado de una hoja (firma a mano), guía corta de la prueba y libro de tabulación | 4.5.6 y Apéndice C |
+| `formularios/crear_formulario.gs` | Script de Google Apps Script que crea el formulario de Google de la prueba y su hoja de respuestas | 4.5.9 y Apéndice C |
+| `sesiones.csv`, `registro_tareas.csv`, `tareas_tabla.csv`, `sus_respuestas.csv`, `preguntas_finales.csv` | Respuestas del formulario pasadas a CSV con `scripts/importar_formularios.py` (`registro_tareas.csv` y `sus_respuestas.csv` traen las filas vacías de P01 a P10; el script crea los demás) | 4.5.9 |
+| `rendimiento_sesiones/` | Telemetría por sesión que descarga la aplicación en el modo prueba con usuarios, con el reporte final de la entrevista | 4.5.9 |
+| `reportes_finales/` | Reporte final de cada participante (`reporte_final_P01_M1.md`) y su índice `reportes_finales.csv`, sacados de la telemetría por sesión | 4.5.9 y Apéndice D |
+| `instrumentos/` | Consentimiento informado de una hoja (firma a mano), guía corta de la prueba y libro de tabulación | 4.5.9 y Apéndice C |
 
 ## Prueba con usuarios (10 participantes)
 
-La prueba mide en la misma sesión la usabilidad (eficacia, eficiencia y satisfacción, ISO 9241-11) y el rendimiento de la aplicación. Dura unos 20 minutos por participante, con una entrevista de 10 minutos de reloj. Se hace en dos computadoras del equipo, PC1 (P01 a P05, MacBook Pro con Apple M4 y 16 GB) y PC2 (P06 a P10, MacBook Air con Apple M1 y 8 GB), y la moderan Jean Villavicencio y Sebastian Mendieta. El consentimiento es una hoja que se firma a mano y no se sube. Todo lo demás se llena en un solo formulario de Google por participante: la página 1 la llena el moderador (código, perfil, resultado de T1 a T3 y tiempos) y la página 2 el participante (las 10 frases del SUS y tres preguntas cortas). La guía es `instrumentos/02_Guia_Prueba_Usabilidad`.
+La prueba mide en la misma sesión la usabilidad (eficacia, eficiencia y satisfacción, ISO 9241-11) y el rendimiento de la aplicación. Cada sesión dura unos 20 minutos. Se hace en una de las dos computadoras del equipo, PC1 (MacBook Pro con Apple M4 y 16 GB) o PC2 (MacBook Air con Apple M1 y 8 GB), y la moderan Jean Villavicencio y Sebastian Mendieta. El consentimiento es una hoja que se firma a mano y no se sube. Todo lo demás se llena en un solo formulario de Google por participante: la página 1 la llena el moderador (código, perfil, resultado de T1 a T3 y tiempos) y la página 2 el participante (las 10 frases del SUS y tres preguntas cortas). La guía es `instrumentos/02_Guia_Prueba_Usabilidad`.
 
 ### Crear el formulario (una sola vez)
 
@@ -26,7 +26,7 @@ El formulario no pide correo ni nombre. Si se cambia el título de una pregunta,
 ### Cada sesión
 
 1. Abrir Google Chrome en una ventana de invitado y entrar a `http://localhost:8000`. La aplicación registra el rendimiento de cada entrevista y no muestra ningún código.
-2. Los participantes impares usan M1 y los pares M4. La duración de la entrevista es "10 Minutos". El contador de la aplicación solo avanza mientras el candidato responde, por eso el moderador avisa al cumplirse 10 minutos de reloj desde que se pulsó "Iniciar Entrevista".
+2. Los participantes impares usan M1 y los pares M4. La duración de la entrevista no es fija: se elige en la aplicación y el moderador cuida que la sesión completa dure unos 20 minutos. El contador de la aplicación solo avanza mientras el candidato responde.
 3. Al pulsar "Terminar", la aplicación muestra una pantalla de carga y luego el reporte final. Debajo del reporte, el moderador escribe el código del participante (P01 a P15; sirve P3 o P03) y pulsa "Guardar archivo de la sesión", que descarga `rendimiento_P01_M1_<fecha>.json`, que trae la telemetría y el reporte final. Copiarlo a `rendimiento_sesiones/` y marcar "Sí" en la pregunta del archivo descargado. Si la descarga no aparece, el reporte muestra un enlace para descargarlo otra vez. No se toman capturas de pantalla ni fotos del participante.
 4. Llenar la página 1 del formulario y pasarle la computadora al participante para la página 2.
 
@@ -42,7 +42,7 @@ python scripts/resumen_rendimiento_sesiones.py "usabilidad/rendimiento_sesiones/
 python scripts/exportar_reportes_finales.py "usabilidad/rendimiento_sesiones/*.json" --salida usabilidad/reportes_finales
 ```
 
-3. Pegar los CSV en el libro `instrumentos/03_Tabulacion_Pruebas_Usabilidad_Rendimiento.xlsx` como dice su hoja Instrucciones. La hoja Tablas_TIC da los valores de las Tablas 23, 24, 25 y D1 del TIC.
+3. Pegar los CSV en el libro `instrumentos/03_Tabulacion_Pruebas_Usabilidad_Rendimiento.xlsx` como dice su hoja Instrucciones. La hoja Tablas_TIC da los valores de las Tablas 24, 25, 26 y D1 del TIC.
 
 ### Qué guarda la telemetría por sesión
 
