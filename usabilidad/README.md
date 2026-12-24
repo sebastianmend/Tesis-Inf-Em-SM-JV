@@ -42,7 +42,7 @@ python scripts/resumen_rendimiento_sesiones.py "usabilidad/rendimiento_sesiones/
 python scripts/exportar_reportes_finales.py "usabilidad/rendimiento_sesiones/*.json" --salida usabilidad/reportes_finales
 ```
 
-3. Pegar los CSV en el libro `instrumentos/03_Tabulacion_Pruebas_Usabilidad_Rendimiento.xlsx` como dice su hoja Instrucciones. La hoja Tablas_TIC da los valores de las Tablas 24, 25, 26 y D1 del TIC.
+3. Pegar los CSV en el libro `instrumentos/03_Tabulacion_Pruebas_Usabilidad_Rendimiento.xlsx` como dice su hoja Instrucciones. La hoja Tablas_TIC da los valores de las Tablas 24, 25 y 26 (Sección 4.5.9) y D2 (Apéndice D) del TIC.
 
 ### Qué guarda la telemetría por sesión
 
